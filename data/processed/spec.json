@@ -1,0 +1,895 @@
+{
+  "product": "AORUS MASTER 16 AM6H",
+  "source_url": "https://www.gigabyte.com/tw/Laptop/AORUS-MASTER-16-AM6H/sp",
+  "retrieved": "2026-12-11",
+  "models": [
+    "AORUS MASTER 16 BZH",
+    "AORUS MASTER 16 BYH",
+    "AORUS MASTER 16 BXH"
+  ],
+  "fields": [
+    {
+      "key": "os",
+      "label_zh": "作業系統",
+      "label_en": "Operating System",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "Windows 11 Pro (GIGABYTE recommends Windows 11 Pro for business.)"
+            },
+            {
+              "text": "Windows 11 Home"
+            },
+            {
+              "text": "UEFI Shell OS"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "Windows 11 Pro (GIGABYTE recommends Windows 11 Pro for business.)"
+            },
+            {
+              "text": "Windows 11 Home"
+            },
+            {
+              "text": "UEFI Shell OS"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "Windows 11 Pro (GIGABYTE recommends Windows 11 Pro for business.)"
+            },
+            {
+              "text": "Windows 11 Home"
+            },
+            {
+              "text": "UEFI Shell OS"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "cpu",
+      "label_zh": "中央處理器",
+      "label_en": "CPU",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "Intel® Core™ Ultra 9 Processor 275HX (36MB cache, up to 5.4 GHz, 24 cores, 24 threads)"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "Intel® Core™ Ultra 9 Processor 275HX (36MB cache, up to 5.4 GHz, 24 cores, 24 threads)"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "Intel® Core™ Ultra 9 Processor 275HX (36MB cache, up to 5.4 GHz, 24 cores, 24 threads)"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "gpu",
+      "label_zh": "顯示晶片",
+      "label_en": "Graphics",
+      "differs": true,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "NVIDIA® GeForce RTX™ 5090 Laptop GPU"
+            },
+            {
+              "text": "24GB GDDR7"
+            },
+            {
+              "text": "175W Maximum Graphics Power with Dynamic Boost*"
+            },
+            {
+              "text": "AI Boost : 1797 MHz (1597 MHz Boost Clock + 200 MHz OC)*"
+            }
+          ],
+          "notes": [
+            "May vary by scenario"
+          ]
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "NVIDIA® GeForce RTX™ 5080 Laptop GPU"
+            },
+            {
+              "text": "16GB GDDR7"
+            },
+            {
+              "text": "175W Maximum Graphics Power with Dynamic Boost*"
+            },
+            {
+              "text": "AI Boost : 1902 MHz (1702 MHz Boost Clock + 200 MHz OC)*"
+            }
+          ],
+          "notes": [
+            "May vary by scenario"
+          ]
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU"
+            },
+            {
+              "text": "12GB GDDR7"
+            },
+            {
+              "text": "140W Maximum Graphics Power with Dynamic Boost*"
+            },
+            {
+              "text": "AI Boost : 1962 MHz (1762 MHz Boost Clock + 200 MHz OC)*"
+            }
+          ],
+          "notes": [
+            "May vary by scenario"
+          ]
+        }
+      }
+    },
+    {
+      "key": "display",
+      "label_zh": "顯示器",
+      "label_en": "Display",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "16\" 16:10"
+            },
+            {
+              "text": "OLED WQXGA (2560×1600) 240Hz, 1ms, DCIP-3 100%, 500nits (peak), 1,000,000:1"
+            },
+            {
+              "text": "NVIDIA® G-SYNC®"
+            },
+            {
+              "text": "NVIDIA® Advanced Optimus"
+            },
+            {
+              "text": "VESA DisplayHDR True Black 500"
+            },
+            {
+              "text": "VESA ClearMR 10000"
+            },
+            {
+              "text": "Pantone® Validated"
+            },
+            {
+              "text": "TÜV Rheinland Low Blue Light"
+            },
+            {
+              "text": "Dolby Vision®"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "16\" 16:10"
+            },
+            {
+              "text": "OLED WQXGA (2560×1600) 240Hz, 1ms, DCIP-3 100%, 500nits (peak), 1,000,000:1"
+            },
+            {
+              "text": "NVIDIA® G-SYNC®"
+            },
+            {
+              "text": "NVIDIA® Advanced Optimus"
+            },
+            {
+              "text": "VESA DisplayHDR True Black 500"
+            },
+            {
+              "text": "VESA ClearMR 10000"
+            },
+            {
+              "text": "Pantone® Validated"
+            },
+            {
+              "text": "TÜV Rheinland Low Blue Light"
+            },
+            {
+              "text": "Dolby Vision®"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "16\" 16:10"
+            },
+            {
+              "text": "OLED WQXGA (2560×1600) 240Hz, 1ms, DCIP-3 100%, 500nits (peak), 1,000,000:1"
+            },
+            {
+              "text": "NVIDIA® G-SYNC®"
+            },
+            {
+              "text": "NVIDIA® Advanced Optimus"
+            },
+            {
+              "text": "VESA DisplayHDR True Black 500"
+            },
+            {
+              "text": "VESA ClearMR 10000"
+            },
+            {
+              "text": "Pantone® Validated"
+            },
+            {
+              "text": "TÜV Rheinland Low Blue Light"
+            },
+            {
+              "text": "Dolby Vision®"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "memory",
+      "label_zh": "記憶體",
+      "label_en": "Memory",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "Up to 64GB DDR5 5600MHz"
+            }
+          ],
+          "notes": [
+            "2x SO-DIMM sockets for expansion"
+          ]
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "Up to 64GB DDR5 5600MHz"
+            }
+          ],
+          "notes": [
+            "2x SO-DIMM sockets for expansion"
+          ]
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "Up to 64GB DDR5 5600MHz"
+            }
+          ],
+          "notes": [
+            "2x SO-DIMM sockets for expansion"
+          ]
+        }
+      }
+    },
+    {
+      "key": "storage",
+      "label_zh": "儲存裝置",
+      "label_en": "Storage",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "1x PCIe Gen5 M.2 slot"
+            },
+            {
+              "text": "1x PCIe Gen4x4 M.2 slots"
+            },
+            {
+              "text": "Up to 4TB PCIe NVMe™ M.2 SSD"
+            }
+          ],
+          "notes": [
+            "The storage capacity may differ by country and region. Please contact your local dealers or retailers for the latest product information.",
+            "If there is any abnormality that cannot be attributed to Gigabyte/AORUS during the warranty period, it is not covered by the warranty. More info:https://member.aorus.com/global/productwarranty"
+          ]
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "1x PCIe Gen5 M.2 slot"
+            },
+            {
+              "text": "1x PCIe Gen4x4 M.2 slots"
+            },
+            {
+              "text": "Up to 4TB PCIe NVMe™ M.2 SSD"
+            }
+          ],
+          "notes": [
+            "The storage capacity may differ by country and region. Please contact your local dealers or retailers for the latest product information.",
+            "If there is any abnormality that cannot be attributed to Gigabyte/AORUS during the warranty period, it is not covered by the warranty. More info:https://member.aorus.com/global/productwarranty"
+          ]
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "1x PCIe Gen5 M.2 slot"
+            },
+            {
+              "text": "1x PCIe Gen4x4 M.2 slots"
+            },
+            {
+              "text": "Up to 4TB PCIe NVMe™ M.2 SSD"
+            }
+          ],
+          "notes": [
+            "The storage capacity may differ by country and region. Please contact your local dealers or retailers for the latest product information.",
+            "If there is any abnormality that cannot be attributed to Gigabyte/AORUS during the warranty period, it is not covered by the warranty. More info:https://member.aorus.com/global/productwarranty"
+          ]
+        }
+      }
+    },
+    {
+      "key": "keyboard",
+      "label_zh": "鍵盤種類",
+      "label_en": "Keyboard",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "3-zone RGB Backlit Keyboard, Up to 1.7mm Key-travel (Support N-Key)"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "3-zone RGB Backlit Keyboard, Up to 1.7mm Key-travel (Support N-Key)"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "3-zone RGB Backlit Keyboard, Up to 1.7mm Key-travel (Support N-Key)"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "ports",
+      "label_zh": "連接埠",
+      "label_en": "I/O Ports",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "section": "Left Side",
+              "text": "1 x DC in"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x RJ-45"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x HDMI 2.1"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x Type-A support USB3.2 Gen2"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x Type-C with Thunderbolt™5 (support USB4, DisplayPort™ 2.1 and Power Delivery 3.0)"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x Type-A support USB3.2 Gen2"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x Type-C with Thunderbolt™4 (support USB4, DisplayPort™ 1.4 and Power Delivery 3.0)"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x MicroSD (UHS-II)"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x Audio Jack support mic / headphone combo"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "section": "Left Side",
+              "text": "1 x DC in"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x RJ-45"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x HDMI 2.1"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x Type-A support USB3.2 Gen2"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x Type-C with Thunderbolt™5 (support USB4, DisplayPort™ 2.1 and Power Delivery 3.0)"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x Type-A support USB3.2 Gen2"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x Type-C with Thunderbolt™4 (support USB4, DisplayPort™ 1.4 and Power Delivery 3.0)"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x MicroSD (UHS-II)"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x Audio Jack support mic / headphone combo"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "section": "Left Side",
+              "text": "1 x DC in"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x RJ-45"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x HDMI 2.1"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x Type-A support USB3.2 Gen2"
+            },
+            {
+              "section": "Left Side",
+              "text": "1 x Type-C with Thunderbolt™5 (support USB4, DisplayPort™ 2.1 and Power Delivery 3.0)"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x Type-A support USB3.2 Gen2"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x Type-C with Thunderbolt™4 (support USB4, DisplayPort™ 1.4 and Power Delivery 3.0)"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x MicroSD (UHS-II)"
+            },
+            {
+              "section": "Right Side",
+              "text": "1 x Audio Jack support mic / headphone combo"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "audio",
+      "label_zh": "音效",
+      "label_en": "Audio",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "4x 2W speakers"
+            },
+            {
+              "text": "Microphone"
+            },
+            {
+              "text": "Dolby Atmos®"
+            },
+            {
+              "text": "Smart Amp Technology"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "4x 2W speakers"
+            },
+            {
+              "text": "Microphone"
+            },
+            {
+              "text": "Dolby Atmos®"
+            },
+            {
+              "text": "Smart Amp Technology"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "4x 2W speakers"
+            },
+            {
+              "text": "Microphone"
+            },
+            {
+              "text": "Dolby Atmos®"
+            },
+            {
+              "text": "Smart Amp Technology"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "communications",
+      "label_zh": "通訊",
+      "label_en": "Communications",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "WIFI 7 (802.11be 2x2)"
+            },
+            {
+              "text": "LAN: 1G"
+            },
+            {
+              "text": "Bluetooth v5.4"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "WIFI 7 (802.11be 2x2)"
+            },
+            {
+              "text": "LAN: 1G"
+            },
+            {
+              "text": "Bluetooth v5.4"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "WIFI 7 (802.11be 2x2)"
+            },
+            {
+              "text": "LAN: 1G"
+            },
+            {
+              "text": "Bluetooth v5.4"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "webcam",
+      "label_zh": "視訊鏡頭",
+      "label_en": "Webcam",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "FHD (1080p) IR Webcam"
+            },
+            {
+              "text": "Build-in array Microphone"
+            },
+            {
+              "text": "Support Windows Hello Face Authentication"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "FHD (1080p) IR Webcam"
+            },
+            {
+              "text": "Build-in array Microphone"
+            },
+            {
+              "text": "Support Windows Hello Face Authentication"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "FHD (1080p) IR Webcam"
+            },
+            {
+              "text": "Build-in array Microphone"
+            },
+            {
+              "text": "Support Windows Hello Face Authentication"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "security",
+      "label_zh": "安全裝置",
+      "label_en": "Security",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "Firmware-based TPM, supports Intel® Platform Trust Technology (Intel® PTT)"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "Firmware-based TPM, supports Intel® Platform Trust Technology (Intel® PTT)"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "Firmware-based TPM, supports Intel® Platform Trust Technology (Intel® PTT)"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "battery",
+      "label_zh": "電池",
+      "label_en": "Battery",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "Li-ion 99Wh"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "Li-ion 99Wh"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "Li-ion 99Wh"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "adapter",
+      "label_zh": "變壓器",
+      "label_en": "Power Adapter",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "330W AC Adapter"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "330W AC Adapter"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "330W AC Adapter"
+            }
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "key": "dimensions",
+      "label_zh": "尺寸",
+      "label_en": "Dimensions",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "357 x 254 x 23~29.9 mm"
+            }
+          ],
+          "notes": [
+            "The dimensions of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+          ]
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "357 x 254 x 23~29.9 mm"
+            }
+          ],
+          "notes": [
+            "The dimensions of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+          ]
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "357 x 254 x 23~29.9 mm"
+            }
+          ],
+          "notes": [
+            "The dimensions of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+          ]
+        }
+      }
+    },
+    {
+      "key": "weight",
+      "label_zh": "重量",
+      "label_en": "Weight",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "~2.5 kg"
+            }
+          ],
+          "notes": [
+            "The weight of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+          ]
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "~2.5 kg"
+            }
+          ],
+          "notes": [
+            "The weight of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+          ]
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "~2.5 kg"
+            }
+          ],
+          "notes": [
+            "The weight of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+          ]
+        }
+      }
+    },
+    {
+      "key": "color",
+      "label_zh": "顏色",
+      "label_en": "Color",
+      "differs": false,
+      "values": {
+        "AORUS MASTER 16 BZH": {
+          "items": [
+            {
+              "text": "Dark Tide"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BYH": {
+          "items": [
+            {
+              "text": "Dark Tide"
+            }
+          ],
+          "notes": []
+        },
+        "AORUS MASTER 16 BXH": {
+          "items": [
+            {
+              "text": "Dark Tide"
+            }
+          ],
+          "notes": []
+        }
+      }
+    }
+  ],
+  "disclaimers": [
+    "HDMI、HDMI High-Definition Multimedia Interface、HDMI 商業外觀及 HDMI 識別標章等詞彙均為 HDMI Licensing Administrator, Inc. 的商標或註冊商標。",
+    "1 升級時機會依裝置而有所不同。功能和應用程式可用性會依地區而有所不同。某些功能需要特定硬體 (請參閱 https://www.microsoft.com/zh-tw/windows/windows-11-specifications)。",
+    "產品規格會依各國家地區出貨而有所變動，應以各地實際出貨狀況為準。誠摯建議與當地經銷商或零售商確認最新產品販售規格。",
+    "以上產品之規格、圖片及其他資訊僅供參考，如與實際產品有任何不相符之處，應以實際產品為準。技嘉科技保留在任何時間做出修改之權利。對任何因使用上述資料而引致之損失，技嘉科技概不承擔任何責任。",
+    "本產品所標示之各項效能表現為各晶片廠商或各制定介面官方組織所提出的最大理論值，實際效能可能因規格及設備而有所不同。",
+    "本文中所使用之各項商標及企業識別圖示，均為其合法所有人之財產。",
+    "基於PC基本架構，有部分記憶體空間須留作系統用途，故所偵測到之記憶體大小會比實際上較少。"
+  ]
+}

@@ -1,0 +1,7504 @@
+{
+ "bm25": {
+  "summary": {
+   "latency_p50_ms": 0.1,
+   "dev": {
+    "n": 40,
+    "hit@1": 0.775,
+    "hit@3": 0.975,
+    "hit@4": 0.975,
+    "mrr": 0.87
+   },
+   "test": {
+    "n": 40,
+    "hit@1": 0.725,
+    "hit@3": 0.85,
+    "hit@4": 0.875,
+    "mrr": 0.801
+   }
+  },
+  "rows": [
+   {
+    "id": "dev-01",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台的處理器是哪一顆？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:npu",
+     "glossary:dynamic_boost",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-02",
+    "split": "dev",
+    "lang": "zh",
+    "question": "CPU 有幾個核心？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:cooling",
+     "spec:os",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-03",
+    "split": "dev",
+    "lang": "en",
+    "question": "What processor does this laptop use?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "spec:weight",
+     "spec:dimensions",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-04",
+    "split": "dev",
+    "lang": "zh",
+    "question": "螢幕多大？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 7,
+    "top4": [
+     "feature:screen",
+     "glossary:optimus",
+     "glossary:gsync",
+     "glossary:dci_p3"
+    ]
+   },
+   {
+    "id": "dev-05",
+    "split": "dev",
+    "lang": "mix",
+    "question": "panel 的 refresh rate 有多高？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:gsync",
+     "glossary:oled",
+     "feature:wifi_speed"
+    ]
+   },
+   {
+    "id": "dev-06",
+    "split": "dev",
+    "lang": "en",
+    "question": "How bright can the screen get?",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "spec:os",
+     "spec:cpu",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-07",
+    "split": "dev",
+    "lang": "zh",
+    "question": "記憶體最多可以加到多少？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "glossary:ddr5",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-08",
+    "split": "dev",
+    "lang": "mix",
+    "question": "RAM 可以自己 upgrade 嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:connectivity",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "dev-09",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以裝幾條 SSD？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "compatibility:ssd",
+     "glossary:pcie",
+     "spec:storage",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-10",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is the maximum storage capacity?",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "spec:battery",
+     "spec:models",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-11",
+    "split": "dev",
+    "lang": "zh",
+    "question": "BZH 的顯示卡是什麼？",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:optimus",
+     "glossary:hdr",
+     "spec:gpu-bzh",
+     "support:graphics"
+    ]
+   },
+   {
+    "id": "dev-12",
+    "split": "dev",
+    "lang": "mix",
+    "question": "BYH 的 VRAM 有多少？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-byh",
+     "feature:wifi_speed",
+     "feature:cooling"
+    ]
+   },
+   {
+    "id": "dev-13",
+    "split": "dev",
+    "lang": "en",
+    "question": "What GPU does the BXH have?",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "feature:cooling",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "dev-14",
+    "split": "dev",
+    "lang": "zh",
+    "question": "三個型號差在哪裡？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:gpu_tech",
+     "spec:models",
+     "support:download",
+     "support:bluetooth"
+    ]
+   },
+   {
+    "id": "dev-15",
+    "split": "dev",
+    "lang": "en",
+    "question": "Which model has the most powerful GPU?",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bzh",
+     "spec:gpu-byh",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-16",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有幾個 USB 孔？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "glossary:power_delivery",
+     "feature:charging",
+     "glossary:thunderbolt"
+    ]
+   },
+   {
+    "id": "dev-17",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以外接螢幕嗎？用什麼接？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "feature:screen",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "dev-18",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have an HDMI port?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "dev-19",
+    "split": "dev",
+    "lang": "mix",
+    "question": "headphone jack 在哪一邊？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:models",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "dev-20",
+    "split": "dev",
+    "lang": "zh",
+    "question": "電池多大？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "feature:charging",
+     "spec:not_listed",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-21",
+    "split": "dev",
+    "lang": "en",
+    "question": "What's the battery capacity?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "spec:storage",
+     "compatibility:memory",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-22",
+    "split": "dev",
+    "lang": "zh",
+    "question": "充電器是幾瓦的？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "glossary:power_delivery",
+     "spec:adapter",
+     "feature:charging",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "dev-23",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台有多重？",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:os",
+     "spec:cpu",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-24",
+    "split": "dev",
+    "lang": "en",
+    "question": "How thick is the laptop?",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:weight",
+     "spec:dimensions",
+     "spec:models",
+     "support:download"
+    ]
+   },
+   {
+    "id": "dev-25",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有什麼顏色？",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:color",
+     "glossary:dci_p3",
+     "feature:exterior",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-26",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以用臉部辨識登入嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "glossary:n_key",
+     "spec:not_listed",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "dev-27",
+    "split": "dev",
+    "lang": "mix",
+    "question": "webcam 解析度多少？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:display",
+     "spec:webcam",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "dev-28",
+    "split": "dev",
+    "lang": "zh",
+    "question": "喇叭有幾顆？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:audio_tech",
+     "spec:audio",
+     "support:audio",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "dev-29",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it support Bluetooth 5.4?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:communications",
+     "spec:ports",
+     "support:bluetooth",
+     "support:download"
+    ]
+   },
+   {
+    "id": "dev-30",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有線網路速度多快？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "support:ethernet",
+     "support:wifi"
+    ]
+   },
+   {
+    "id": "dev-31",
+    "split": "dev",
+    "lang": "zh",
+    "question": "鍵盤有背光嗎？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "glossary:oled",
+     "glossary:n_key",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-32",
+    "split": "dev",
+    "lang": "zh",
+    "question": "預裝什麼作業系統？",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:models",
+     "spec:not_listed",
+     "spec:memory"
+    ]
+   },
+   {
+    "id": "dev-33",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have a TPM?",
+    "gold": [
+     [
+      "spec:security"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "dev-34",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Thunderbolt 5 比 4 快多少？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "spec:connectivity",
+     "spec:ports",
+     "glossary:ddr5"
+    ]
+   },
+   {
+    "id": "dev-35",
+    "split": "dev",
+    "lang": "zh",
+    "question": "OLED 會烙印嗎？",
+    "gold": [
+     [
+      "glossary:oled"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:oled",
+     "glossary:hdr",
+     "spec:display",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "dev-36",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is G-SYNC?",
+    "gold": [
+     [
+      "glossary:gsync"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:gsync",
+     "spec:display",
+     "feature:gimate",
+     "spec:communications"
+    ]
+   },
+   {
+    "id": "dev-37",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Gen5 跟 Gen4 的 SSD 差多少？",
+    "gold": [
+     [
+      "glossary:pcie"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:pcie",
+     "compatibility:ssd",
+     "spec:connectivity",
+     "spec:storage"
+    ]
+   },
+   {
+    "id": "dev-38",
+    "split": "dev",
+    "lang": "zh",
+    "question": "DDR4 可以插在 DDR5 插槽嗎？",
+    "gold": [
+     [
+      "glossary:ddr5"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:ddr5",
+     "spec:memory",
+     "spec:connectivity",
+     "glossary:pcie"
+    ]
+   },
+   {
+    "id": "dev-39",
+    "split": "dev",
+    "lang": "mix",
+    "question": "什麼是 DCI-P3？",
+    "gold": [
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "spec:display",
+     "spec:keyboard",
+     "support:bios"
+    ]
+   },
+   {
+    "id": "dev-40",
+    "split": "dev",
+    "lang": "en",
+    "question": "What does N-key rollover mean?",
+    "gold": [
+     [
+      "glossary:n_key"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:n_key",
+     "spec:keyboard",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "test-01",
+    "split": "test",
+    "lang": "zh",
+    "question": "它用的是 Intel 還是什麼晶片？跑多快？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:security",
+     "spec:cpu",
+     "feature:wifi_speed",
+     "support:storage"
+    ]
+   },
+   {
+    "id": "test-02",
+    "split": "test",
+    "lang": "en",
+    "question": "How many threads can it run at once?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "spec:os",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-03",
+    "split": "test",
+    "lang": "mix",
+    "question": "這台的 L3 cache 有多大？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "glossary:dci_p3",
+     "spec:display",
+     "spec:keyboard"
+    ]
+   },
+   {
+    "id": "test-04",
+    "split": "test",
+    "lang": "zh",
+    "question": "畫面是幾比幾的？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 8,
+    "top4": [
+     "glossary:gsync",
+     "glossary:oled",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "test-05",
+    "split": "test",
+    "lang": "zh",
+    "question": "看電影黑色夠不夠黑？對比度數字是多少？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 4,
+    "top4": [
+     "glossary:oled",
+     "glossary:dci_p3",
+     "glossary:hdr",
+     "spec:display"
+    ]
+   },
+   {
+    "id": "test-06",
+    "split": "test",
+    "lang": "en",
+    "question": "Is the color gamut good enough for photo editing?",
+    "gold": [
+     [
+      "spec:display"
+     ],
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "spec:color",
+     "feature:exterior",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "test-07",
+    "split": "test",
+    "lang": "zh",
+    "question": "我想自己加 RAM，有空位嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:connectivity",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "test-08",
+    "split": "test",
+    "lang": "en",
+    "question": "How fast is the DDR5 memory?",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:ddr5",
+     "compatibility:memory",
+     "spec:memory",
+     "feature:charging"
+    ]
+   },
+   {
+    "id": "test-09",
+    "split": "test",
+    "lang": "zh",
+    "question": "硬碟空間不夠的話能擴充到多大？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "spec:connectivity",
+     "feature:audio_tech",
+     "spec:memory"
+    ]
+   },
+   {
+    "id": "test-10",
+    "split": "test",
+    "lang": "mix",
+    "question": "M.2 slot 有支援 Gen5 嗎？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "compatibility:ssd",
+     "spec:connectivity",
+     "glossary:pcie"
+    ]
+   },
+   {
+    "id": "test-11",
+    "split": "test",
+    "lang": "zh",
+    "question": "保固外的問題要去哪裡查？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "support:download",
+     "spec:storage",
+     "spec:not_listed",
+     "support:bios"
+    ]
+   },
+   {
+    "id": "test-12",
+    "split": "test",
+    "lang": "zh",
+    "question": "BXH 那款玩遊戲用的晶片有幾 GB？",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "compatibility:memory",
+     "glossary:tpm"
+    ]
+   },
+   {
+    "id": "test-13",
+    "split": "test",
+    "lang": "en",
+    "question": "What is the BZH's boost clock?",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bzh",
+     "compatibility:memory",
+     "glossary:dynamic_boost"
+    ]
+   },
+   {
+    "id": "test-14",
+    "split": "test",
+    "lang": "mix",
+    "question": "BYH 的 max power 幾瓦？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "feature:gpu_tech",
+     "spec:adapter",
+     "feature:wifi_speed"
+    ]
+   },
+   {
+    "id": "test-15",
+    "split": "test",
+    "lang": "zh",
+    "question": "預算有限，BZH、BYH、BXH 應該怎麼分？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "support:bluetooth",
+     "support:card",
+     "support:wifi"
+    ]
+   },
+   {
+    "id": "test-16",
+    "split": "test",
+    "lang": "en",
+    "question": "What's the difference between the three versions?",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "compatibility:memory",
+     "glossary:thunderbolt",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "test-17",
+    "split": "test",
+    "lang": "zh",
+    "question": "哪一款的顯存最小？",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "glossary:hdr",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-18",
+    "split": "test",
+    "lang": "zh",
+    "question": "隨身碟可以插哪裡？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 13,
+    "top4": [
+     "faq:install_windows",
+     "spec:connectivity",
+     "support:download",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "test-19",
+    "split": "test",
+    "lang": "zh",
+    "question": "相機記憶卡能直接讀嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:memory",
+     "glossary:ddr5",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-20",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I connect two external monitors?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 11,
+    "top4": [
+     "spec:connectivity",
+     "spec:os",
+     "spec:cpu",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-21",
+    "split": "test",
+    "lang": "mix",
+    "question": "左邊有哪些 ports？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:os",
+     "spec:cpu",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-22",
+    "split": "test",
+    "lang": "zh",
+    "question": "拔掉插頭後靠多少瓦時撐著？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "spec:os",
+     "spec:cpu",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-23",
+    "split": "test",
+    "lang": "en",
+    "question": "How many watt-hours is it?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 16,
+    "top4": [
+     "spec:not_listed",
+     "spec:os",
+     "spec:cpu",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-24",
+    "split": "test",
+    "lang": "zh",
+    "question": "出門要帶的那顆電源供應器多少瓦？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:adapter",
+     "spec:os",
+     "spec:cpu",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-25",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it heavy to carry around?",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:os",
+     "spec:cpu",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-26",
+    "split": "test",
+    "lang": "zh",
+    "question": "放得進 16 吋的包包嗎？長寬多少？",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:dimensions",
+     "compatibility:memory",
+     "spec:display",
+     "support:download"
+    ]
+   },
+   {
+    "id": "test-27",
+    "split": "test",
+    "lang": "en",
+    "question": "What color does it come in?",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:color",
+     "glossary:dci_p3",
+     "feature:exterior",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "test-28",
+    "split": "test",
+    "lang": "zh",
+    "question": "開會視訊畫質好嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "spec:models",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "test-29",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I log in with my face?",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "feature:gimate",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "test-30",
+    "split": "test",
+    "lang": "zh",
+    "question": "外放聲音有支援杜比嗎？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:audio",
+     "glossary:hdr",
+     "feature:audio_tech",
+     "support:bluetooth"
+    ]
+   },
+   {
+    "id": "test-31",
+    "split": "test",
+    "lang": "mix",
+    "question": "支援最新的 wireless 標準嗎？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 9,
+    "top4": [
+     "support:wifi",
+     "glossary:wifi7",
+     "support:audio",
+     "support:bluetooth"
+    ]
+   },
+   {
+    "id": "test-32",
+    "split": "test",
+    "lang": "en",
+    "question": "Is there a wired network connection speed listed?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "spec:storage",
+     "spec:os"
+    ]
+   },
+   {
+    "id": "test-33",
+    "split": "test",
+    "lang": "zh",
+    "question": "打字的手感深不深？鍵程多少？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "spec:os",
+     "spec:cpu",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-34",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it Windows Home or Pro?",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:webcam",
+     "faq:install_windows",
+     "glossary:tpm"
+    ]
+   },
+   {
+    "id": "test-35",
+    "split": "test",
+    "lang": "zh",
+    "question": "有沒有硬體加密用的安全晶片？",
+    "gold": [
+     [
+      "spec:security"
+     ],
+     [
+      "glossary:tpm"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "feature:gimate",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "test-36",
+    "split": "test",
+    "lang": "zh",
+    "question": "雷電介面是做什麼用的？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "spec:connectivity",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "test-37",
+    "split": "test",
+    "lang": "zh",
+    "question": "舊的路由器可以搭配 WiFi 7 用嗎？",
+    "gold": [
+     [
+      "glossary:wifi7"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:wifi7",
+     "feature:wifi_speed",
+     "spec:communications",
+     "support:wifi"
+    ]
+   },
+   {
+    "id": "test-38",
+    "split": "test",
+    "lang": "mix",
+    "question": "Advanced Optimus 是幹嘛的？",
+    "gold": [
+     [
+      "glossary:optimus"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:optimus",
+     "spec:display",
+     "spec:os",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "test-39",
+    "split": "test",
+    "lang": "en",
+    "question": "Why would I want Dynamic Boost?",
+    "gold": [
+     [
+      "glossary:dynamic_boost"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dynamic_boost",
+     "spec:models",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-40",
+    "split": "test",
+    "lang": "zh",
+    "question": "用手機的 PD 充電頭可以充這台嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ],
+     [
+      "glossary:power_delivery"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:charging",
+     "glossary:power_delivery",
+     "spec:adapter",
+     "support:download"
+    ]
+   }
+  ]
+ },
+ "qwen3-0.6b@cpu/vector": {
+  "summary": {
+   "latency_p50_ms": 263.1,
+   "dev": {
+    "n": 40,
+    "hit@1": 0.875,
+    "hit@3": 1.0,
+    "hit@4": 1.0,
+    "mrr": 0.938
+   },
+   "test": {
+    "n": 40,
+    "hit@1": 0.7,
+    "hit@3": 0.95,
+    "hit@4": 0.95,
+    "mrr": 0.813
+   },
+   "index_s": 47.05,
+   "vram_mib": -2,
+   "ram_mib": 846
+  },
+  "rows": [
+   {
+    "id": "dev-01",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台的處理器是哪一顆？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:npu",
+     "spec:models",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-02",
+    "split": "dev",
+    "lang": "zh",
+    "question": "CPU 有幾個核心？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:npu",
+     "spec:models",
+     "glossary:thunderbolt"
+    ]
+   },
+   {
+    "id": "dev-03",
+    "split": "dev",
+    "lang": "en",
+    "question": "What processor does this laptop use?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:npu",
+     "feature:gpu_tech",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-04",
+    "split": "dev",
+    "lang": "zh",
+    "question": "螢幕多大？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:dimensions",
+     "spec:display",
+     "feature:screen",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "dev-05",
+    "split": "dev",
+    "lang": "mix",
+    "question": "panel 的 refresh rate 有多高？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:gsync",
+     "glossary:oled",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "dev-06",
+    "split": "dev",
+    "lang": "en",
+    "question": "How bright can the screen get?",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:hdr",
+     "feature:screen",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "dev-07",
+    "split": "dev",
+    "lang": "zh",
+    "question": "記憶體最多可以加到多少？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-08",
+    "split": "dev",
+    "lang": "mix",
+    "question": "RAM 可以自己 upgrade 嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-09",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以裝幾條 SSD？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "compatibility:ssd",
+     "spec:memory",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-10",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is the maximum storage capacity?",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "spec:dimensions",
+     "spec:memory",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-11",
+    "split": "dev",
+    "lang": "zh",
+    "question": "BZH 的顯示卡是什麼？",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "glossary:optimus",
+     "glossary:hdr",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-12",
+    "split": "dev",
+    "lang": "mix",
+    "question": "BYH 的 VRAM 有多少？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-byh",
+     "spec:memory",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "dev-13",
+    "split": "dev",
+    "lang": "en",
+    "question": "What GPU does the BXH have?",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "feature:gpu_tech",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "dev-14",
+    "split": "dev",
+    "lang": "zh",
+    "question": "三個型號差在哪裡？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:dimensions",
+     "spec:not_listed",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "dev-15",
+    "split": "dev",
+    "lang": "en",
+    "question": "Which model has the most powerful GPU?",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:gpu-bxh",
+     "spec:models",
+     "spec:gpu-byh",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-16",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有幾個 USB 孔？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:thunderbolt",
+     "spec:keyboard"
+    ]
+   },
+   {
+    "id": "dev-17",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以外接螢幕嗎？用什麼接？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:connectivity",
+     "spec:ports",
+     "glossary:thunderbolt",
+     "spec:dimensions"
+    ]
+   },
+   {
+    "id": "dev-18",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have an HDMI port?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "spec:display",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-19",
+    "split": "dev",
+    "lang": "mix",
+    "question": "headphone jack 在哪一邊？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "support:audio",
+     "spec:audio"
+    ]
+   },
+   {
+    "id": "dev-20",
+    "split": "dev",
+    "lang": "zh",
+    "question": "電池多大？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "spec:dimensions",
+     "feature:charging",
+     "spec:weight"
+    ]
+   },
+   {
+    "id": "dev-21",
+    "split": "dev",
+    "lang": "en",
+    "question": "What's the battery capacity?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "spec:dimensions",
+     "spec:weight",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-22",
+    "split": "dev",
+    "lang": "zh",
+    "question": "充電器是幾瓦的？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:adapter",
+     "feature:charging",
+     "glossary:power_delivery",
+     "spec:battery"
+    ]
+   },
+   {
+    "id": "dev-23",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台有多重？",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:dimensions",
+     "spec:not_listed",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-24",
+    "split": "dev",
+    "lang": "en",
+    "question": "How thick is the laptop?",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:dimensions",
+     "spec:weight",
+     "feature:screen",
+     "spec:keyboard"
+    ]
+   },
+   {
+    "id": "dev-25",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有什麼顏色？",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:dimensions",
+     "spec:color",
+     "feature:screen",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-26",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以用臉部辨識登入嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "spec:not_listed",
+     "glossary:oled",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-27",
+    "split": "dev",
+    "lang": "mix",
+    "question": "webcam 解析度多少？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "spec:display",
+     "feature:screen",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-28",
+    "split": "dev",
+    "lang": "zh",
+    "question": "喇叭有幾顆？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:audio",
+     "feature:audio_tech",
+     "support:audio",
+     "feature:cooling"
+    ]
+   },
+   {
+    "id": "dev-29",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it support Bluetooth 5.4?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:communications",
+     "support:bluetooth",
+     "spec:dimensions",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "dev-30",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有線網路速度多快？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "glossary:thunderbolt",
+     "support:ethernet"
+    ]
+   },
+   {
+    "id": "dev-31",
+    "split": "dev",
+    "lang": "zh",
+    "question": "鍵盤有背光嗎？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "glossary:oled",
+     "support:keyboard",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-32",
+    "split": "dev",
+    "lang": "zh",
+    "question": "預裝什麼作業系統？",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:not_listed",
+     "glossary:thunderbolt",
+     "spec:communications"
+    ]
+   },
+   {
+    "id": "dev-33",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have a TPM?",
+    "gold": [
+     [
+      "spec:security"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "glossary:thunderbolt",
+     "feature:npu"
+    ]
+   },
+   {
+    "id": "dev-34",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Thunderbolt 5 比 4 快多少？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "feature:gpu_tech",
+     "glossary:pcie",
+     "glossary:ddr5"
+    ]
+   },
+   {
+    "id": "dev-35",
+    "split": "dev",
+    "lang": "zh",
+    "question": "OLED 會烙印嗎？",
+    "gold": [
+     [
+      "glossary:oled"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:oled",
+     "spec:display",
+     "feature:screen",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-36",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is G-SYNC?",
+    "gold": [
+     [
+      "glossary:gsync"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:gsync",
+     "spec:display",
+     "glossary:optimus",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-37",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Gen5 跟 Gen4 的 SSD 差多少？",
+    "gold": [
+     [
+      "glossary:pcie"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:pcie",
+     "compatibility:ssd",
+     "glossary:ddr5",
+     "spec:storage"
+    ]
+   },
+   {
+    "id": "dev-38",
+    "split": "dev",
+    "lang": "zh",
+    "question": "DDR4 可以插在 DDR5 插槽嗎？",
+    "gold": [
+     [
+      "glossary:ddr5"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:ddr5",
+     "compatibility:memory",
+     "glossary:pcie",
+     "spec:memory"
+    ]
+   },
+   {
+    "id": "dev-39",
+    "split": "dev",
+    "lang": "mix",
+    "question": "什麼是 DCI-P3？",
+    "gold": [
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "spec:display",
+     "glossary:hdr",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "dev-40",
+    "split": "dev",
+    "lang": "en",
+    "question": "What does N-key rollover mean?",
+    "gold": [
+     [
+      "glossary:n_key"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:n_key",
+     "spec:keyboard",
+     "glossary:gsync",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-01",
+    "split": "test",
+    "lang": "zh",
+    "question": "它用的是 Intel 還是什麼晶片？跑多快？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "glossary:thunderbolt",
+     "feature:npu",
+     "glossary:pcie"
+    ]
+   },
+   {
+    "id": "test-02",
+    "split": "test",
+    "lang": "en",
+    "question": "How many threads can it run at once?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "glossary:thunderbolt",
+     "feature:npu",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "test-03",
+    "split": "test",
+    "lang": "mix",
+    "question": "這台的 L3 cache 有多大？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:dimensions",
+     "spec:cpu",
+     "spec:gpu-bxh",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-04",
+    "split": "test",
+    "lang": "zh",
+    "question": "畫面是幾比幾的？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:gsync",
+     "feature:screen",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-05",
+    "split": "test",
+    "lang": "zh",
+    "question": "看電影黑色夠不夠黑？對比度數字是多少？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "glossary:hdr",
+     "spec:display",
+     "feature:screen",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "test-06",
+    "split": "test",
+    "lang": "en",
+    "question": "Is the color gamut good enough for photo editing?",
+    "gold": [
+     [
+      "spec:display"
+     ],
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "feature:screen",
+     "spec:display",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-07",
+    "split": "test",
+    "lang": "zh",
+    "question": "我想自己加 RAM，有空位嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:gpu-bzh",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "test-08",
+    "split": "test",
+    "lang": "en",
+    "question": "How fast is the DDR5 memory?",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:ddr5",
+     "compatibility:memory",
+     "spec:memory",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-09",
+    "split": "test",
+    "lang": "zh",
+    "question": "硬碟空間不夠的話能擴充到多大？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "compatibility:ssd",
+     "spec:connectivity",
+     "spec:memory"
+    ]
+   },
+   {
+    "id": "test-10",
+    "split": "test",
+    "lang": "mix",
+    "question": "M.2 slot 有支援 Gen5 嗎？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "compatibility:ssd",
+     "glossary:pcie",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-11",
+    "split": "test",
+    "lang": "zh",
+    "question": "保固外的問題要去哪裡查？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 6,
+    "top4": [
+     "spec:not_listed",
+     "support:download",
+     "spec:connectivity",
+     "glossary:tpm"
+    ]
+   },
+   {
+    "id": "test-12",
+    "split": "test",
+    "lang": "zh",
+    "question": "BXH 那款玩遊戲用的晶片有幾 GB？",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:cpu",
+     "spec:gpu-bxh",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "test-13",
+    "split": "test",
+    "lang": "en",
+    "question": "What is the BZH's boost clock?",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "glossary:dynamic_boost",
+     "support:bluetooth",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-14",
+    "split": "test",
+    "lang": "mix",
+    "question": "BYH 的 max power 幾瓦？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "glossary:dynamic_boost",
+     "glossary:thunderbolt",
+     "spec:battery"
+    ]
+   },
+   {
+    "id": "test-15",
+    "split": "test",
+    "lang": "zh",
+    "question": "預算有限，BZH、BYH、BXH 應該怎麼分？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "glossary:dynamic_boost",
+     "glossary:optimus",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-16",
+    "split": "test",
+    "lang": "en",
+    "question": "What's the difference between the three versions?",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:dimensions",
+     "spec:weight",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-17",
+    "split": "test",
+    "lang": "zh",
+    "question": "哪一款的顯存最小？",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "spec:gpu-bxh",
+     "spec:gpu-byh",
+     "spec:gpu-bzh",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "test-18",
+    "split": "test",
+    "lang": "zh",
+    "question": "隨身碟可以插哪裡？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "spec:connectivity",
+     "spec:storage",
+     "spec:ports",
+     "compatibility:ssd"
+    ]
+   },
+   {
+    "id": "test-19",
+    "split": "test",
+    "lang": "zh",
+    "question": "相機記憶卡能直接讀嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:memory",
+     "compatibility:memory",
+     "compatibility:ssd"
+    ]
+   },
+   {
+    "id": "test-20",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I connect two external monitors?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "spec:connectivity",
+     "spec:dimensions",
+     "spec:ports",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-21",
+    "split": "test",
+    "lang": "mix",
+    "question": "左邊有哪些 ports？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:thunderbolt",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-22",
+    "split": "test",
+    "lang": "zh",
+    "question": "拔掉插頭後靠多少瓦時撐著？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "feature:charging",
+     "glossary:power_delivery",
+     "spec:battery",
+     "spec:ports"
+    ]
+   },
+   {
+    "id": "test-23",
+    "split": "test",
+    "lang": "en",
+    "question": "How many watt-hours is it?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "feature:charging",
+     "spec:dimensions",
+     "spec:weight"
+    ]
+   },
+   {
+    "id": "test-24",
+    "split": "test",
+    "lang": "zh",
+    "question": "出門要帶的那顆電源供應器多少瓦？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:adapter",
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "test-25",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it heavy to carry around?",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:dimensions",
+     "spec:keyboard",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "test-26",
+    "split": "test",
+    "lang": "zh",
+    "question": "放得進 16 吋的包包嗎？長寬多少？",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:dimensions",
+     "spec:not_listed",
+     "spec:weight",
+     "spec:display"
+    ]
+   },
+   {
+    "id": "test-27",
+    "split": "test",
+    "lang": "en",
+    "question": "What color does it come in?",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:dimensions",
+     "spec:color",
+     "spec:weight",
+     "feature:exterior"
+    ]
+   },
+   {
+    "id": "test-28",
+    "split": "test",
+    "lang": "zh",
+    "question": "開會視訊畫質好嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 5,
+    "top4": [
+     "glossary:hdr",
+     "spec:display",
+     "glossary:gsync",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-29",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I log in with my face?",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "glossary:oled",
+     "glossary:optimus",
+     "spec:keyboard"
+    ]
+   },
+   {
+    "id": "test-30",
+    "split": "test",
+    "lang": "zh",
+    "question": "外放聲音有支援杜比嗎？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:audio_tech",
+     "spec:audio",
+     "spec:connectivity",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "test-31",
+    "split": "test",
+    "lang": "mix",
+    "question": "支援最新的 wireless 標準嗎？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:communications",
+     "glossary:wifi7",
+     "support:wifi",
+     "feature:wifi_speed"
+    ]
+   },
+   {
+    "id": "test-32",
+    "split": "test",
+    "lang": "en",
+    "question": "Is there a wired network connection speed listed?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "glossary:thunderbolt",
+     "spec:ports"
+    ]
+   },
+   {
+    "id": "test-33",
+    "split": "test",
+    "lang": "zh",
+    "question": "打字的手感深不深？鍵程多少？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "spec:dimensions",
+     "glossary:n_key",
+     "support:keyboard"
+    ]
+   },
+   {
+    "id": "test-34",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it Windows Home or Pro?",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:dimensions",
+     "spec:not_listed",
+     "spec:webcam"
+    ]
+   },
+   {
+    "id": "test-35",
+    "split": "test",
+    "lang": "zh",
+    "question": "有沒有硬體加密用的安全晶片？",
+    "gold": [
+     [
+      "spec:security"
+     ],
+     [
+      "glossary:tpm"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "compatibility:memory",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "test-36",
+    "split": "test",
+    "lang": "zh",
+    "question": "雷電介面是做什麼用的？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "test-37",
+    "split": "test",
+    "lang": "zh",
+    "question": "舊的路由器可以搭配 WiFi 7 用嗎？",
+    "gold": [
+     [
+      "glossary:wifi7"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:wifi7",
+     "spec:communications",
+     "support:wifi",
+     "feature:wifi_speed"
+    ]
+   },
+   {
+    "id": "test-38",
+    "split": "test",
+    "lang": "mix",
+    "question": "Advanced Optimus 是幹嘛的？",
+    "gold": [
+     [
+      "glossary:optimus"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:optimus",
+     "glossary:dynamic_boost",
+     "spec:gpu-byh",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "test-39",
+    "split": "test",
+    "lang": "en",
+    "question": "Why would I want Dynamic Boost?",
+    "gold": [
+     [
+      "glossary:dynamic_boost"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dynamic_boost",
+     "spec:gpu-bzh",
+     "spec:gpu-bxh",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-40",
+    "split": "test",
+    "lang": "zh",
+    "question": "用手機的 PD 充電頭可以充這台嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ],
+     [
+      "glossary:power_delivery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:connectivity",
+     "glossary:thunderbolt"
+    ]
+   }
+  ]
+ },
+ "qwen3-0.6b@cpu/hybrid": {
+  "summary": {
+   "latency_p50_ms": 186.2,
+   "dev": {
+    "n": 40,
+    "hit@1": 0.875,
+    "hit@3": 1.0,
+    "hit@4": 1.0,
+    "mrr": 0.933
+   },
+   "test": {
+    "n": 40,
+    "hit@1": 0.775,
+    "hit@3": 0.975,
+    "hit@4": 0.975,
+    "mrr": 0.855
+   },
+   "index_s": 47.05,
+   "vram_mib": 1,
+   "ram_mib": 846
+  },
+  "rows": [
+   {
+    "id": "dev-01",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台的處理器是哪一顆？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:npu",
+     "spec:models",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-02",
+    "split": "dev",
+    "lang": "zh",
+    "question": "CPU 有幾個核心？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:cooling",
+     "feature:npu",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-03",
+    "split": "dev",
+    "lang": "en",
+    "question": "What processor does this laptop use?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "spec:dimensions",
+     "spec:models",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-04",
+    "split": "dev",
+    "lang": "zh",
+    "question": "螢幕多大？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:screen",
+     "spec:display",
+     "spec:not_listed",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-05",
+    "split": "dev",
+    "lang": "mix",
+    "question": "panel 的 refresh rate 有多高？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:gsync",
+     "glossary:oled",
+     "feature:wifi_speed"
+    ]
+   },
+   {
+    "id": "dev-06",
+    "split": "dev",
+    "lang": "en",
+    "question": "How bright can the screen get?",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:hdr",
+     "feature:screen",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "dev-07",
+    "split": "dev",
+    "lang": "zh",
+    "question": "記憶體最多可以加到多少？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "spec:gpu-bzh",
+     "compatibility:memory",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-08",
+    "split": "dev",
+    "lang": "mix",
+    "question": "RAM 可以自己 upgrade 嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:connectivity",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-09",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以裝幾條 SSD？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "compatibility:ssd",
+     "spec:storage",
+     "glossary:pcie",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-10",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is the maximum storage capacity?",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "spec:gpu-bzh",
+     "spec:gpu-bxh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-11",
+    "split": "dev",
+    "lang": "zh",
+    "question": "BZH 的顯示卡是什麼？",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:optimus",
+     "glossary:hdr",
+     "spec:gpu-bzh",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-12",
+    "split": "dev",
+    "lang": "mix",
+    "question": "BYH 的 VRAM 有多少？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-byh",
+     "feature:cooling",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-13",
+    "split": "dev",
+    "lang": "en",
+    "question": "What GPU does the BXH have?",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "feature:gpu_tech",
+     "support:graphics"
+    ]
+   },
+   {
+    "id": "dev-14",
+    "split": "dev",
+    "lang": "zh",
+    "question": "三個型號差在哪裡？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "feature:gpu_tech",
+     "compatibility:memory",
+     "feature:npu"
+    ]
+   },
+   {
+    "id": "dev-15",
+    "split": "dev",
+    "lang": "en",
+    "question": "Which model has the most powerful GPU?",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-16",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有幾個 USB 孔？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:thunderbolt",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "dev-17",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以外接螢幕嗎？用什麼接？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "feature:screen",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "dev-18",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have an HDMI port?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "spec:display",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-19",
+    "split": "dev",
+    "lang": "mix",
+    "question": "headphone jack 在哪一邊？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:models",
+     "spec:connectivity",
+     "support:audio"
+    ]
+   },
+   {
+    "id": "dev-20",
+    "split": "dev",
+    "lang": "zh",
+    "question": "電池多大？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "feature:charging",
+     "spec:not_listed",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-21",
+    "split": "dev",
+    "lang": "en",
+    "question": "What's the battery capacity?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "spec:not_listed",
+     "spec:storage",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "dev-22",
+    "split": "dev",
+    "lang": "zh",
+    "question": "充電器是幾瓦的？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:adapter",
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:battery"
+    ]
+   },
+   {
+    "id": "dev-23",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台有多重？",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:dimensions",
+     "spec:not_listed",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-24",
+    "split": "dev",
+    "lang": "en",
+    "question": "How thick is the laptop?",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:dimensions",
+     "spec:weight",
+     "spec:gpu-bxh",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-25",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有什麼顏色？",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:color",
+     "feature:exterior",
+     "glossary:dci_p3",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-26",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以用臉部辨識登入嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "spec:not_listed",
+     "glossary:n_key",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "dev-27",
+    "split": "dev",
+    "lang": "mix",
+    "question": "webcam 解析度多少？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:display",
+     "spec:webcam",
+     "feature:screen",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-28",
+    "split": "dev",
+    "lang": "zh",
+    "question": "喇叭有幾顆？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:audio",
+     "feature:audio_tech",
+     "support:audio",
+     "feature:cooling"
+    ]
+   },
+   {
+    "id": "dev-29",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it support Bluetooth 5.4?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:communications",
+     "support:bluetooth",
+     "spec:ports",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-30",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有線網路速度多快？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "support:ethernet",
+     "glossary:thunderbolt"
+    ]
+   },
+   {
+    "id": "dev-31",
+    "split": "dev",
+    "lang": "zh",
+    "question": "鍵盤有背光嗎？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "glossary:oled",
+     "support:keyboard",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-32",
+    "split": "dev",
+    "lang": "zh",
+    "question": "預裝什麼作業系統？",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:not_listed",
+     "support:bios",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-33",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have a TPM?",
+    "gold": [
+     [
+      "spec:security"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "glossary:thunderbolt",
+     "feature:npu"
+    ]
+   },
+   {
+    "id": "dev-34",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Thunderbolt 5 比 4 快多少？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "glossary:pcie",
+     "glossary:ddr5",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "dev-35",
+    "split": "dev",
+    "lang": "zh",
+    "question": "OLED 會烙印嗎？",
+    "gold": [
+     [
+      "glossary:oled"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:oled",
+     "spec:display",
+     "glossary:hdr",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "dev-36",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is G-SYNC?",
+    "gold": [
+     [
+      "glossary:gsync"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:gsync",
+     "spec:display",
+     "feature:gimate",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "dev-37",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Gen5 跟 Gen4 的 SSD 差多少？",
+    "gold": [
+     [
+      "glossary:pcie"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:pcie",
+     "compatibility:ssd",
+     "spec:storage",
+     "glossary:ddr5"
+    ]
+   },
+   {
+    "id": "dev-38",
+    "split": "dev",
+    "lang": "zh",
+    "question": "DDR4 可以插在 DDR5 插槽嗎？",
+    "gold": [
+     [
+      "glossary:ddr5"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:ddr5",
+     "spec:memory",
+     "compatibility:memory",
+     "glossary:pcie"
+    ]
+   },
+   {
+    "id": "dev-39",
+    "split": "dev",
+    "lang": "mix",
+    "question": "什麼是 DCI-P3？",
+    "gold": [
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "spec:display",
+     "feature:screen",
+     "spec:keyboard"
+    ]
+   },
+   {
+    "id": "dev-40",
+    "split": "dev",
+    "lang": "en",
+    "question": "What does N-key rollover mean?",
+    "gold": [
+     [
+      "glossary:n_key"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:n_key",
+     "spec:keyboard",
+     "glossary:gsync",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-01",
+    "split": "test",
+    "lang": "zh",
+    "question": "它用的是 Intel 還是什麼晶片？跑多快？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "spec:security",
+     "glossary:thunderbolt",
+     "feature:npu"
+    ]
+   },
+   {
+    "id": "test-02",
+    "split": "test",
+    "lang": "en",
+    "question": "How many threads can it run at once?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "glossary:thunderbolt",
+     "feature:npu",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "test-03",
+    "split": "test",
+    "lang": "mix",
+    "question": "這台的 L3 cache 有多大？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "compatibility:memory",
+     "spec:display",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "test-04",
+    "split": "test",
+    "lang": "zh",
+    "question": "畫面是幾比幾的？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:gsync",
+     "glossary:oled",
+     "spec:display",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-05",
+    "split": "test",
+    "lang": "zh",
+    "question": "看電影黑色夠不夠黑？對比度數字是多少？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:hdr",
+     "glossary:oled",
+     "spec:display",
+     "glossary:dci_p3"
+    ]
+   },
+   {
+    "id": "test-06",
+    "split": "test",
+    "lang": "en",
+    "question": "Is the color gamut good enough for photo editing?",
+    "gold": [
+     [
+      "spec:display"
+     ],
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "spec:color",
+     "feature:exterior",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-07",
+    "split": "test",
+    "lang": "zh",
+    "question": "我想自己加 RAM，有空位嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:connectivity",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-08",
+    "split": "test",
+    "lang": "en",
+    "question": "How fast is the DDR5 memory?",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:ddr5",
+     "compatibility:memory",
+     "spec:memory",
+     "glossary:pcie"
+    ]
+   },
+   {
+    "id": "test-09",
+    "split": "test",
+    "lang": "zh",
+    "question": "硬碟空間不夠的話能擴充到多大？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "spec:connectivity",
+     "compatibility:ssd",
+     "spec:memory"
+    ]
+   },
+   {
+    "id": "test-10",
+    "split": "test",
+    "lang": "mix",
+    "question": "M.2 slot 有支援 Gen5 嗎？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "compatibility:ssd",
+     "glossary:pcie",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "test-11",
+    "split": "test",
+    "lang": "zh",
+    "question": "保固外的問題要去哪裡查？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "support:download",
+     "spec:not_listed",
+     "spec:storage",
+     "compatibility:ssd"
+    ]
+   },
+   {
+    "id": "test-12",
+    "split": "test",
+    "lang": "zh",
+    "question": "BXH 那款玩遊戲用的晶片有幾 GB？",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "compatibility:memory",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-13",
+    "split": "test",
+    "lang": "en",
+    "question": "What is the BZH's boost clock?",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bzh",
+     "glossary:dynamic_boost",
+     "support:bluetooth"
+    ]
+   },
+   {
+    "id": "test-14",
+    "split": "test",
+    "lang": "mix",
+    "question": "BYH 的 max power 幾瓦？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:adapter",
+     "spec:gpu-byh",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "test-15",
+    "split": "test",
+    "lang": "zh",
+    "question": "預算有限，BZH、BYH、BXH 應該怎麼分？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "support:bluetooth",
+     "feature:npu",
+     "support:bios"
+    ]
+   },
+   {
+    "id": "test-16",
+    "split": "test",
+    "lang": "en",
+    "question": "What's the difference between the three versions?",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "compatibility:memory",
+     "glossary:thunderbolt",
+     "spec:dimensions"
+    ]
+   },
+   {
+    "id": "test-17",
+    "split": "test",
+    "lang": "zh",
+    "question": "哪一款的顯存最小？",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "spec:gpu-byh",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-18",
+    "split": "test",
+    "lang": "zh",
+    "question": "隨身碟可以插哪裡？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 5,
+    "top4": [
+     "spec:connectivity",
+     "faq:install_windows",
+     "support:download",
+     "spec:storage"
+    ]
+   },
+   {
+    "id": "test-19",
+    "split": "test",
+    "lang": "zh",
+    "question": "相機記憶卡能直接讀嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:memory",
+     "compatibility:memory",
+     "glossary:ddr5"
+    ]
+   },
+   {
+    "id": "test-20",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I connect two external monitors?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "spec:connectivity",
+     "spec:dimensions",
+     "spec:ports",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-21",
+    "split": "test",
+    "lang": "mix",
+    "question": "左邊有哪些 ports？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:thunderbolt",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-22",
+    "split": "test",
+    "lang": "zh",
+    "question": "拔掉插頭後靠多少瓦時撐著？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "feature:charging",
+     "glossary:power_delivery",
+     "spec:ports"
+    ]
+   },
+   {
+    "id": "test-23",
+    "split": "test",
+    "lang": "en",
+    "question": "How many watt-hours is it?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:not_listed",
+     "spec:battery",
+     "feature:charging",
+     "spec:dimensions"
+    ]
+   },
+   {
+    "id": "test-24",
+    "split": "test",
+    "lang": "zh",
+    "question": "出門要帶的那顆電源供應器多少瓦？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:adapter",
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "test-25",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it heavy to carry around?",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:dimensions",
+     "spec:keyboard",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "test-26",
+    "split": "test",
+    "lang": "zh",
+    "question": "放得進 16 吋的包包嗎？長寬多少？",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:dimensions",
+     "spec:display",
+     "spec:models",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "test-27",
+    "split": "test",
+    "lang": "en",
+    "question": "What color does it come in?",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:color",
+     "feature:exterior",
+     "glossary:dci_p3",
+     "spec:dimensions"
+    ]
+   },
+   {
+    "id": "test-28",
+    "split": "test",
+    "lang": "zh",
+    "question": "開會視訊畫質好嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "spec:models",
+     "glossary:hdr",
+     "spec:display"
+    ]
+   },
+   {
+    "id": "test-29",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I log in with my face?",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "feature:gimate",
+     "glossary:oled",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-30",
+    "split": "test",
+    "lang": "zh",
+    "question": "外放聲音有支援杜比嗎？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:audio",
+     "feature:audio_tech",
+     "glossary:hdr",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-31",
+    "split": "test",
+    "lang": "mix",
+    "question": "支援最新的 wireless 標準嗎？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "support:wifi",
+     "glossary:wifi7",
+     "spec:communications",
+     "support:bluetooth"
+    ]
+   },
+   {
+    "id": "test-32",
+    "split": "test",
+    "lang": "en",
+    "question": "Is there a wired network connection speed listed?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "spec:storage",
+     "glossary:thunderbolt"
+    ]
+   },
+   {
+    "id": "test-33",
+    "split": "test",
+    "lang": "zh",
+    "question": "打字的手感深不深？鍵程多少？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "spec:dimensions",
+     "glossary:n_key",
+     "support:keyboard"
+    ]
+   },
+   {
+    "id": "test-34",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it Windows Home or Pro?",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:webcam",
+     "support:storage",
+     "glossary:tpm"
+    ]
+   },
+   {
+    "id": "test-35",
+    "split": "test",
+    "lang": "zh",
+    "question": "有沒有硬體加密用的安全晶片？",
+    "gold": [
+     [
+      "spec:security"
+     ],
+     [
+      "glossary:tpm"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "spec:not_listed",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-36",
+    "split": "test",
+    "lang": "zh",
+    "question": "雷電介面是做什麼用的？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "spec:connectivity",
+     "spec:ports",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "test-37",
+    "split": "test",
+    "lang": "zh",
+    "question": "舊的路由器可以搭配 WiFi 7 用嗎？",
+    "gold": [
+     [
+      "glossary:wifi7"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:wifi7",
+     "spec:communications",
+     "feature:wifi_speed",
+     "support:wifi"
+    ]
+   },
+   {
+    "id": "test-38",
+    "split": "test",
+    "lang": "mix",
+    "question": "Advanced Optimus 是幹嘛的？",
+    "gold": [
+     [
+      "glossary:optimus"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:optimus",
+     "spec:display",
+     "glossary:dynamic_boost",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-39",
+    "split": "test",
+    "lang": "en",
+    "question": "Why would I want Dynamic Boost?",
+    "gold": [
+     [
+      "glossary:dynamic_boost"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dynamic_boost",
+     "spec:gpu-bzh",
+     "spec:gpu-bxh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-40",
+    "split": "test",
+    "lang": "zh",
+    "question": "用手機的 PD 充電頭可以充這台嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ],
+     [
+      "glossary:power_delivery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:adapter",
+     "spec:connectivity"
+    ]
+   }
+  ]
+ },
+ "qwen3-0.6b@gpu/vector": {
+  "summary": {
+   "latency_p50_ms": 18.7,
+   "dev": {
+    "n": 40,
+    "hit@1": 0.875,
+    "hit@3": 1.0,
+    "hit@4": 1.0,
+    "mrr": 0.938
+   },
+   "test": {
+    "n": 40,
+    "hit@1": 0.7,
+    "hit@3": 0.95,
+    "hit@4": 0.95,
+    "mrr": 0.813
+   },
+   "index_s": 1.89,
+   "vram_mib": 855,
+   "ram_mib": 1019
+  },
+  "rows": [
+   {
+    "id": "dev-01",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台的處理器是哪一顆？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:npu",
+     "spec:models",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-02",
+    "split": "dev",
+    "lang": "zh",
+    "question": "CPU 有幾個核心？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:npu",
+     "spec:models",
+     "glossary:thunderbolt"
+    ]
+   },
+   {
+    "id": "dev-03",
+    "split": "dev",
+    "lang": "en",
+    "question": "What processor does this laptop use?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:npu",
+     "feature:gpu_tech",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-04",
+    "split": "dev",
+    "lang": "zh",
+    "question": "螢幕多大？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:dimensions",
+     "spec:display",
+     "feature:screen",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "dev-05",
+    "split": "dev",
+    "lang": "mix",
+    "question": "panel 的 refresh rate 有多高？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:gsync",
+     "glossary:oled",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "dev-06",
+    "split": "dev",
+    "lang": "en",
+    "question": "How bright can the screen get?",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:hdr",
+     "feature:screen",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "dev-07",
+    "split": "dev",
+    "lang": "zh",
+    "question": "記憶體最多可以加到多少？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-08",
+    "split": "dev",
+    "lang": "mix",
+    "question": "RAM 可以自己 upgrade 嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-09",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以裝幾條 SSD？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "compatibility:ssd",
+     "spec:memory",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-10",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is the maximum storage capacity?",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "spec:dimensions",
+     "spec:memory",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-11",
+    "split": "dev",
+    "lang": "zh",
+    "question": "BZH 的顯示卡是什麼？",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "glossary:optimus",
+     "glossary:hdr",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-12",
+    "split": "dev",
+    "lang": "mix",
+    "question": "BYH 的 VRAM 有多少？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-byh",
+     "spec:memory",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "dev-13",
+    "split": "dev",
+    "lang": "en",
+    "question": "What GPU does the BXH have?",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "feature:gpu_tech",
+     "spec:cpu"
+    ]
+   },
+   {
+    "id": "dev-14",
+    "split": "dev",
+    "lang": "zh",
+    "question": "三個型號差在哪裡？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:dimensions",
+     "spec:not_listed",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "dev-15",
+    "split": "dev",
+    "lang": "en",
+    "question": "Which model has the most powerful GPU?",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:gpu-bxh",
+     "spec:models",
+     "spec:gpu-byh",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-16",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有幾個 USB 孔？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:thunderbolt",
+     "spec:keyboard"
+    ]
+   },
+   {
+    "id": "dev-17",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以外接螢幕嗎？用什麼接？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:connectivity",
+     "spec:ports",
+     "glossary:thunderbolt",
+     "spec:dimensions"
+    ]
+   },
+   {
+    "id": "dev-18",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have an HDMI port?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "spec:display",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-19",
+    "split": "dev",
+    "lang": "mix",
+    "question": "headphone jack 在哪一邊？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "support:audio",
+     "spec:audio"
+    ]
+   },
+   {
+    "id": "dev-20",
+    "split": "dev",
+    "lang": "zh",
+    "question": "電池多大？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "spec:dimensions",
+     "feature:charging",
+     "spec:weight"
+    ]
+   },
+   {
+    "id": "dev-21",
+    "split": "dev",
+    "lang": "en",
+    "question": "What's the battery capacity?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "spec:dimensions",
+     "spec:weight",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-22",
+    "split": "dev",
+    "lang": "zh",
+    "question": "充電器是幾瓦的？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:adapter",
+     "feature:charging",
+     "glossary:power_delivery",
+     "spec:battery"
+    ]
+   },
+   {
+    "id": "dev-23",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台有多重？",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:dimensions",
+     "spec:not_listed",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-24",
+    "split": "dev",
+    "lang": "en",
+    "question": "How thick is the laptop?",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:dimensions",
+     "spec:weight",
+     "feature:screen",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "dev-25",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有什麼顏色？",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:dimensions",
+     "spec:color",
+     "feature:screen",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-26",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以用臉部辨識登入嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "spec:not_listed",
+     "glossary:oled",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-27",
+    "split": "dev",
+    "lang": "mix",
+    "question": "webcam 解析度多少？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "spec:display",
+     "feature:screen",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-28",
+    "split": "dev",
+    "lang": "zh",
+    "question": "喇叭有幾顆？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:audio",
+     "feature:audio_tech",
+     "support:audio",
+     "feature:cooling"
+    ]
+   },
+   {
+    "id": "dev-29",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it support Bluetooth 5.4?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:communications",
+     "support:bluetooth",
+     "feature:gpu_tech",
+     "spec:dimensions"
+    ]
+   },
+   {
+    "id": "dev-30",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有線網路速度多快？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "glossary:thunderbolt",
+     "support:ethernet"
+    ]
+   },
+   {
+    "id": "dev-31",
+    "split": "dev",
+    "lang": "zh",
+    "question": "鍵盤有背光嗎？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "glossary:oled",
+     "support:keyboard",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-32",
+    "split": "dev",
+    "lang": "zh",
+    "question": "預裝什麼作業系統？",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:not_listed",
+     "glossary:thunderbolt",
+     "spec:communications"
+    ]
+   },
+   {
+    "id": "dev-33",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have a TPM?",
+    "gold": [
+     [
+      "spec:security"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "glossary:thunderbolt",
+     "feature:npu"
+    ]
+   },
+   {
+    "id": "dev-34",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Thunderbolt 5 比 4 快多少？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "feature:gpu_tech",
+     "glossary:pcie",
+     "glossary:ddr5"
+    ]
+   },
+   {
+    "id": "dev-35",
+    "split": "dev",
+    "lang": "zh",
+    "question": "OLED 會烙印嗎？",
+    "gold": [
+     [
+      "glossary:oled"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:oled",
+     "spec:display",
+     "feature:screen",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-36",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is G-SYNC?",
+    "gold": [
+     [
+      "glossary:gsync"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:gsync",
+     "spec:display",
+     "glossary:optimus",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-37",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Gen5 跟 Gen4 的 SSD 差多少？",
+    "gold": [
+     [
+      "glossary:pcie"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:pcie",
+     "compatibility:ssd",
+     "glossary:ddr5",
+     "spec:storage"
+    ]
+   },
+   {
+    "id": "dev-38",
+    "split": "dev",
+    "lang": "zh",
+    "question": "DDR4 可以插在 DDR5 插槽嗎？",
+    "gold": [
+     [
+      "glossary:ddr5"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:ddr5",
+     "compatibility:memory",
+     "glossary:pcie",
+     "spec:memory"
+    ]
+   },
+   {
+    "id": "dev-39",
+    "split": "dev",
+    "lang": "mix",
+    "question": "什麼是 DCI-P3？",
+    "gold": [
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "spec:display",
+     "glossary:hdr",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "dev-40",
+    "split": "dev",
+    "lang": "en",
+    "question": "What does N-key rollover mean?",
+    "gold": [
+     [
+      "glossary:n_key"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:n_key",
+     "spec:keyboard",
+     "glossary:gsync",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-01",
+    "split": "test",
+    "lang": "zh",
+    "question": "它用的是 Intel 還是什麼晶片？跑多快？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "glossary:thunderbolt",
+     "feature:npu",
+     "glossary:pcie"
+    ]
+   },
+   {
+    "id": "test-02",
+    "split": "test",
+    "lang": "en",
+    "question": "How many threads can it run at once?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "glossary:thunderbolt",
+     "feature:npu",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-03",
+    "split": "test",
+    "lang": "mix",
+    "question": "這台的 L3 cache 有多大？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:dimensions",
+     "spec:cpu",
+     "spec:gpu-bxh",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-04",
+    "split": "test",
+    "lang": "zh",
+    "question": "畫面是幾比幾的？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:gsync",
+     "feature:screen",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-05",
+    "split": "test",
+    "lang": "zh",
+    "question": "看電影黑色夠不夠黑？對比度數字是多少？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "glossary:hdr",
+     "spec:display",
+     "feature:screen",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "test-06",
+    "split": "test",
+    "lang": "en",
+    "question": "Is the color gamut good enough for photo editing?",
+    "gold": [
+     [
+      "spec:display"
+     ],
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "feature:screen",
+     "spec:display",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-07",
+    "split": "test",
+    "lang": "zh",
+    "question": "我想自己加 RAM，有空位嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-08",
+    "split": "test",
+    "lang": "en",
+    "question": "How fast is the DDR5 memory?",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:ddr5",
+     "compatibility:memory",
+     "spec:memory",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-09",
+    "split": "test",
+    "lang": "zh",
+    "question": "硬碟空間不夠的話能擴充到多大？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "compatibility:ssd",
+     "spec:connectivity",
+     "spec:memory"
+    ]
+   },
+   {
+    "id": "test-10",
+    "split": "test",
+    "lang": "mix",
+    "question": "M.2 slot 有支援 Gen5 嗎？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "compatibility:ssd",
+     "glossary:pcie",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-11",
+    "split": "test",
+    "lang": "zh",
+    "question": "保固外的問題要去哪裡查？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 6,
+    "top4": [
+     "spec:not_listed",
+     "support:download",
+     "spec:connectivity",
+     "glossary:tpm"
+    ]
+   },
+   {
+    "id": "test-12",
+    "split": "test",
+    "lang": "zh",
+    "question": "BXH 那款玩遊戲用的晶片有幾 GB？",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:cpu",
+     "spec:gpu-bxh",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-13",
+    "split": "test",
+    "lang": "en",
+    "question": "What is the BZH's boost clock?",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "glossary:dynamic_boost",
+     "spec:gpu-bzh",
+     "support:bluetooth"
+    ]
+   },
+   {
+    "id": "test-14",
+    "split": "test",
+    "lang": "mix",
+    "question": "BYH 的 max power 幾瓦？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "glossary:dynamic_boost",
+     "glossary:thunderbolt",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-15",
+    "split": "test",
+    "lang": "zh",
+    "question": "預算有限，BZH、BYH、BXH 應該怎麼分？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "glossary:dynamic_boost",
+     "glossary:optimus",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-16",
+    "split": "test",
+    "lang": "en",
+    "question": "What's the difference between the three versions?",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:dimensions",
+     "spec:weight",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-17",
+    "split": "test",
+    "lang": "zh",
+    "question": "哪一款的顯存最小？",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "spec:gpu-bxh",
+     "spec:gpu-byh",
+     "spec:gpu-bzh",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "test-18",
+    "split": "test",
+    "lang": "zh",
+    "question": "隨身碟可以插哪裡？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "spec:connectivity",
+     "spec:storage",
+     "spec:ports",
+     "compatibility:ssd"
+    ]
+   },
+   {
+    "id": "test-19",
+    "split": "test",
+    "lang": "zh",
+    "question": "相機記憶卡能直接讀嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:memory",
+     "compatibility:memory",
+     "compatibility:ssd"
+    ]
+   },
+   {
+    "id": "test-20",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I connect two external monitors?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "spec:connectivity",
+     "spec:dimensions",
+     "spec:ports",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-21",
+    "split": "test",
+    "lang": "mix",
+    "question": "左邊有哪些 ports？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:thunderbolt",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-22",
+    "split": "test",
+    "lang": "zh",
+    "question": "拔掉插頭後靠多少瓦時撐著？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "feature:charging",
+     "glossary:power_delivery",
+     "spec:battery",
+     "spec:ports"
+    ]
+   },
+   {
+    "id": "test-23",
+    "split": "test",
+    "lang": "en",
+    "question": "How many watt-hours is it?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "feature:charging",
+     "spec:dimensions",
+     "spec:weight"
+    ]
+   },
+   {
+    "id": "test-24",
+    "split": "test",
+    "lang": "zh",
+    "question": "出門要帶的那顆電源供應器多少瓦？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:adapter",
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "test-25",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it heavy to carry around?",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:dimensions",
+     "spec:keyboard",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "test-26",
+    "split": "test",
+    "lang": "zh",
+    "question": "放得進 16 吋的包包嗎？長寬多少？",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:dimensions",
+     "spec:not_listed",
+     "spec:weight",
+     "spec:display"
+    ]
+   },
+   {
+    "id": "test-27",
+    "split": "test",
+    "lang": "en",
+    "question": "What color does it come in?",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:dimensions",
+     "spec:color",
+     "spec:weight",
+     "feature:exterior"
+    ]
+   },
+   {
+    "id": "test-28",
+    "split": "test",
+    "lang": "zh",
+    "question": "開會視訊畫質好嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 5,
+    "top4": [
+     "glossary:hdr",
+     "spec:display",
+     "glossary:gsync",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-29",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I log in with my face?",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "glossary:oled",
+     "spec:keyboard",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-30",
+    "split": "test",
+    "lang": "zh",
+    "question": "外放聲音有支援杜比嗎？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:audio_tech",
+     "spec:audio",
+     "spec:connectivity",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "test-31",
+    "split": "test",
+    "lang": "mix",
+    "question": "支援最新的 wireless 標準嗎？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:communications",
+     "glossary:wifi7",
+     "support:wifi",
+     "feature:wifi_speed"
+    ]
+   },
+   {
+    "id": "test-32",
+    "split": "test",
+    "lang": "en",
+    "question": "Is there a wired network connection speed listed?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "glossary:thunderbolt",
+     "spec:ports"
+    ]
+   },
+   {
+    "id": "test-33",
+    "split": "test",
+    "lang": "zh",
+    "question": "打字的手感深不深？鍵程多少？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "spec:dimensions",
+     "support:keyboard",
+     "glossary:n_key"
+    ]
+   },
+   {
+    "id": "test-34",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it Windows Home or Pro?",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:dimensions",
+     "spec:not_listed",
+     "spec:webcam"
+    ]
+   },
+   {
+    "id": "test-35",
+    "split": "test",
+    "lang": "zh",
+    "question": "有沒有硬體加密用的安全晶片？",
+    "gold": [
+     [
+      "spec:security"
+     ],
+     [
+      "glossary:tpm"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "compatibility:memory",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "test-36",
+    "split": "test",
+    "lang": "zh",
+    "question": "雷電介面是做什麼用的？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "test-37",
+    "split": "test",
+    "lang": "zh",
+    "question": "舊的路由器可以搭配 WiFi 7 用嗎？",
+    "gold": [
+     [
+      "glossary:wifi7"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:wifi7",
+     "spec:communications",
+     "support:wifi",
+     "feature:wifi_speed"
+    ]
+   },
+   {
+    "id": "test-38",
+    "split": "test",
+    "lang": "mix",
+    "question": "Advanced Optimus 是幹嘛的？",
+    "gold": [
+     [
+      "glossary:optimus"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:optimus",
+     "glossary:dynamic_boost",
+     "spec:gpu-byh",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "test-39",
+    "split": "test",
+    "lang": "en",
+    "question": "Why would I want Dynamic Boost?",
+    "gold": [
+     [
+      "glossary:dynamic_boost"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dynamic_boost",
+     "spec:gpu-bzh",
+     "spec:gpu-bxh",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-40",
+    "split": "test",
+    "lang": "zh",
+    "question": "用手機的 PD 充電頭可以充這台嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ],
+     [
+      "glossary:power_delivery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:connectivity",
+     "glossary:thunderbolt"
+    ]
+   }
+  ]
+ },
+ "qwen3-0.6b@gpu/hybrid": {
+  "summary": {
+   "latency_p50_ms": 18.6,
+   "dev": {
+    "n": 40,
+    "hit@1": 0.875,
+    "hit@3": 1.0,
+    "hit@4": 1.0,
+    "mrr": 0.933
+   },
+   "test": {
+    "n": 40,
+    "hit@1": 0.775,
+    "hit@3": 0.975,
+    "hit@4": 0.975,
+    "mrr": 0.855
+   },
+   "index_s": 1.89,
+   "vram_mib": 854,
+   "ram_mib": 1019
+  },
+  "rows": [
+   {
+    "id": "dev-01",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台的處理器是哪一顆？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:npu",
+     "spec:models",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-02",
+    "split": "dev",
+    "lang": "zh",
+    "question": "CPU 有幾個核心？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "feature:cooling",
+     "feature:npu",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-03",
+    "split": "dev",
+    "lang": "en",
+    "question": "What processor does this laptop use?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "spec:models",
+     "spec:dimensions",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-04",
+    "split": "dev",
+    "lang": "zh",
+    "question": "螢幕多大？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:screen",
+     "spec:display",
+     "spec:not_listed",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-05",
+    "split": "dev",
+    "lang": "mix",
+    "question": "panel 的 refresh rate 有多高？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:gsync",
+     "glossary:oled",
+     "feature:wifi_speed"
+    ]
+   },
+   {
+    "id": "dev-06",
+    "split": "dev",
+    "lang": "en",
+    "question": "How bright can the screen get?",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:display",
+     "glossary:hdr",
+     "feature:screen",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "dev-07",
+    "split": "dev",
+    "lang": "zh",
+    "question": "記憶體最多可以加到多少？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "spec:gpu-bzh",
+     "compatibility:memory",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-08",
+    "split": "dev",
+    "lang": "mix",
+    "question": "RAM 可以自己 upgrade 嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:connectivity",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-09",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以裝幾條 SSD？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "compatibility:ssd",
+     "spec:storage",
+     "glossary:pcie",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-10",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is the maximum storage capacity?",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "spec:gpu-bzh",
+     "spec:gpu-bxh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-11",
+    "split": "dev",
+    "lang": "zh",
+    "question": "BZH 的顯示卡是什麼？",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:optimus",
+     "glossary:hdr",
+     "spec:gpu-bzh",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-12",
+    "split": "dev",
+    "lang": "mix",
+    "question": "BYH 的 VRAM 有多少？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-byh",
+     "feature:cooling",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-13",
+    "split": "dev",
+    "lang": "en",
+    "question": "What GPU does the BXH have?",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "feature:gpu_tech",
+     "support:graphics"
+    ]
+   },
+   {
+    "id": "dev-14",
+    "split": "dev",
+    "lang": "zh",
+    "question": "三個型號差在哪裡？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "feature:gpu_tech",
+     "compatibility:memory",
+     "feature:npu"
+    ]
+   },
+   {
+    "id": "dev-15",
+    "split": "dev",
+    "lang": "en",
+    "question": "Which model has the most powerful GPU?",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "spec:gpu-bzh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "dev-16",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有幾個 USB 孔？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:thunderbolt",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "dev-17",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以外接螢幕嗎？用什麼接？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "feature:screen",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "dev-18",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have an HDMI port?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "spec:display",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-19",
+    "split": "dev",
+    "lang": "mix",
+    "question": "headphone jack 在哪一邊？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:models",
+     "spec:connectivity",
+     "support:audio"
+    ]
+   },
+   {
+    "id": "dev-20",
+    "split": "dev",
+    "lang": "zh",
+    "question": "電池多大？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "feature:charging",
+     "spec:not_listed",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-21",
+    "split": "dev",
+    "lang": "en",
+    "question": "What's the battery capacity?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "spec:not_listed",
+     "spec:storage",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "dev-22",
+    "split": "dev",
+    "lang": "zh",
+    "question": "充電器是幾瓦的？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:adapter",
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:battery"
+    ]
+   },
+   {
+    "id": "dev-23",
+    "split": "dev",
+    "lang": "zh",
+    "question": "這台有多重？",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:dimensions",
+     "spec:not_listed",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "dev-24",
+    "split": "dev",
+    "lang": "en",
+    "question": "How thick is the laptop?",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:dimensions",
+     "spec:weight",
+     "spec:gpu-bxh",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "dev-25",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有什麼顏色？",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:color",
+     "glossary:dci_p3",
+     "feature:exterior",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-26",
+    "split": "dev",
+    "lang": "zh",
+    "question": "可以用臉部辨識登入嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "spec:not_listed",
+     "glossary:n_key",
+     "glossary:oled"
+    ]
+   },
+   {
+    "id": "dev-27",
+    "split": "dev",
+    "lang": "mix",
+    "question": "webcam 解析度多少？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:display",
+     "spec:webcam",
+     "feature:screen",
+     "glossary:hdr"
+    ]
+   },
+   {
+    "id": "dev-28",
+    "split": "dev",
+    "lang": "zh",
+    "question": "喇叭有幾顆？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:audio",
+     "feature:audio_tech",
+     "support:audio",
+     "feature:cooling"
+    ]
+   },
+   {
+    "id": "dev-29",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it support Bluetooth 5.4?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:communications",
+     "support:bluetooth",
+     "spec:ports",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "dev-30",
+    "split": "dev",
+    "lang": "zh",
+    "question": "有線網路速度多快？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "support:ethernet",
+     "glossary:thunderbolt"
+    ]
+   },
+   {
+    "id": "dev-31",
+    "split": "dev",
+    "lang": "zh",
+    "question": "鍵盤有背光嗎？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "glossary:oled",
+     "support:keyboard",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "dev-32",
+    "split": "dev",
+    "lang": "zh",
+    "question": "預裝什麼作業系統？",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:not_listed",
+     "support:bios",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "dev-33",
+    "split": "dev",
+    "lang": "en",
+    "question": "Does it have a TPM?",
+    "gold": [
+     [
+      "spec:security"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "glossary:thunderbolt",
+     "feature:npu"
+    ]
+   },
+   {
+    "id": "dev-34",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Thunderbolt 5 比 4 快多少？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "glossary:pcie",
+     "glossary:ddr5",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "dev-35",
+    "split": "dev",
+    "lang": "zh",
+    "question": "OLED 會烙印嗎？",
+    "gold": [
+     [
+      "glossary:oled"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:oled",
+     "spec:display",
+     "glossary:hdr",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "dev-36",
+    "split": "dev",
+    "lang": "en",
+    "question": "What is G-SYNC?",
+    "gold": [
+     [
+      "glossary:gsync"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:gsync",
+     "spec:display",
+     "feature:gimate",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "dev-37",
+    "split": "dev",
+    "lang": "zh",
+    "question": "Gen5 跟 Gen4 的 SSD 差多少？",
+    "gold": [
+     [
+      "glossary:pcie"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:pcie",
+     "compatibility:ssd",
+     "spec:storage",
+     "glossary:ddr5"
+    ]
+   },
+   {
+    "id": "dev-38",
+    "split": "dev",
+    "lang": "zh",
+    "question": "DDR4 可以插在 DDR5 插槽嗎？",
+    "gold": [
+     [
+      "glossary:ddr5"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:ddr5",
+     "spec:memory",
+     "compatibility:memory",
+     "glossary:pcie"
+    ]
+   },
+   {
+    "id": "dev-39",
+    "split": "dev",
+    "lang": "mix",
+    "question": "什麼是 DCI-P3？",
+    "gold": [
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "spec:display",
+     "feature:screen",
+     "spec:keyboard"
+    ]
+   },
+   {
+    "id": "dev-40",
+    "split": "dev",
+    "lang": "en",
+    "question": "What does N-key rollover mean?",
+    "gold": [
+     [
+      "glossary:n_key"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:n_key",
+     "spec:keyboard",
+     "glossary:gsync",
+     "glossary:optimus"
+    ]
+   },
+   {
+    "id": "test-01",
+    "split": "test",
+    "lang": "zh",
+    "question": "它用的是 Intel 還是什麼晶片？跑多快？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "glossary:thunderbolt",
+     "spec:security",
+     "feature:npu"
+    ]
+   },
+   {
+    "id": "test-02",
+    "split": "test",
+    "lang": "en",
+    "question": "How many threads can it run at once?",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "glossary:thunderbolt",
+     "feature:npu",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-03",
+    "split": "test",
+    "lang": "mix",
+    "question": "這台的 L3 cache 有多大？",
+    "gold": [
+     [
+      "spec:cpu"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:cpu",
+     "compatibility:memory",
+     "spec:display",
+     "spec:models"
+    ]
+   },
+   {
+    "id": "test-04",
+    "split": "test",
+    "lang": "zh",
+    "question": "畫面是幾比幾的？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:gsync",
+     "glossary:oled",
+     "spec:display",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-05",
+    "split": "test",
+    "lang": "zh",
+    "question": "看電影黑色夠不夠黑？對比度數字是多少？",
+    "gold": [
+     [
+      "spec:display"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:hdr",
+     "glossary:oled",
+     "spec:display",
+     "glossary:dci_p3"
+    ]
+   },
+   {
+    "id": "test-06",
+    "split": "test",
+    "lang": "en",
+    "question": "Is the color gamut good enough for photo editing?",
+    "gold": [
+     [
+      "spec:display"
+     ],
+     [
+      "glossary:dci_p3"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dci_p3",
+     "spec:color",
+     "feature:exterior",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-07",
+    "split": "test",
+    "lang": "zh",
+    "question": "我想自己加 RAM，有空位嗎？",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:memory",
+     "compatibility:memory",
+     "spec:connectivity",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-08",
+    "split": "test",
+    "lang": "en",
+    "question": "How fast is the DDR5 memory?",
+    "gold": [
+     [
+      "spec:memory"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "glossary:ddr5",
+     "compatibility:memory",
+     "spec:memory",
+     "glossary:pcie"
+    ]
+   },
+   {
+    "id": "test-09",
+    "split": "test",
+    "lang": "zh",
+    "question": "硬碟空間不夠的話能擴充到多大？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "spec:connectivity",
+     "compatibility:ssd",
+     "spec:memory"
+    ]
+   },
+   {
+    "id": "test-10",
+    "split": "test",
+    "lang": "mix",
+    "question": "M.2 slot 有支援 Gen5 嗎？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:storage",
+     "compatibility:ssd",
+     "glossary:pcie",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "test-11",
+    "split": "test",
+    "lang": "zh",
+    "question": "保固外的問題要去哪裡查？",
+    "gold": [
+     [
+      "spec:storage"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "support:download",
+     "spec:not_listed",
+     "spec:storage",
+     "support:bios"
+    ]
+   },
+   {
+    "id": "test-12",
+    "split": "test",
+    "lang": "zh",
+    "question": "BXH 那款玩遊戲用的晶片有幾 GB？",
+    "gold": [
+     [
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "compatibility:memory",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-13",
+    "split": "test",
+    "lang": "en",
+    "question": "What is the BZH's boost clock?",
+    "gold": [
+     [
+      "spec:gpu-bzh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bzh",
+     "glossary:dynamic_boost",
+     "support:bluetooth"
+    ]
+   },
+   {
+    "id": "test-14",
+    "split": "test",
+    "lang": "mix",
+    "question": "BYH 的 max power 幾瓦？",
+    "gold": [
+     [
+      "spec:gpu-byh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:adapter",
+     "spec:gpu-byh",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "test-15",
+    "split": "test",
+    "lang": "zh",
+    "question": "預算有限，BZH、BYH、BXH 應該怎麼分？",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "support:bluetooth",
+     "feature:npu",
+     "support:bios"
+    ]
+   },
+   {
+    "id": "test-16",
+    "split": "test",
+    "lang": "en",
+    "question": "What's the difference between the three versions?",
+    "gold": [
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "compatibility:memory",
+     "glossary:thunderbolt",
+     "spec:dimensions"
+    ]
+   },
+   {
+    "id": "test-17",
+    "split": "test",
+    "lang": "zh",
+    "question": "哪一款的顯存最小？",
+    "gold": [
+     [
+      "spec:gpu-bzh",
+      "spec:gpu-byh",
+      "spec:gpu-bxh"
+     ],
+     [
+      "spec:models"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:models",
+     "spec:gpu-bxh",
+     "spec:gpu-byh",
+     "spec:gpu-bzh"
+    ]
+   },
+   {
+    "id": "test-18",
+    "split": "test",
+    "lang": "zh",
+    "question": "隨身碟可以插哪裡？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 5,
+    "top4": [
+     "spec:connectivity",
+     "faq:install_windows",
+     "support:download",
+     "spec:storage"
+    ]
+   },
+   {
+    "id": "test-19",
+    "split": "test",
+    "lang": "zh",
+    "question": "相機記憶卡能直接讀嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:memory",
+     "compatibility:memory",
+     "glossary:ddr5"
+    ]
+   },
+   {
+    "id": "test-20",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I connect two external monitors?",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "spec:connectivity",
+     "spec:dimensions",
+     "spec:ports",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-21",
+    "split": "test",
+    "lang": "mix",
+    "question": "左邊有哪些 ports？",
+    "gold": [
+     [
+      "spec:ports"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:ports",
+     "spec:connectivity",
+     "glossary:thunderbolt",
+     "feature:screen"
+    ]
+   },
+   {
+    "id": "test-22",
+    "split": "test",
+    "lang": "zh",
+    "question": "拔掉插頭後靠多少瓦時撐著？",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:battery",
+     "feature:charging",
+     "glossary:power_delivery",
+     "spec:ports"
+    ]
+   },
+   {
+    "id": "test-23",
+    "split": "test",
+    "lang": "en",
+    "question": "How many watt-hours is it?",
+    "gold": [
+     [
+      "spec:battery"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "spec:not_listed",
+     "spec:battery",
+     "feature:charging",
+     "spec:dimensions"
+    ]
+   },
+   {
+    "id": "test-24",
+    "split": "test",
+    "lang": "zh",
+    "question": "出門要帶的那顆電源供應器多少瓦？",
+    "gold": [
+     [
+      "spec:adapter"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:adapter",
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:connectivity"
+    ]
+   },
+   {
+    "id": "test-25",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it heavy to carry around?",
+    "gold": [
+     [
+      "spec:weight"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:weight",
+     "spec:dimensions",
+     "spec:keyboard",
+     "spec:not_listed"
+    ]
+   },
+   {
+    "id": "test-26",
+    "split": "test",
+    "lang": "zh",
+    "question": "放得進 16 吋的包包嗎？長寬多少？",
+    "gold": [
+     [
+      "spec:dimensions"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:dimensions",
+     "spec:display",
+     "spec:models",
+     "compatibility:memory"
+    ]
+   },
+   {
+    "id": "test-27",
+    "split": "test",
+    "lang": "en",
+    "question": "What color does it come in?",
+    "gold": [
+     [
+      "spec:color"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:color",
+     "feature:exterior",
+     "glossary:dci_p3",
+     "spec:dimensions"
+    ]
+   },
+   {
+    "id": "test-28",
+    "split": "test",
+    "lang": "zh",
+    "question": "開會視訊畫質好嗎？",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "spec:models",
+     "glossary:hdr",
+     "spec:display"
+    ]
+   },
+   {
+    "id": "test-29",
+    "split": "test",
+    "lang": "en",
+    "question": "Can I log in with my face?",
+    "gold": [
+     [
+      "spec:webcam"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:webcam",
+     "feature:gimate",
+     "glossary:oled",
+     "spec:keyboard"
+    ]
+   },
+   {
+    "id": "test-30",
+    "split": "test",
+    "lang": "zh",
+    "question": "外放聲音有支援杜比嗎？",
+    "gold": [
+     [
+      "spec:audio"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:audio",
+     "feature:audio_tech",
+     "glossary:hdr",
+     "feature:gpu_tech"
+    ]
+   },
+   {
+    "id": "test-31",
+    "split": "test",
+    "lang": "mix",
+    "question": "支援最新的 wireless 標準嗎？",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 3,
+    "top4": [
+     "support:wifi",
+     "glossary:wifi7",
+     "spec:communications",
+     "support:bluetooth"
+    ]
+   },
+   {
+    "id": "test-32",
+    "split": "test",
+    "lang": "en",
+    "question": "Is there a wired network connection speed listed?",
+    "gold": [
+     [
+      "spec:communications"
+     ]
+    ],
+    "rank": 2,
+    "top4": [
+     "feature:wifi_speed",
+     "spec:communications",
+     "spec:storage",
+     "glossary:thunderbolt"
+    ]
+   },
+   {
+    "id": "test-33",
+    "split": "test",
+    "lang": "zh",
+    "question": "打字的手感深不深？鍵程多少？",
+    "gold": [
+     [
+      "spec:keyboard"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:keyboard",
+     "spec:dimensions",
+     "support:keyboard",
+     "glossary:n_key"
+    ]
+   },
+   {
+    "id": "test-34",
+    "split": "test",
+    "lang": "en",
+    "question": "Is it Windows Home or Pro?",
+    "gold": [
+     [
+      "spec:os"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:os",
+     "spec:webcam",
+     "support:storage",
+     "glossary:tpm"
+    ]
+   },
+   {
+    "id": "test-35",
+    "split": "test",
+    "lang": "zh",
+    "question": "有沒有硬體加密用的安全晶片？",
+    "gold": [
+     [
+      "spec:security"
+     ],
+     [
+      "glossary:tpm"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "spec:security",
+     "glossary:tpm",
+     "spec:not_listed",
+     "spec:gpu-bxh"
+    ]
+   },
+   {
+    "id": "test-36",
+    "split": "test",
+    "lang": "zh",
+    "question": "雷電介面是做什麼用的？",
+    "gold": [
+     [
+      "glossary:thunderbolt"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:thunderbolt",
+     "spec:connectivity",
+     "spec:ports",
+     "glossary:power_delivery"
+    ]
+   },
+   {
+    "id": "test-37",
+    "split": "test",
+    "lang": "zh",
+    "question": "舊的路由器可以搭配 WiFi 7 用嗎？",
+    "gold": [
+     [
+      "glossary:wifi7"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:wifi7",
+     "spec:communications",
+     "feature:wifi_speed",
+     "support:wifi"
+    ]
+   },
+   {
+    "id": "test-38",
+    "split": "test",
+    "lang": "mix",
+    "question": "Advanced Optimus 是幹嘛的？",
+    "gold": [
+     [
+      "glossary:optimus"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:optimus",
+     "spec:display",
+     "glossary:dynamic_boost",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-39",
+    "split": "test",
+    "lang": "en",
+    "question": "Why would I want Dynamic Boost?",
+    "gold": [
+     [
+      "glossary:dynamic_boost"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:dynamic_boost",
+     "spec:gpu-bzh",
+     "spec:gpu-bxh",
+     "spec:gpu-byh"
+    ]
+   },
+   {
+    "id": "test-40",
+    "split": "test",
+    "lang": "zh",
+    "question": "用手機的 PD 充電頭可以充這台嗎？",
+    "gold": [
+     [
+      "spec:ports"
+     ],
+     [
+      "glossary:power_delivery"
+     ]
+    ],
+    "rank": 1,
+    "top4": [
+     "glossary:power_delivery",
+     "feature:charging",
+     "spec:adapter",
+     "spec:connectivity"
+    ]
+   }
+  ]
+ }
+}

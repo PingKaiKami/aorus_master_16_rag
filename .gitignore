@@ -1,0 +1,23 @@
+# 原始網頁（含追蹤碼與整站內容）不公開；repo 只放 data/snapshot 的精簡版
+data/raw/
+
+# 模型與推論引擎執行檔
+models/
+*.gguf
+bin/
+
+# 執行期產物
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_tmp/
+
+# 金鑰
+.env
+
+# 向量快取，首次執行時自動建立
+data/index/

@@ -1,0 +1,18 @@
+{
+  "_說明": "aliases：出現即視為該品牌。ambiguous：本身是常用字，需搭配其他競品訊號才算。比對前會統一大小寫、全形，並移除字母間的分隔符號。",
+  "competitors": [
+    {"name": "ASUS", "aliases": ["asus", "華碩", "华硕", "rog", "玩家共和國", "敗家之眼", "败家之眼", "zephyrus", "西風之神", "zenbook", "vivobook", "tuf gaming", "rog strix", "strix scar"], "ambiguous": ["strix", "tuf", "scar"]},
+    {"name": "MSI", "aliases": ["msi", "微星", "龍魂", "titan 18", "raider 16", "raider 18", "raider ge"], "ambiguous": ["raider", "titan", "stealth", "vector", "katana", "crosshair"]},
+    {"name": "Acer", "aliases": ["acer", "宏碁", "宏基", "predator helios", "掠奪者", "nitro 5", "nitro v"], "ambiguous": ["predator", "helios", "nitro"]},
+    {"name": "Lenovo", "aliases": ["lenovo", "聯想筆電", "聯想電腦", "联想", "thinkpad", "ideapad", "拯救者", "legion pro", "legion 5", "legion 7", "legion 9"], "ambiguous": ["legion", "yoga", "聯想"]},
+    {"name": "Dell / Alienware", "aliases": ["dell", "戴爾", "alienware", "外星人筆電", "外星人電腦", "xps 14", "xps 16"], "ambiguous": ["外星人", "xps", "area-51"]},
+    {"name": "HP", "aliases": ["hp", "惠普", "omen 16", "omen max", "victus", "暗影精靈"], "ambiguous": ["omen", "spectre"]},
+    {"name": "Razer", "aliases": ["razer", "雷蛇", "razer blade", "blade 14", "blade 16", "blade 18"], "ambiguous": ["blade"]},
+    {"name": "Apple", "aliases": ["macbook", "mac book", "蘋果筆電", "apple", "macbook pro"], "ambiguous": ["蘋果", "mac", "m4 max", "m5 max"]},
+    {"name": "Samsung", "aliases": ["samsung", "三星", "galaxy book"], "ambiguous": []},
+    {"name": "LG", "aliases": ["lg gram", "樂金", "lg"], "ambiguous": ["gram"]},
+    {"name": "Microsoft Surface", "aliases": ["surface laptop", "surface pro", "surface book"], "ambiguous": ["surface"]},
+    {"name": "XMG / Clevo / Mechrevo", "aliases": ["xmg", "clevo", "藍天電腦", "mechrevo", "機械革命", "机械革命", "機械師"], "ambiguous": []}
+  ],
+  "other_gigabyte": ["aorus master 18", "aorus elite", "aorus 15", "aorus 17", "aorus 5", "aorus 7", "gigabyte aero", "aero x16", "aero 16", "aero 14", "gigabyte g5", "gigabyte g6", "gigabyte a16", "gigabyte gaming a16", "技嘉 g6", "技嘉 a16"]
+}

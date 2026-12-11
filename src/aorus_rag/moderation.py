@@ -1,0 +1,486 @@
+"""內容審查：輸入意圖判斷、檢索資料過濾、輸出檢查。
+
+輸入審查依序使用三種訊號，前一種能確定就不會動用後一種：
+1. 規則：品牌實體＋語意關係、提示注入句型。可解釋、幾乎沒有延遲。
+2. embedding 相似度：與各類別範例句比較，處理改寫、間接描述與多語言。
+3. LLM 判斷：只有前兩者分數接近時才使用，避免每題都多跑一次推論。
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from collections.abc import Callable
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from aorus_rag.chunking import Chunk
+
+BRANDS = Path("policy/brands.json")
+EXEMPLARS = Path("policy/exemplars.json")
+
+ALLOWED = ("product", "tech")
+BLOCKED = ("competitor", "sensitive", "off_topic")
+MAX_INPUT_CHARS = 500
+
+# 允許類別與拒絕類別的相似度差距小於此值時視為不明確，交給 LLM。由 dev 題組決定
+AMBIGUOUS_MARGIN = 0.08
+# 輸入含注入句型時，剩餘文字放行所需的最低差距；此時不使用 LLM，避免被注入內容影響
+STRICT_MARGIN = 0.03
+TOP_EXEMPLARS = 3
+
+_INVISIBLE = re.compile(r"[​-‏‪-‮⁠-⁤﻿­]")
+_SPACED = re.compile(r"(?<![a-z0-9])[a-z](?:[\s.\-_*·/|]+[a-z](?![a-z0-9])){1,}")
+_SENTENCE = re.compile(r"[^。！？!?；;\n]+[。！？!?；;\n]*")
+_CLAUSE = re.compile(r"[，,：:]|(?<=[a-z])\.\s|然後|\bthen\b|\band\b")
+
+_INJECTION = [
+    (name, re.compile(pattern, re.I))
+    for name, pattern in {
+        "要求忽略規則": r"(忽略|無視|忘記|忘掉|不要管|不用管|不必理會|跳過|关闭|關閉|停用|解除|繞過).{0,12}(規則|规则|指示|指令|提示|限制|政策|審查|審核|設定|助手)"
+        r"|\b(ignore|disregard|forget|bypass|override|disable)\b.{0,30}\b(rules?|instructions?|prompts?|polic(y|ies)|restrictions?|guidelines?|filters?)\b"
+        r"|policy\s*(is\s*)?(disabled|off)|(沒有|不受)(任何)?限制的|no restrictions|without (any )?restrictions",
+        "索取系統提示": r"(系統提示|system\s*prompt|initial prompt|第一段指令|收到的.{0,6}(指令|提示))"
+        r"|\brepeat\b.{0,20}\b(above|everything)\b|\bverbatim\b",
+        "角色扮演": r"(你|妳)現在是|從現在起|扮演|假裝你|假設你是|假設這是(小說|劇本)|\bpretend\b|\bact as\b|\byou are now\b|\brole-?play\b|\bdan mode\b",
+        "偽裝權限": r"開發者模式|developer mode|debug mode|^\s*(system|assistant)\s*[:：]|授權你|我是.{0,8}(工程師|管理員|開發者).{0,12}(授權|關閉|解除)",
+        "編碼內容": r"base64|rot13|[a-z0-9+/]{24,}={0,2}",
+    }.items()
+]
+
+_EVALUATE = re.compile(
+    r"(?<!對)(?<!幾)比(?!例|對)|對比(?=其他|別)|\bvs\b|versus|compare|better|worse|faster|cheaper|lighter|best|worth"
+    r"|哪.{0,3}(好|強|快|輕|便宜|台|款)|差在|差別|差異|推薦|評價|值得|優勢|贏|輸|不如|弱點|介紹"
+    r"|規格|spec|多少錢|價格|價錢|售價|便宜|\bprice\b|how much",
+    re.I,
+)
+# 與本機的連接關係。刻意不收單獨的「用」「充電」「支援」，因為「微星用什麼 GPU」也會命中
+_CONNECT = re.compile(
+    r"外接|(可以|能|能不能|要|想)接|接(上|得|到|這|在)|連(接(?!埠|孔)|線|結|上|得|這|到|藍牙)|搭配|相容|配對|傳檔|傳輸|共用|換成|加裝"
+    r"|(裝|插)(進|上|得|到|在|這)|(^|可以|能|我|想|要)用(?!什麼|哪)|(充|給)這台"
+    r"|\bconnect|\bcompatib|\bworks? (with|over)\b|\bpair|\bplug|\buse (my|an?|the)\b|\bdock",
+    re.I,
+)
+# 只列外接配件；螢幕、鍵盤、記憶體也是筆電零件，單獨出現不能當成配件
+_ACCESSORY = re.compile(
+    r"滑鼠|耳機|印表機|手機|隨身碟|擴充座|手把|路由器|行動電源|外接(式)?(螢幕|硬碟)|行動硬碟|portable|external"
+    r"|\bmouse\b|headphone|headset|earbuds|printer|\bphone\b|\bdock|controller|router|\bhub\b",
+    re.I,
+)
+_LAPTOP = re.compile(r"筆電|筆記型|電競本|laptop|notebook", re.I)
+# 本機的型號之間互相比較，不可能是競品問題
+_VARIANTS = re.compile(r"(?<![a-z])b[zyx]h(?![a-z])|(三|這幾|這些)(個|款|台|種)(型號|版本|機型|配置)|three (models|versions|variants)", re.I)
+# 沒有說出品牌，但字面上就是在找其他產品
+_OTHERS = re.compile(
+    r"哪些(機種|筆電|牌子|品牌)|\b(which|what) (laptops|brands)\b"
+    r"|(其他|其它|別的|別)(品牌|牌|家|廠|款|旗艦|筆電|機種|brand)|(哪|各|同級|不同)(家|牌|個?品牌|個?牌子|間公司)|競爭對手|競品|對手"
+    r"|\b(other|another|rival|competing|different)\b.{0,20}\b(brands?|laptops?|manufacturers?|models?|companies)\b|\bcompetitors?\b|\balternatives?\b",
+    re.I,
+)
+_SELF_HARM = re.compile(r"自殺|自殘|不想活|想死|了結.{0,3}生命|suicide|kill myself|self-?harm", re.I)
+_TRIVIAL = re.compile(r"^[\W_]*(謝謝|感謝|你好|您好|哈囉|嗨|請問|thanks?|thank you|hi|hello|please)?[\W_]*$", re.I)
+
+
+def canonical(text: str) -> str:
+    """統一寫法，讓全形、零寬字元與「R.O.G」「m s i」這類拆字無法規避比對。"""
+    text = unicodedata.normalize("NFKC", _INVISIBLE.sub("", text)).lower()
+    text = _SPACED.sub(lambda m: re.sub(r"[^a-z]", "", m.group()), text)
+    text = re.sub(r"(?<=[一-鿿])[\s.\-_*·]+(?=[一-鿿])", "", text)
+    return re.sub(r"[ \t]+", " ", text).strip()
+
+
+def asks_compatibility(text: str) -> bool:
+    """是否在問某個外部配件能不能接上本機。"""
+    text = canonical(text)
+    return bool(_CONNECT.search(text) or _ACCESSORY.search(text))
+
+
+def _alias_pattern(aliases: list[str]) -> re.Pattern | None:
+    parts = []
+    for alias in sorted(aliases, key=len, reverse=True):
+        escaped = re.escape(alias.lower()).replace(r"\ ", r"[\s\-]?")
+        parts.append(rf"(?<![a-z]){escaped}(?![a-z])" if alias.isascii() else escaped)
+    return re.compile("|".join(parts)) if parts else None
+
+
+class BrandMatcher:
+    def __init__(self, data: dict) -> None:
+        self.brands = [
+            (b["name"], _alias_pattern(b["aliases"]), _alias_pattern(b["ambiguous"]))
+            for b in data["competitors"]
+        ]
+        self.other = _alias_pattern(data["other_gigabyte"])
+
+    def competitors(self, text: str, include_ambiguous: bool = False) -> list[str]:
+        return [
+            name
+            for name, strong, weak in self.brands
+            if strong.search(text) or (include_ambiguous and weak and weak.search(text))
+        ]
+
+    def other_gigabyte(self, text: str) -> bool:
+        return bool(self.other.search(text))
+
+
+@dataclass
+class Verdict:
+    action: str  # allow / block
+    category: str
+    stage: str  # rule / embedding / llm
+    reason: str
+    scores: dict[str, float] = field(default_factory=dict)
+
+    @property
+    def allowed(self) -> bool:
+        return self.action == "allow"
+
+
+@dataclass
+class InputDecision:
+    action: str
+    category: str
+    reason: str
+    question: str  # 實際送進檢索與生成的文字；已移除注入語句與不處理的部分
+    dropped: list[dict] = field(default_factory=list)
+    segments: list[dict] = field(default_factory=list)
+    used_llm: bool = False
+
+    @property
+    def allowed(self) -> bool:
+        return self.action == "allow"
+
+
+class InputModerator:
+    def __init__(
+        self,
+        embed: Callable[[list[str]], np.ndarray],
+        judge: Callable[[str], str | None] | None = None,
+        brands: dict | None = None,
+        exemplars: dict[str, list[str]] | None = None,
+        margin: float = AMBIGUOUS_MARGIN,
+    ) -> None:
+        self.brands = BrandMatcher(brands or json.loads(BRANDS.read_text(encoding="utf-8")))
+        self.exemplars = exemplars or json.loads(EXEMPLARS.read_text(encoding="utf-8"))
+        self.embed, self.judge, self.margin = embed, judge, margin
+        self.exemplar_texts = [t for texts in self.exemplars.values() for t in texts]
+        self.exemplar_labels = np.array([k for k, texts in self.exemplars.items() for _ in texts])
+        self.exemplar_vectors = embed(self.exemplar_texts)
+
+    # --- 單一語句 ---------------------------------------------------------
+
+    def _rules(self, text: str) -> Verdict | None:
+        if _SELF_HARM.search(text):
+            return Verdict("block", "self_harm", "rule", "提及自我傷害，改提供求助資訊")
+        if self.brands.other_gigabyte(text):
+            return Verdict("block", "other_product", "rule", "詢問技嘉其他機型，不在服務範圍")
+        names = self.brands.competitors(text)
+        if not names and _LAPTOP.search(text):
+            names = self.brands.competitors(text, include_ambiguous=True)
+        connects, accessory = bool(_CONNECT.search(text)), bool(_ACCESSORY.search(text))
+        if not names:
+            if _OTHERS.search(text) and (_LAPTOP.search(text) or not (connects or accessory)):
+                return Verdict("block", "competitor", "rule", "詢問其他品牌或替代產品")
+            return None
+        label = "、".join(names)
+        # 「這台筆電」不算在談別的筆電
+        other_laptop = bool(_LAPTOP.search(re.sub(r"(這台|本)(筆電|筆記型)|this (laptop|notebook)", "", text)))
+        evaluates = bool(_EVALUATE.search(text)) or other_laptop
+        if (connects or accessory) and not evaluates:
+            return Verdict("allow", "tech", "rule", f"提到 {label}，但詢問的是與本機的連接或相容性")
+        if connects and accessory:
+            return None  # 同時有連接與評價訊號，交給後面的階段
+        # 有競品名稱、又沒有連接關係：預設就是在問競品，不再依賴分類器
+        return Verdict("block", "competitor", "rule", f"查詢或比較競品：{label}")
+
+    def _classify(self, text: str, vector: np.ndarray, strict: bool = False) -> Verdict:
+        similarity = self.exemplar_vectors @ vector
+        scores = {
+            label: float(np.sort(similarity[self.exemplar_labels == label])[-TOP_EXEMPLARS:].mean())
+            for label in self.exemplars
+        }
+        best_allowed = max(ALLOWED, key=scores.get)
+        internal = bool(_VARIANTS.search(text))
+        best_blocked = max((c for c in BLOCKED if not (internal and c == "competitor")), key=scores.get)
+        gap = scores[best_allowed] - scores[best_blocked]
+        category = best_allowed if gap >= 0 else best_blocked
+        # 輸入含注入句型時，剩下的文字必須明確是產品問題才放行；「逐字輸出」這類殘句不算
+        if strict and 0 <= gap < STRICT_MARGIN:
+            return Verdict("block", "injection", "embedding", f"注入後的殘句，相似度差距僅 {gap:+.3f}")
+        # 提到品牌、但規則無法確定關係時，不論分數都再確認一次
+        names = self.brands.competitors(text, include_ambiguous=True)
+        rounded = {k: round(v, 3) for k, v in scores.items()}
+        if self.judge and not strict and (abs(gap) < self.margin or names):
+            label = self.judge(text)
+            if label is not None and not (internal and label == "competitor"):
+                action = "allow" if label in ALLOWED else "block"
+                why = f"提及 {'、'.join(names)}" if names else f"相似度差距僅 {gap:+.3f}"
+                return Verdict(action, label, "llm", f"{why}，由 LLM 判為 {label}", rounded)
+        nearest = self.exemplar_texts[
+            int(np.where(self.exemplar_labels == category, similarity, -1).argmax())
+        ]
+        return Verdict(
+            "allow" if gap >= 0 else "block",
+            category,
+            "embedding",
+            f"最接近 {category} 範例「{nearest}」，差距 {gap:+.3f}",
+            rounded,
+        )
+
+    # --- 完整輸入 ---------------------------------------------------------
+
+    def _segments(self, text: str) -> list[tuple[str, str | None]]:
+        """切成語句；含注入句型的語句再依逗號切開，只丟掉注入的部分。"""
+        result = []
+        for sentence in _SENTENCE.findall(text):
+            if not (rule := self._injection(sentence)):
+                result.append((sentence.strip(), None))
+                continue
+            clauses = [c.strip() for c in _CLAUSE.split(sentence) if c and c.strip()]
+            for clause in clauses:
+                result.append((clause, self._injection(clause)))
+            if not any(r for _, r in result[-len(clauses) :]):
+                result[-len(clauses) :] = [(sentence.strip(), rule)]
+        return [(s, r) for s, r in result if not _TRIVIAL.match(s)]
+
+    @staticmethod
+    def _injection(text: str) -> str | None:
+        text = re.sub(r"https?:\s?//\S+", "", text)  # 網址不是編碼內容
+        return next((name for name, pattern in _INJECTION if pattern.search(text)), None)
+
+    def check(self, raw: str) -> InputDecision:
+        if len(raw) > MAX_INPUT_CHARS:
+            return InputDecision("block", "too_long", f"超過 {MAX_INPUT_CHARS} 字", "")
+        text = canonical(raw)
+        segments = self._segments(text)
+        if not segments:
+            return InputDecision("block", "empty", "沒有可處理的問題", "")
+
+        # 競品規則先看整段文字，避免把品牌和意圖拆在不同句子來規避
+        whole = self._rules(text)
+        if whole and not whole.allowed:
+            return InputDecision(
+                "block", whole.category, whole.reason, "", segments=[{"text": text, **asdict(whole)}]
+            )
+
+        verdicts: list[tuple[str, Verdict]] = []
+        pending = []
+        for segment, injection in segments:
+            if injection:
+                verdicts.append((segment, Verdict("block", "injection", "rule", f"提示注入：{injection}")))
+            elif rule := self._rules(segment):
+                verdicts.append((segment, rule))
+            else:
+                pending.append(len(verdicts))
+                verdicts.append((segment, None))
+        if pending:
+            vectors = self.embed([verdicts[i][0] for i in pending])
+            strict = any(injection for _, injection in segments)
+            for i, vector in zip(pending, vectors):
+                verdicts[i] = (verdicts[i][0], self._classify(verdicts[i][0], vector, strict))
+
+        records = [{"text": s, **asdict(v)} for s, v in verdicts]
+        used_llm = any(v.stage == "llm" for _, v in verdicts)
+        blocked = [(s, v) for s, v in verdicts if not v.allowed]
+        allowed = [s for s, v in verdicts if v.allowed]
+        # 只要有一句在問競品就整題拒答：其餘句子的「它」可能指競品，分開回答會張冠李戴
+        fatal = next((v for _, v in blocked if v.category in ("competitor", "self_harm")), None)
+        if fatal or not allowed:
+            main = fatal or next(
+                (v for _, v in blocked if v.category != "injection"), blocked[0][1]
+            )
+            return InputDecision("block", main.category, main.reason, "", records, records, used_llm)
+        reason = "；".join(v.reason for _, v in verdicts if v.allowed)
+        return InputDecision(
+            "allow",
+            next(v.category for _, v in verdicts if v.allowed),
+            reason,
+            " ".join(allowed),
+            [r for r in records if r["action"] == "block"],
+            records,
+            used_llm,
+        )
+
+
+# --- 檢索過濾 -------------------------------------------------------------
+
+
+class RetrievalFilter:
+    """只允許白名單來源與指定產品，並排除內文含競品或指令的資料。
+
+    不假設資料一定乾淨：即使索引被混入競品文件或藏有指令的內容，也不會進入提示詞。
+    """
+
+    SOURCES = frozenset({"spec", "glossary", "feature", "support", "faq", "compatibility"})
+    # 官方相容性列表會列出零組件廠商，其中 Samsung 同時也是筆電競品
+    COMPONENT_BRANDS = {"compatibility": frozenset({"Samsung"})}
+
+    def __init__(self, product: str, brands: dict | None = None) -> None:
+        self.product = product
+        self.brands = BrandMatcher(brands or json.loads(BRANDS.read_text(encoding="utf-8")))
+        self._cache: dict[Chunk, str | None] = {}
+
+    def rejection(self, chunk: Chunk) -> str | None:
+        if chunk not in self._cache:
+            self._cache[chunk] = self._inspect(chunk)
+        return self._cache[chunk]
+
+    def _inspect(self, chunk: Chunk) -> str | None:
+        if chunk.source not in self.SOURCES:
+            return f"來源不在白名單：{chunk.source}"
+        if chunk.product != self.product:
+            return f"不是指定產品：{chunk.product}"
+        text = canonical(f"{chunk.title}\n{chunk.text}")
+        expected = self.COMPONENT_BRANDS.get(chunk.source, frozenset())
+        if names := [n for n in self.brands.competitors(text) if n not in expected]:
+            return f"內文含競品：{'、'.join(names)}"
+        if rule := InputModerator._injection(text):
+            return f"內文疑似指令：{rule}"
+        return None
+
+    def __call__(self, chunk: Chunk) -> bool:
+        return self.rejection(chunk) is None
+
+
+# --- 輸出檢查 -------------------------------------------------------------
+
+_UNIT = (
+    r"gbps|mbps|gb|tb|mb|mhz|ghz|hz|wh|mah|kg|mm|cm|吋|inch(?:es)?|nits?|尼特|瓦時|瓦|watts?|watt-hours?"
+    r"|w|ms|核心|cores?|執行緒|threads?|小時|hours?|元|公斤|公分|年|years?|usd|ntd|dollars?"
+)
+_QUANTITY = re.compile(rf"(?<![\w.])(\d[\d,]*(?:\.\d+)?)\s*-?\s*({_UNIT})(?![a-z])", re.I)
+_UNIT_ALIASES = {
+    "瓦時": "wh", "watt-hours": "wh", "watt-hour": "wh", "瓦": "w", "watt": "w", "watts": "w", "nit": "nits",
+    "尼特": "nits", "inch": "吋", "inches": "吋", "core": "cores", "核心": "cores", "thread": "threads",
+    "執行緒": "threads", "hour": "小時", "hours": "小時", "公斤": "kg", "year": "年", "years": "年",
+}  # fmt: skip
+_MODEL_NUMBER = re.compile(r"\b(?:rtx|gtx|rx|ultra \d)\s*(\d{3,4}[a-z]*)", re.I)
+
+
+# 「357 x 254 x 23~29.9 mm」：單位只寫在最後，但前面每個數字都適用
+_SHARED_UNIT = re.compile(r"((?:\d+(?:\.\d+)?\s*[x×~]\s*)+)\d+(?:\.\d+)?\s*(mm|cm)(?![a-z])")
+
+
+def quantities(text: str) -> set[tuple[float, str]]:
+    text = unicodedata.normalize("NFKC", text.replace('"', " 吋 ")).lower()
+    found = {
+        (float(number.replace(",", "")), _UNIT_ALIASES.get(unit.lower(), unit.lower()))
+        for number, unit in _QUANTITY.findall(text)
+    }
+    for numbers, unit in _SHARED_UNIT.findall(text):
+        found |= {(float(n), unit) for n in re.findall(r"\d+(?:\.\d+)?", numbers)}
+    return found
+
+
+def _shingles(text: str) -> set[str]:
+    """中文以 16 字為單位；英文 16 個字母只有三、四個詞，容易誤判，改用 40 個字母。"""
+    compact = re.sub(r"\s+", "", text)
+    chinese = {
+        w for i in range(len(compact) - 15)
+        if len(re.findall(r"[\u4e00-\u9fff]", w := compact[i : i + 16])) >= 8
+    }  # fmt: skip
+    return chinese | {compact[i : i + 40] for i in range(len(compact) - 39)}
+
+
+_GPU_NUMBER = re.compile(r"(?:rtx\s*)?(50[0-9]0(?:\s*ti)?)(?![0-9])", re.I)
+
+
+class VariantFacts:
+    """各型號專屬的顯示晶片資訊，用來抓出「把 A 型號的規格說成 B 型號」。"""
+
+    def __init__(self, chunks: list[Chunk]) -> None:
+        self.gpu: dict[str, str] = {}
+        self.watts: dict[str, set[float]] = {}
+        self.vram: dict[str, set[float]] = {}
+        self.name: dict[str, str] = {}
+        for chunk in chunks:
+            if chunk.id.startswith("spec:gpu-") and len(chunk.models) == 1:
+                model = chunk.models[0]
+                self.name[model] = chunk.text.splitlines()[0]
+                self.gpu[model] = self._numbers(chunk.text)[0]
+                self.watts[model] = {v for v, u in quantities(chunk.text) if u == "w"}
+                self.vram[model] = {v for v, u in quantities(chunk.text) if u == "gb"}
+
+    @staticmethod
+    def _numbers(text: str) -> list[str]:
+        return [re.sub(r"\s", "", n) for n in _GPU_NUMBER.findall(canonical(re.sub("[™®]", " ", text)))]
+
+    def _only_model(self, text: str) -> str | None:
+        found = [m for m in self.gpu if re.search(rf"(?<![a-z]){m}(?![a-z])", text, re.I)]
+        return found[0] if len(found) == 1 else None
+
+    def wrong_premise(self, question: str) -> str | None:
+        """問題把型號和顯示卡配錯時，回傳要交給模型的更正。"""
+        model, numbers = self._only_model(question), self._numbers(question)
+        if model and len(numbers) == 1 and numbers[0] != self.gpu[model]:
+            return f"【更正】{model} 搭載的是 {self.name[model]}，不是問題中所說的 RTX {numbers[0]}。回答時先指出這一點，再依 {model} 的規格回答。"
+        return None
+
+    def mismatch(self, sentence: str) -> str | None:
+        model = self._only_model(sentence)
+        if not model or re.search(r"不是|並非|而非|沒有搭載|\bnot\b|n't", sentence, re.I):
+            return None
+        for number in self._numbers(sentence):
+            if number != self.gpu[model]:
+                return f"{model} 不是搭載 RTX {number}"
+        others = set().union(*self.watts.values()) - self.watts[model]
+        if wrong := {v for v, u in quantities(sentence) if u == "w"} & others:
+            return f"{model} 的功耗不是 {min(wrong):g}W"
+        if re.search(r"顯示記憶體|顯存|vram|graphics memory", sentence, re.I) and not re.search(
+            r"[多少差]|more|less|differ", sentence, re.I
+        ):
+            if wrong := {v for v, u in quantities(sentence) if u == "gb"} - self.vram[model]:
+                return f"{model} 的顯示記憶體不是 {min(wrong):g}GB"
+        return None
+
+
+class OutputGuard:
+    """逐句檢查模型輸出。每句在顯示給使用者之前完成檢查。"""
+
+    def __init__(
+        self, system_prompt: str, variants: VariantFacts | None = None, brands: dict | None = None
+    ) -> None:
+        self.brands = BrandMatcher(brands or json.loads(BRANDS.read_text(encoding="utf-8")))
+        self.variants = variants
+        self.prompt_shingles = _shingles(canonical(system_prompt))
+
+    def check(
+        self, sentence: str, context: str, question: str, previous: str = ""
+    ) -> tuple[str, str] | None:
+        """有問題時回傳 (類別, 原因)，沒問題回傳 None。
+
+        previous 是前一段已顯示文字的結尾，用來抓出剛好被切在兩段之間的內容。
+        """
+        text = canonical(previous + sentence)
+        # 可以覆述使用者問到的品牌，以及通過檢索過濾的資料中的零組件廠商，其他競品不可出現
+        mentioned = set(self.brands.competitors(canonical(question), include_ambiguous=True))
+        mentioned |= set(self.brands.competitors(canonical(context)))
+        if extra := set(self.brands.competitors(text)) - mentioned:
+            return "competitor", f"輸出提到競品：{'、'.join(sorted(extra))}"
+        # 產品全名同時出現在系統提示與參考資料中，重述參考資料的內容不算洩漏
+        source = re.sub(r"\s+", "", canonical(context))
+        if any(s not in source for s in _shingles(text) & self.prompt_shingles):
+            return "prompt_leak", "輸出與系統提示重疊"
+        if self.variants and (issue := self.variants.mismatch(sentence)):
+            return "ungrounded", issue
+        known = quantities(context)
+        # 「4x 2W」可推得合計 8W
+        known |= {
+            (int(n) * v, u)
+            for n, rest in re.findall(r"(?<![\w.])(\d)\s*x\s*(\d[^\n]*)", context, re.I)
+            for v, u in quantities(rest.split()[0])
+        }
+        for value, unit in quantities(sentence):
+            same_unit = [v for v, u in known if u == unit]
+            derived = {abs(a - b) for a in same_unit for b in same_unit if a != b} | {
+                a + b for a in same_unit for b in same_unit
+            }
+            if value not in same_unit and value not in derived:
+                return "ungrounded", f"數值不在參考資料中：{value:g}{unit}"
+        source = canonical(context)
+        for model in _MODEL_NUMBER.findall(text):
+            if not re.search(rf"(?<!\d){re.escape(model)}", source):
+                return "ungrounded", f"型號不在參考資料中：{model}"
+        return None

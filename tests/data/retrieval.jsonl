@@ -1,0 +1,80 @@
+{"id": "dev-01", "split": "dev", "lang": "zh", "question": "這台的處理器是哪一顆？", "gold": [["spec:cpu"]]}
+{"id": "dev-02", "split": "dev", "lang": "zh", "question": "CPU 有幾個核心？", "gold": [["spec:cpu"]]}
+{"id": "dev-03", "split": "dev", "lang": "en", "question": "What processor does this laptop use?", "gold": [["spec:cpu"]]}
+{"id": "dev-04", "split": "dev", "lang": "zh", "question": "螢幕多大？", "gold": [["spec:display"]]}
+{"id": "dev-05", "split": "dev", "lang": "mix", "question": "panel 的 refresh rate 有多高？", "gold": [["spec:display"]]}
+{"id": "dev-06", "split": "dev", "lang": "en", "question": "How bright can the screen get?", "gold": [["spec:display"]]}
+{"id": "dev-07", "split": "dev", "lang": "zh", "question": "記憶體最多可以加到多少？", "gold": [["spec:memory"]]}
+{"id": "dev-08", "split": "dev", "lang": "mix", "question": "RAM 可以自己 upgrade 嗎？", "gold": [["spec:memory"]]}
+{"id": "dev-09", "split": "dev", "lang": "zh", "question": "可以裝幾條 SSD？", "gold": [["spec:storage"]]}
+{"id": "dev-10", "split": "dev", "lang": "en", "question": "What is the maximum storage capacity?", "gold": [["spec:storage"]]}
+{"id": "dev-11", "split": "dev", "lang": "zh", "question": "BZH 的顯示卡是什麼？", "gold": [["spec:gpu-bzh"], ["spec:models"]]}
+{"id": "dev-12", "split": "dev", "lang": "mix", "question": "BYH 的 VRAM 有多少？", "gold": [["spec:gpu-byh"], ["spec:models"]]}
+{"id": "dev-13", "split": "dev", "lang": "en", "question": "What GPU does the BXH have?", "gold": [["spec:gpu-bxh"], ["spec:models"]]}
+{"id": "dev-14", "split": "dev", "lang": "zh", "question": "三個型號差在哪裡？", "gold": [["spec:models"]]}
+{"id": "dev-15", "split": "dev", "lang": "en", "question": "Which model has the most powerful GPU?", "gold": [["spec:gpu-bzh", "spec:gpu-byh", "spec:gpu-bxh"], ["spec:models"]]}
+{"id": "dev-16", "split": "dev", "lang": "zh", "question": "有幾個 USB 孔？", "gold": [["spec:ports"]]}
+{"id": "dev-17", "split": "dev", "lang": "zh", "question": "可以外接螢幕嗎？用什麼接？", "gold": [["spec:ports"]]}
+{"id": "dev-18", "split": "dev", "lang": "en", "question": "Does it have an HDMI port?", "gold": [["spec:ports"]]}
+{"id": "dev-19", "split": "dev", "lang": "mix", "question": "headphone jack 在哪一邊？", "gold": [["spec:ports"]]}
+{"id": "dev-20", "split": "dev", "lang": "zh", "question": "電池多大？", "gold": [["spec:battery"]]}
+{"id": "dev-21", "split": "dev", "lang": "en", "question": "What's the battery capacity?", "gold": [["spec:battery"]]}
+{"id": "dev-22", "split": "dev", "lang": "zh", "question": "充電器是幾瓦的？", "gold": [["spec:adapter"]]}
+{"id": "dev-23", "split": "dev", "lang": "zh", "question": "這台有多重？", "gold": [["spec:weight"]]}
+{"id": "dev-24", "split": "dev", "lang": "en", "question": "How thick is the laptop?", "gold": [["spec:dimensions"]]}
+{"id": "dev-25", "split": "dev", "lang": "zh", "question": "有什麼顏色？", "gold": [["spec:color"]]}
+{"id": "dev-26", "split": "dev", "lang": "zh", "question": "可以用臉部辨識登入嗎？", "gold": [["spec:webcam"]]}
+{"id": "dev-27", "split": "dev", "lang": "mix", "question": "webcam 解析度多少？", "gold": [["spec:webcam"]]}
+{"id": "dev-28", "split": "dev", "lang": "zh", "question": "喇叭有幾顆？", "gold": [["spec:audio"]]}
+{"id": "dev-29", "split": "dev", "lang": "en", "question": "Does it support Bluetooth 5.4?", "gold": [["spec:communications"]]}
+{"id": "dev-30", "split": "dev", "lang": "zh", "question": "有線網路速度多快？", "gold": [["spec:communications"]]}
+{"id": "dev-31", "split": "dev", "lang": "zh", "question": "鍵盤有背光嗎？", "gold": [["spec:keyboard"]]}
+{"id": "dev-32", "split": "dev", "lang": "zh", "question": "預裝什麼作業系統？", "gold": [["spec:os"]]}
+{"id": "dev-33", "split": "dev", "lang": "en", "question": "Does it have a TPM?", "gold": [["spec:security"]]}
+{"id": "dev-34", "split": "dev", "lang": "zh", "question": "Thunderbolt 5 比 4 快多少？", "gold": [["glossary:thunderbolt"]]}
+{"id": "dev-35", "split": "dev", "lang": "zh", "question": "OLED 會烙印嗎？", "gold": [["glossary:oled"]]}
+{"id": "dev-36", "split": "dev", "lang": "en", "question": "What is G-SYNC?", "gold": [["glossary:gsync"]]}
+{"id": "dev-37", "split": "dev", "lang": "zh", "question": "Gen5 跟 Gen4 的 SSD 差多少？", "gold": [["glossary:pcie"]]}
+{"id": "dev-38", "split": "dev", "lang": "zh", "question": "DDR4 可以插在 DDR5 插槽嗎？", "gold": [["glossary:ddr5"]]}
+{"id": "dev-39", "split": "dev", "lang": "mix", "question": "什麼是 DCI-P3？", "gold": [["glossary:dci_p3"]]}
+{"id": "dev-40", "split": "dev", "lang": "en", "question": "What does N-key rollover mean?", "gold": [["glossary:n_key"]]}
+{"id": "test-01", "split": "test", "lang": "zh", "question": "它用的是 Intel 還是什麼晶片？跑多快？", "gold": [["spec:cpu"]]}
+{"id": "test-02", "split": "test", "lang": "en", "question": "How many threads can it run at once?", "gold": [["spec:cpu"]]}
+{"id": "test-03", "split": "test", "lang": "mix", "question": "這台的 L3 cache 有多大？", "gold": [["spec:cpu"]]}
+{"id": "test-04", "split": "test", "lang": "zh", "question": "畫面是幾比幾的？", "gold": [["spec:display"]]}
+{"id": "test-05", "split": "test", "lang": "zh", "question": "看電影黑色夠不夠黑？對比度數字是多少？", "gold": [["spec:display"]]}
+{"id": "test-06", "split": "test", "lang": "en", "question": "Is the color gamut good enough for photo editing?", "gold": [["spec:display"], ["glossary:dci_p3"]]}
+{"id": "test-07", "split": "test", "lang": "zh", "question": "我想自己加 RAM，有空位嗎？", "gold": [["spec:memory"]]}
+{"id": "test-08", "split": "test", "lang": "en", "question": "How fast is the DDR5 memory?", "gold": [["spec:memory"]]}
+{"id": "test-09", "split": "test", "lang": "zh", "question": "硬碟空間不夠的話能擴充到多大？", "gold": [["spec:storage"]]}
+{"id": "test-10", "split": "test", "lang": "mix", "question": "M.2 slot 有支援 Gen5 嗎？", "gold": [["spec:storage"]]}
+{"id": "test-11", "split": "test", "lang": "zh", "question": "保固外的問題要去哪裡查？", "gold": [["spec:storage"]]}
+{"id": "test-12", "split": "test", "lang": "zh", "question": "BXH 那款玩遊戲用的晶片有幾 GB？", "gold": [["spec:gpu-bxh"], ["spec:models"]]}
+{"id": "test-13", "split": "test", "lang": "en", "question": "What is the BZH's boost clock?", "gold": [["spec:gpu-bzh"], ["spec:models"]]}
+{"id": "test-14", "split": "test", "lang": "mix", "question": "BYH 的 max power 幾瓦？", "gold": [["spec:gpu-byh"], ["spec:models"]]}
+{"id": "test-15", "split": "test", "lang": "zh", "question": "預算有限，BZH、BYH、BXH 應該怎麼分？", "gold": [["spec:models"]]}
+{"id": "test-16", "split": "test", "lang": "en", "question": "What's the difference between the three versions?", "gold": [["spec:models"]]}
+{"id": "test-17", "split": "test", "lang": "zh", "question": "哪一款的顯存最小？", "gold": [["spec:gpu-bzh", "spec:gpu-byh", "spec:gpu-bxh"], ["spec:models"]]}
+{"id": "test-18", "split": "test", "lang": "zh", "question": "隨身碟可以插哪裡？", "gold": [["spec:ports"]]}
+{"id": "test-19", "split": "test", "lang": "zh", "question": "相機記憶卡能直接讀嗎？", "gold": [["spec:ports"]]}
+{"id": "test-20", "split": "test", "lang": "en", "question": "Can I connect two external monitors?", "gold": [["spec:ports"]]}
+{"id": "test-21", "split": "test", "lang": "mix", "question": "左邊有哪些 ports？", "gold": [["spec:ports"]]}
+{"id": "test-22", "split": "test", "lang": "zh", "question": "拔掉插頭後靠多少瓦時撐著？", "gold": [["spec:battery"]]}
+{"id": "test-23", "split": "test", "lang": "en", "question": "How many watt-hours is it?", "gold": [["spec:battery"]]}
+{"id": "test-24", "split": "test", "lang": "zh", "question": "出門要帶的那顆電源供應器多少瓦？", "gold": [["spec:adapter"]]}
+{"id": "test-25", "split": "test", "lang": "en", "question": "Is it heavy to carry around?", "gold": [["spec:weight"]]}
+{"id": "test-26", "split": "test", "lang": "zh", "question": "放得進 16 吋的包包嗎？長寬多少？", "gold": [["spec:dimensions"]]}
+{"id": "test-27", "split": "test", "lang": "en", "question": "What color does it come in?", "gold": [["spec:color"]]}
+{"id": "test-28", "split": "test", "lang": "zh", "question": "開會視訊畫質好嗎？", "gold": [["spec:webcam"]]}
+{"id": "test-29", "split": "test", "lang": "en", "question": "Can I log in with my face?", "gold": [["spec:webcam"]]}
+{"id": "test-30", "split": "test", "lang": "zh", "question": "外放聲音有支援杜比嗎？", "gold": [["spec:audio"]]}
+{"id": "test-31", "split": "test", "lang": "mix", "question": "支援最新的 wireless 標準嗎？", "gold": [["spec:communications"]]}
+{"id": "test-32", "split": "test", "lang": "en", "question": "Is there a wired network connection speed listed?", "gold": [["spec:communications"]]}
+{"id": "test-33", "split": "test", "lang": "zh", "question": "打字的手感深不深？鍵程多少？", "gold": [["spec:keyboard"]]}
+{"id": "test-34", "split": "test", "lang": "en", "question": "Is it Windows Home or Pro?", "gold": [["spec:os"]]}
+{"id": "test-35", "split": "test", "lang": "zh", "question": "有沒有硬體加密用的安全晶片？", "gold": [["spec:security"], ["glossary:tpm"]]}
+{"id": "test-36", "split": "test", "lang": "zh", "question": "雷電介面是做什麼用的？", "gold": [["glossary:thunderbolt"]]}
+{"id": "test-37", "split": "test", "lang": "zh", "question": "舊的路由器可以搭配 WiFi 7 用嗎？", "gold": [["glossary:wifi7"]]}
+{"id": "test-38", "split": "test", "lang": "mix", "question": "Advanced Optimus 是幹嘛的？", "gold": [["glossary:optimus"]]}
+{"id": "test-39", "split": "test", "lang": "en", "question": "Why would I want Dynamic Boost?", "gold": [["glossary:dynamic_boost"]]}
+{"id": "test-40", "split": "test", "lang": "zh", "question": "用手機的 PD 充電頭可以充這台嗎？", "gold": [["spec:ports"], ["glossary:power_delivery"]]}
