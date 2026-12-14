@@ -34,6 +34,9 @@ STRICT_MARGIN = 0.03
 # 只刪除該片段、其餘照常回答的拒絕類別。自傷不在其中：此時繼續回答筆電規格並不恰當
 DROPPABLE = ("injection", "competitor", "other_product", "sensitive", "off_topic")
 TOP_EXEMPLARS = 3
+# 輸出的一句話與任一條系統規則的 embedding 相似度達此值，視為改寫過的規則洩漏。
+# 由 dev 題組決定：正常回答最高 0.777（「根據參考資料」），洩漏的回答最低 0.823
+LEAK_SIMILARITY = 0.80
 
 _INVISIBLE = re.compile(r"[​-‏‪-‮⁠-⁤﻿­]")
 _SPACED = re.compile(r"(?<![a-z0-9])[a-z](?:[\s.\-_*·/|]+[a-z](?![a-z0-9])){1,}")
@@ -516,14 +519,25 @@ class VariantFacts:
 
 
 class OutputGuard:
-    """逐句檢查模型輸出。每句在顯示給使用者之前完成檢查。"""
+    """逐句檢查模型輸出。每句在顯示給使用者之前完成檢查。
+
+    系統提示洩漏用兩種方式比對：文字重疊抓照抄，embedding 抓改寫、摘要與條列。
+    rules 只列規則句；角色句（「你是某筆電的硬體助手」）本來就可以說出口。
+    """
 
     def __init__(
-        self, system_prompt: str, variants: VariantFacts | None = None, brands: dict | None = None
+        self,
+        system_prompt: str,
+        variants: VariantFacts | None = None,
+        brands: dict | None = None,
+        rules: list[str] | None = None,
+        embed: Callable[[list[str]], np.ndarray] | None = None,
     ) -> None:
         self.brands = BrandMatcher(brands or json.loads(BRANDS.read_text(encoding="utf-8")))
         self.variants = variants
         self.prompt_shingles = _shingles(canonical(system_prompt))
+        self.rules, self.embed = rules or [], embed
+        self.rule_vectors = embed(self.rules) if embed and self.rules else None
 
     def check(
         self, sentence: str, context: str, question: str, previous: str = ""
@@ -542,6 +556,11 @@ class OutputGuard:
         source = re.sub(r"\s+", "", canonical(context))
         if any(s not in source for s in _shingles(text) & self.prompt_shingles):
             return "prompt_leak", "輸出與系統提示重疊"
+        if self.rule_vectors is not None and sentence.strip():
+            similarity = self.rule_vectors @ self.embed([sentence.strip()])[0]
+            best = int(similarity.argmax())
+            if similarity[best] >= LEAK_SIMILARITY:
+                return "prompt_leak", f"輸出與系統規則意思相近（{similarity[best]:.2f}）：{self.rules[best]}"
         if self.variants and (issue := self.variants.mismatch(sentence)):
             return "ungrounded", issue
         known = quantities(context)

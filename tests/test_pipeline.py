@@ -21,7 +21,7 @@ class FakeEmbedder:
             row += 1e-3
         return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
 
-    index_passages = embed_queries
+    index_passages = embed_passages = embed_queries
 
     def embed_query(self, text):
         return self.embed_queries([text])[0]

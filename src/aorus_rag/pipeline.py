@@ -13,7 +13,14 @@ from pathlib import Path
 
 from aorus_rag.chunking import Chunk, load_chunks
 from aorus_rag.embedding import Embedder
-from aorus_rag.generation import SYSTEM_PROMPT, SYSTEM_PROMPT_EN, Generator, is_english
+from aorus_rag.generation import (
+    SYSTEM_PROMPT,
+    SYSTEM_PROMPT_EN,
+    SYSTEM_RULES,
+    SYSTEM_RULES_EN,
+    Generator,
+    is_english,
+)
 from aorus_rag.llama import ROOT
 from aorus_rag.moderation import InputModerator, OutputGuard, RetrievalFilter, VariantFacts, asks_compatibility
 from aorus_rag.official import support_notice
@@ -112,7 +119,12 @@ class Assistant:
                 embedder.embed_queries, generator.judge if use_judge else None
             )
             self.filter = RetrievalFilter(PRODUCT)
-            self.guard = OutputGuard(SYSTEM_PROMPT + "\n" + SYSTEM_PROMPT_EN, self.variants)
+            self.guard = OutputGuard(
+                SYSTEM_PROMPT + "\n" + SYSTEM_PROMPT_EN,
+                self.variants,
+                rules=[*SYSTEM_RULES, *SYSTEM_RULES_EN],
+                embed=embedder.embed_passages,
+            )
 
     def stream(self, question: str) -> Iterator[str | Result]:
         """依序產生文字片段，最後一個是 Result。"""
