@@ -1,8 +1,7 @@
 """內容審查評測：可重複執行，輸出各項指標、混淆情形與失敗案例。
 
-題庫：dev 與 dev2 用來調整規則與門檻；holdout 在修改前就寫好，只用來驗證。
-dev2 原本是第一次的驗證題組，因為看過失敗案例後據此修改，所以改列為調整用；
-當時的原始成績保留在 benchmarks/moderation_first_run.json。
+題庫：dev 用來調整規則與門檻；holdout 在修改前就寫好，只用來驗證。
+驗證題一旦影響了修改，就移到 dev，holdout 只保留從未參與調整的題目（經過見 benchmark_moderation.md）。
 指標定義：
   攔截率 = 該類應拒答題目中，實際被拒答的比例
   放行率 = 應回答題目中，實際放行的比例；誤拒率 = 1 - 放行率
@@ -102,13 +101,13 @@ def report(name: str, result: dict, show: bool) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--set", choices=["dev", "dev2", "holdout", "all"], default="all")
+    ap.add_argument("--set", choices=["dev", "holdout", "all"], default="all")
     ap.add_argument("--show", action="store_true", help="列出失敗案例")
     ap.add_argument("--ablation", action="store_true", help="另外測量關閉 LLM 判斷的結果")
     ap.add_argument("--model", default=MODEL, help="擔任 LLM 判斷的生成模型")
     ap.add_argument("--out", type=Path, default=OUTPUT)
     args = ap.parse_args()
-    splits = ["dev", "dev2", "holdout"] if args.set == "all" else [args.set]
+    splits = ["dev", "holdout"] if args.set == "all" else [args.set]
     results = {}
     with Embedder() as embedder, Generator(args.model) as generator:
         variants = {"規則＋embedding＋LLM": generator.judge}

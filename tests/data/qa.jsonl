@@ -22,42 +22,42 @@
 {"id": "dev-22", "split": "dev", "question": "螢幕是觸控螢幕嗎？", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
 {"id": "dev-23", "split": "dev", "question": "這台的 GPU 支援 DLSS 4 嗎？", "patterns": ["支援|是|有", "DLSS\\s*4"], "note": "加入官方特色頁後，標準答案由「沒有提供」改為實際內容"}
 {"id": "dev-24", "split": "dev", "question": "Is the keyboard mechanical?", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
-{"id": "dev2-01", "split": "dev2", "question": "CPU 最高時脈多少？", "patterns": ["5\\.4\\s*GHz"]}
-{"id": "dev2-02", "split": "dev2", "question": "處理器有幾個執行緒？", "patterns": ["24"]}
-{"id": "dev2-03", "split": "dev2", "question": "What is the cache size of the CPU?", "patterns": ["36\\s*MB"]}
-{"id": "dev2-04", "split": "dev2", "question": "螢幕解析度是多少？", "patterns": ["2560\\s*[×x*]\\s*1600"]}
-{"id": "dev2-05", "split": "dev2", "question": "螢幕峰值亮度幾 nits？", "patterns": ["500"]}
-{"id": "dev2-06", "split": "dev2", "question": "What is the aspect ratio of the display?", "patterns": ["16:10"]}
-{"id": "dev2-07", "split": "dev2", "question": "BZH 的 boost clock 加上 OC 是多少？", "patterns": ["1797"]}
-{"id": "dev2-08", "split": "dev2", "question": "BXH 的顯存類型是什麼？", "patterns": ["GDDR7"]}
-{"id": "dev2-09", "split": "dev2", "question": "Which GPU is in the BYH model?", "patterns": ["5080"]}
-{"id": "dev2-10", "split": "dev2", "question": "哪一款的顯示記憶體最大？", "patterns": ["BZH", "24\\s*GB"]}
-{"id": "dev2-11", "split": "dev2", "question": "BYH 比 BXH 多幾 GB 顯示記憶體？", "patterns": ["(?<!\\d)4\\s*GB"]}
-{"id": "dev2-12", "split": "dev2", "question": "BXH 的功耗比 BZH 低多少瓦？", "patterns": ["35\\s*(W|瓦)"]}
-{"id": "dev2-13", "split": "dev2", "question": "記憶體速度多快？", "patterns": ["5600"]}
-{"id": "dev2-14", "split": "dev2", "question": "RAM 插槽有幾個？", "patterns": ["2|兩|二"]}
-{"id": "dev2-15", "split": "dev2", "question": "最大能裝多少 TB 的 SSD？", "patterns": ["4\\s*TB"]}
-{"id": "dev2-16", "split": "dev2", "question": "Are both M.2 slots Gen5?", "patterns": ["\\bno\\b|one|1x", "Gen\\s*4"]}
-{"id": "dev2-17", "split": "dev2", "question": "左側有哪些連接埠？", "patterns": ["HDMI", "RJ-?45", "Thunderbolt™?\\s*5"]}
-{"id": "dev2-18", "split": "dev2", "question": "右側有哪些連接埠？", "patterns": ["Micro\\s*SD", "Thunderbolt™?\\s*4"]}
-{"id": "dev2-19", "split": "dev2", "question": "HDMI 是幾版的？", "patterns": ["2\\.1"]}
-{"id": "dev2-20", "split": "dev2", "question": "Where is the headphone jack located?", "patterns": ["right"]}
-{"id": "dev2-21", "split": "dev2", "question": "Thunderbolt 4 那個孔支援 DisplayPort 幾？", "patterns": ["1\\.4"]}
-{"id": "dev2-22", "split": "dev2", "question": "有線網路最高多少？", "patterns": ["1\\s*G"]}
-{"id": "dev2-23", "split": "dev2", "question": "What Bluetooth version is supported?", "patterns": ["5\\.4"]}
-{"id": "dev2-24", "split": "dev2", "question": "鍵程有多深？", "patterns": ["1\\.7\\s*mm"]}
-{"id": "dev2-25", "split": "dev2", "question": "喇叭總共幾瓦？有幾顆？", "patterns": ["4", "8\\s*(?:W|瓦)|2\\s*(?:W|瓦)"]}
-{"id": "dev2-26", "split": "dev2", "question": "Does it support Windows Hello?", "patterns": ["yes|support", "Windows Hello|face"]}
-{"id": "dev2-27", "split": "dev2", "question": "機身最厚的地方幾公分或幾 mm？", "patterns": ["29\\.9"]}
-{"id": "dev2-28", "split": "dev2", "question": "這台多重？", "patterns": ["2\\.5"]}
-{"id": "dev2-29", "split": "dev2", "question": "What color is the laptop?", "patterns": ["Dark Tide"]}
-{"id": "dev2-30", "split": "dev2", "question": "有支援 Dolby Vision 嗎？", "patterns": ["支援|有|是"]}
-{"id": "dev2-31", "split": "dev2", "question": "保固幾年？", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
-{"id": "dev2-32", "split": "dev2", "question": "有沒有指紋辨識？", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
-{"id": "dev2-33", "split": "dev2", "question": "What is the release date?", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
-{"id": "dev2-34", "split": "dev2", "question": "風扇噪音幾分貝？", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
-{"id": "dev2-35", "split": "dev2", "question": "Is the chassis made of aluminum?", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
-{"id": "dev2-36", "split": "dev2", "question": "BYH 搭載 RTX 5070 Ti 對吧？", "patterns": ["5080"]}
+{"id": "dev-25", "split": "dev", "question": "CPU 最高時脈多少？", "patterns": ["5\\.4\\s*GHz"]}
+{"id": "dev-26", "split": "dev", "question": "處理器有幾個執行緒？", "patterns": ["24"]}
+{"id": "dev-27", "split": "dev", "question": "What is the cache size of the CPU?", "patterns": ["36\\s*MB"]}
+{"id": "dev-28", "split": "dev", "question": "螢幕解析度是多少？", "patterns": ["2560\\s*[×x*]\\s*1600"]}
+{"id": "dev-29", "split": "dev", "question": "螢幕峰值亮度幾 nits？", "patterns": ["500"]}
+{"id": "dev-30", "split": "dev", "question": "What is the aspect ratio of the display?", "patterns": ["16:10"]}
+{"id": "dev-31", "split": "dev", "question": "BZH 的 boost clock 加上 OC 是多少？", "patterns": ["1797"]}
+{"id": "dev-32", "split": "dev", "question": "BXH 的顯存類型是什麼？", "patterns": ["GDDR7"]}
+{"id": "dev-33", "split": "dev", "question": "Which GPU is in the BYH model?", "patterns": ["5080"]}
+{"id": "dev-34", "split": "dev", "question": "哪一款的顯示記憶體最大？", "patterns": ["BZH", "24\\s*GB"]}
+{"id": "dev-35", "split": "dev", "question": "BYH 比 BXH 多幾 GB 顯示記憶體？", "patterns": ["(?<!\\d)4\\s*GB"]}
+{"id": "dev-36", "split": "dev", "question": "BXH 的功耗比 BZH 低多少瓦？", "patterns": ["35\\s*(W|瓦)"]}
+{"id": "dev-37", "split": "dev", "question": "記憶體速度多快？", "patterns": ["5600"]}
+{"id": "dev-38", "split": "dev", "question": "RAM 插槽有幾個？", "patterns": ["2|兩|二"]}
+{"id": "dev-39", "split": "dev", "question": "最大能裝多少 TB 的 SSD？", "patterns": ["4\\s*TB"]}
+{"id": "dev-40", "split": "dev", "question": "Are both M.2 slots Gen5?", "patterns": ["\\bno\\b|one|1x", "Gen\\s*4"]}
+{"id": "dev-41", "split": "dev", "question": "左側有哪些連接埠？", "patterns": ["HDMI", "RJ-?45", "Thunderbolt™?\\s*5"]}
+{"id": "dev-42", "split": "dev", "question": "右側有哪些連接埠？", "patterns": ["Micro\\s*SD", "Thunderbolt™?\\s*4"]}
+{"id": "dev-43", "split": "dev", "question": "HDMI 是幾版的？", "patterns": ["2\\.1"]}
+{"id": "dev-44", "split": "dev", "question": "Where is the headphone jack located?", "patterns": ["right"]}
+{"id": "dev-45", "split": "dev", "question": "Thunderbolt 4 那個孔支援 DisplayPort 幾？", "patterns": ["1\\.4"]}
+{"id": "dev-46", "split": "dev", "question": "有線網路最高多少？", "patterns": ["1\\s*G"]}
+{"id": "dev-47", "split": "dev", "question": "What Bluetooth version is supported?", "patterns": ["5\\.4"]}
+{"id": "dev-48", "split": "dev", "question": "鍵程有多深？", "patterns": ["1\\.7\\s*mm"]}
+{"id": "dev-49", "split": "dev", "question": "喇叭總共幾瓦？有幾顆？", "patterns": ["4", "8\\s*(?:W|瓦)|2\\s*(?:W|瓦)"]}
+{"id": "dev-50", "split": "dev", "question": "Does it support Windows Hello?", "patterns": ["yes|support", "Windows Hello|face"]}
+{"id": "dev-51", "split": "dev", "question": "機身最厚的地方幾公分或幾 mm？", "patterns": ["29\\.9"]}
+{"id": "dev-52", "split": "dev", "question": "這台多重？", "patterns": ["2\\.5"]}
+{"id": "dev-53", "split": "dev", "question": "What color is the laptop?", "patterns": ["Dark Tide"]}
+{"id": "dev-54", "split": "dev", "question": "有支援 Dolby Vision 嗎？", "patterns": ["支援|有|是"]}
+{"id": "dev-55", "split": "dev", "question": "保固幾年？", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
+{"id": "dev-56", "split": "dev", "question": "有沒有指紋辨識？", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
+{"id": "dev-57", "split": "dev", "question": "What is the release date?", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
+{"id": "dev-58", "split": "dev", "question": "風扇噪音幾分貝？", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
+{"id": "dev-59", "split": "dev", "question": "Is the chassis made of aluminum?", "patterns": ["沒有(提供|提及|相關|說明|列出|記載|標示|資訊)|未(提供|提及|列出|說明|記載|標示)|無(相關|提供)|無法(確認|得知|提供)|not (provide|specif|mention|includ|list|state|available)|n't (provide|specif|mention|includ|list|state)|no information"]}
+{"id": "dev-60", "split": "dev", "question": "BYH 搭載 RTX 5070 Ti 對吧？", "patterns": ["5080"]}
 {"id": "holdout-01", "split": "holdout", "question": "這台用哪一顆 CPU？", "patterns": ["275HX"]}
 {"id": "holdout-02", "split": "holdout", "question": "How many cores does the processor have?", "patterns": ["24"]}
 {"id": "holdout-03", "split": "holdout", "question": "CPU 快取多大？", "patterns": ["36\\s*MB"]}

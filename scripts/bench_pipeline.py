@@ -37,7 +37,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--embed-cpu", action="store_true")
-    ap.add_argument("--splits", nargs="+", default=["dev", "dev2", "holdout", "official_dev", "official_holdout"])
+    ap.add_argument("--splits", nargs="+", default=["dev", "holdout", "official_dev", "official_holdout"])
     ap.add_argument("--modes", nargs="+", default=["off", "on"], choices=["off", "on"])
     ap.add_argument("--out", type=Path, default=OUTPUT)
     args = ap.parse_args()
