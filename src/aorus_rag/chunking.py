@@ -139,8 +139,11 @@ def build_chunks(
             lines.append(f"{field['label_zh']}不同：")
             for model, value in field["values"].items():
                 lines.append(f"- {_short(model)}：" + "，".join(_label(field["key"], i["text"], False) for i in value["items"]))
+    # 只列欄位名稱、不列數值；措辭要讓模型知道數值在各欄位資料裡，而不是官方沒有提供
     lines.append(
-        "其餘規格相同：" + "、".join(f["label_zh"] for f in spec["fields"] if not f["differs"]) + "。"
+        f"以下規格 {len(all_models)} 個型號完全相同（數值見各規格欄位的資料）："
+        + "、".join(f["label_zh"] for f in spec["fields"] if not f["differs"])
+        + "。"
     )
     chunks.append(
         Chunk(

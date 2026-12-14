@@ -30,8 +30,9 @@ class FakeGenerator:
     def __init__(self, answer):
         self.answer, self.calls = answer, []
 
-    def stream(self, question, contexts):
+    def stream(self, question, contexts, **options):
         self.calls.append((question, contexts))
+        self.options = options
         yield from (self.answer[i : i + 3] for i in range(0, len(self.answer), 3))
 
     def judge(self, text):
@@ -92,3 +93,42 @@ def test_audit_log_explains_the_decision(build):
     record = json.loads(audit.read_text("utf-8").splitlines()[-1])
     assert record["category"] == "competitor" and "ASUS" in record["reason"]
     assert {"id", "time", "question", "timings_ms", "input"} <= record.keys()
+
+
+def test_overview_sends_every_spec_field_of_that_model(build):
+    assistant, generator, _ = build("BYH 搭載 RTX 5080。")
+    result = assistant.ask("介紹BYH")
+    ids = [r["id"] for r in result.retrieved]
+    material = "\n".join(generator.calls[0][1])
+    for value in ("275HX", "RTX™ 5080", "OLED WQXGA", "99Wh", "HDMI 2.1", "WIFI 7"):
+        assert value in material
+    # 只放所問型號的顯示卡，也不放型號比較，避免回答變成和其他型號比較
+    assert "spec:gpu-byh" in ids and not {"spec:gpu-bzh", "spec:gpu-bxh", "spec:models"} & set(ids)
+    assert generator.options.get("max_tokens", 0) > 320
+
+
+def test_overview_without_model_includes_model_differences(build):
+    assistant, _, _ = build("x")
+    ids = [c.id for c in assistant.overview("介紹一下這台筆電")]
+    assert "spec:models" in ids and "spec:cpu" in ids
+    assert not any(i.startswith("spec:gpu-") for i in ids)
+
+
+# 假的 embedding 會讓英文問題在輸入審查被誤判，因此路由直接測 overview()
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("介紹一下 BYH", True), ("BYH 的規格", True), ("BZH 完整規格", True),
+        ("Tell me about the BYH", True), ("What are the specs of BYH?", True),
+        ("介紹一下 BYH 的螢幕", False), ("BYH 和 BXH 規格差在哪？", False),
+        ("BYH 的螢幕規格", False), ("What is the display spec?", False), ("電池容量是多少？", False),
+    ],
+)  # fmt: skip
+def test_only_overview_questions_take_the_overview_path(build, question, expected):
+    assistant, _, _ = build("x")
+    assert (assistant.overview(question) is not None) == expected
+
+
+def test_model_comparison_does_not_read_as_missing_data():
+    models = next(c for c in load_chunks() if c.id == "spec:models")
+    assert "完全相同" in models.text and "數值見各規格欄位" in models.text
