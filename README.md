@@ -7,7 +7,7 @@
 | | 預設模式 | 低顯示記憶體模式（`--low-vram`） |
 |---|---|---|
 | 生成模型 | Qwen3.5-4B Q4_K_M | Gemma 4 E2B QAT（UD-Q4_K_XL） |
-| 對應的限制 | **整體峰值 5GB**（後續信件確認的上限） | **4GB VRAM**（原始任務條件） |
+| 對應的限制 | **整體峰值 5GB** | **4GB VRAM** |
 | 顯示記憶體整體峰值 | 3939～4229 MiB | 2286～2661 MiB |
 | RAM（LLM＋embedding＋Python） | 約 4.1 GB | 約 2.8 GB |
 | 第一段文字／完整回答 | 1.31 s／1.63 s | 0.47 s／0.56 s |
@@ -73,11 +73,6 @@ uv run aorus-chat --explain "BYH 的顯示卡是哪款？"
 | 官方硬碟及記憶體相容性列表（[FAQ 4373](https://www.gigabyte.com/tw/Support/Consumer/FAQ/4373)） | 2 | 指名適用三個型號 |
 | [FAQ 4327](https://www.gigabyte.com/tw/Support/Consumer/FAQ/4327) | 1 | 安裝 Windows 時找不到硬碟，通用說明 |
 | `data/glossary.json` | 13 | **自行撰寫**的技術名詞，非官方資料，標明不是產品規格 |
-
-- 資料於 2026-12-11 以瀏覽器另存。網站會以 403 拒絕程式抓取，因此不繞過其防護；repo 只放裁切後的快照 `data/snapshot/`，可由此重跑解析。
-- 特色頁多為宣傳文案，因此整理成 `data/feature_facts.json`。每條都附原文佐證，程式會檢查佐證存在、數字有來源，否則報錯。
-- 沒有使用評測、論壇或商城資料。FAQ 1438（2010 年）與 517（2005 年）內容過時或可能誤導，因此不納入。
-- 使用手冊（268MB）尚未納入。
 
 ### 設計取捨
 

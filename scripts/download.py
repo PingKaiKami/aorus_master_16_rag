@@ -10,6 +10,7 @@ import hashlib
 import sys
 import urllib.request
 import zipfile
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -112,6 +113,49 @@ def fetch(asset: Asset) -> None:
     print(f"已核對  {path.name}", flush=True)
 
 
+def crc32_of(path: Path) -> int:
+    crc = 0
+    with path.open("rb") as f:
+        while block := f.read(CHUNK):
+            crc = zlib.crc32(block, crc)
+    return crc
+
+
+def extract(archive_path: Path, folder: Path) -> None:
+    """解壓縮，但不覆蓋已完整的檔案，並先寫到暫存檔再換名。
+
+    直接用 extractall 會每次重寫全部檔案；中途中斷時，正在寫的檔案只剩一部分。
+    例如 ggml-cuda.dll 被截斷時，llama.cpp 不會報錯，而是默默改用 CPU。
+    """
+    root = folder.resolve()
+    written = kept = 0
+    with zipfile.ZipFile(archive_path) as archive:
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            target = (folder / info.filename).resolve()
+            if not target.is_relative_to(root):
+                raise SystemExit(f"壓縮檔內含不安全的路徑：{info.filename}")
+            if target.exists() and target.stat().st_size == info.file_size and crc32_of(target) == info.CRC:
+                kept += 1
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            part = target.with_name(target.name + ".part")
+            try:
+                crc = 0
+                with archive.open(info) as source, part.open("wb") as out:
+                    while block := source.read(CHUNK):
+                        out.write(block)
+                        crc = zlib.crc32(block, crc)
+                if crc != info.CRC:
+                    raise SystemExit(f"解壓縮內容不符：{info.filename}")
+                part.replace(target)
+            finally:
+                part.unlink(missing_ok=True)
+            written += 1
+    print(f"已解壓  {archive_path.name}（寫入 {written} 個，{kept} 個已完整而略過）", flush=True)
+
+
 def main() -> None:
     wanted = [a.lower() for a in sys.argv[1:]]
     for asset in ASSETS:
@@ -119,8 +163,7 @@ def main() -> None:
             continue
         fetch(asset)
         if asset.path.suffix == ".zip":
-            with zipfile.ZipFile(asset.path) as archive:
-                archive.extractall(asset.folder)
+            extract(asset.path, asset.folder)
 
 
 if __name__ == "__main__":
