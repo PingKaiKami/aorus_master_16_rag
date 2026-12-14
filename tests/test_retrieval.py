@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from aorus_rag.chunking import SPEC, load_chunks
+from aorus_rag.chunking import GLOSSARY, SPEC, load_chunks
 from aorus_rag.retrieval import BM25, Retriever, normalize, rrf, tokenize
 
 
@@ -74,6 +74,14 @@ def test_aliases_never_reach_the_prompt(chunks):
 
 def test_glossary_is_labelled_as_not_product_spec(chunks):
     assert all("非產品規格" in c.context for c in chunks if c.source == "glossary")
+
+
+def test_every_glossary_term_cites_a_source():
+    """名詞說明不是官方資料，每一條都要能追到出處。"""
+    terms = json.loads(GLOSSARY.read_text("utf-8"))
+    for term in terms:
+        assert term["sources"], term["id"]
+        assert all(s["name"] and s["url"].startswith("https://") for s in term["sources"]), term["id"]
 
 
 @pytest.mark.parametrize(

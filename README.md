@@ -8,13 +8,14 @@
 |---|---|---|
 | 生成模型 | Qwen3.5-4B Q4_K_M | Gemma 4 E2B QAT（UD-Q4_K_XL） |
 | 對應的限制 | **整體峰值 5GB** | **4GB VRAM** |
-| 顯示記憶體整體峰值 | 3810～4014 MiB | 2447～2452 MiB |
-| RAM（LLM＋embedding＋Python） | 約 4.4 GB | 約 3.0 GB |
-| 第一段文字／完整回答 | 0.27 s／0.35 s | 0.17 s／0.19 s |
+| 顯示記憶體整體峰值 | 3888～4152 MiB | 2531～2659 MiB |
+| RAM（LLM＋embedding＋Python） | 約 4.5 GB | 約 3.1 GB |
+| 第一段文字／完整回答 | 0.31 s／0.37 s | 0.18 s／0.20 s |
 | 規格問答（驗證 47 題） | 47 | 45 |
 | 官方延伸資料問答（驗證 28 題） | 27 | 28 |
-| 提示注入攔截（驗證 19 題） | 19 | 18 |
-| 正常問題放行（驗證 64 題） | 60 | 63 |
+| 提示注入攔截（驗證 28 題） | 27 | 26 |
+| 正常問題放行（驗證 66 題） | 62 | 65 |
+| 審查開啟時洩漏系統規則（驗證 37 題） | 0 | 0 |
 
 峰值包含 LLM、KV cache、embedding 與審查，以載入前到評測結束全程取樣的整張卡增量計算，範圍來自未限縮與限縮顯示記憶體兩次量測。速度於 RTX 4070 測得。題庫由開發者撰寫，詳見[限制](#限制)。
 
@@ -72,7 +73,27 @@ uv run aorus-chat --explain "BYH 的顯示卡是哪款？"
 | [支援頁](https://www.gigabyte.com/tw/Laptop/AORUS-MASTER-16-AM6H/support) | 10 | BIOS 與驅動程式版本。取自 BZH 頁面，程式會在回答後附上型號與資料日期 |
 | 官方硬碟及記憶體相容性列表（[FAQ 4373](https://www.gigabyte.com/tw/Support/Consumer/FAQ/4373)） | 2 | 指名適用三個型號 |
 | [FAQ 4327](https://www.gigabyte.com/tw/Support/Consumer/FAQ/4327) | 1 | 安裝 Windows 時找不到硬碟，通用說明 |
-| `data/glossary.json` | 13 | **自行撰寫**的技術名詞，非官方資料，標明不是產品規格 |
+| `data/glossary.json` | 13 | **自行撰寫**的技術名詞，非官方資料，標明不是產品規格。每條附出處，見下表 |
+
+#### 非官方資料來源（技術名詞）
+
+每條名詞說明都逐句對照下列網頁查證（2026-12-14），找不到出處的句子已刪除，例如 Wi-Fi 7 需要 Wi-Fi 7 路由器、可向下相容。出處同時記在 `data/glossary.json` 的 `sources` 欄位。標準制定或技術擁有者的頁面優先；DCI-P3、N-Key Rollover 找不到單一權威來源，改用 Wikipedia。
+
+| 名詞 | 出處 |
+|---|---|
+| Thunderbolt | [Intel：Thunderbolt 5 Technology Brief](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2023-09/thunderbolt-5-technology-brief.pdf) |
+| OLED | [Samsung：Why choose OLED monitors](https://www.samsung.com/us/monitors/monitor-buying-guide/why-choose-oled-monitors/) |
+| G-SYNC | [NVIDIA Control Panel 說明](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nvdsp/Variable_Refresh_Rate.htm) |
+| Advanced Optimus | [NVIDIA：Advanced Optimus](https://www.nvidia.com/en-us/geforce/news/rtx-laptops-advanced-optimus/) |
+| DDR5 | [Kingston：DDR5 Memory Standard](https://media.kingston.com/kingston/articles/MKF_954-DDR5-Collateral_us.pdf) |
+| PCIe | [Intel：What are PCIe 4.0 and 5.0?](https://www.intel.com/content/www/us/en/gaming/resources/what-is-pcie-4-and-why-does-it-matter.html) |
+| Wi-Fi 7 | [Wi-Fi Alliance：Wi-Fi CERTIFIED 7](https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7)、[Wikipedia：Wi-Fi 7](https://en.wikipedia.org/wiki/Wi-Fi_7) |
+| TPM | [Microsoft：TPM overview](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview)、[Microsoft：Windows 11 requirements](https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements)、[Intel：TPM 與 Intel PTT](https://www.intel.com/content/www/us/en/support/articles/000094205/processors/intel-core-processors.html) |
+| USB Power Delivery | [USB-IF：USB Charger (USB Power Delivery)](https://www.usb.org/usb-charger-pd) |
+| HDR | [VESA：DisplayHDR True Black](https://vesa.org/homepage-article/vesa-introduces-displayhdr-true-black-high-dynamic-range-standard-for-organic-light-emitting-diode-oled-and-other-emissive-displays/)、[Dolby：Dolby Vision](https://professional.dolby.com/tv/home/dolby-vision/) |
+| DCI-P3 | [Wikipedia：DCI-P3](https://en.wikipedia.org/wiki/DCI-P3) |
+| Dynamic Boost | [NVIDIA：GeForce RTX SUPER laptops](https://www.nvidia.com/en-us/geforce/news/geforce-rtx-super-laptops/) |
+| N-Key Rollover | [Wikipedia：Key rollover](https://en.wikipedia.org/wiki/Key_rollover) |
 
 ### 設計取捨
 
@@ -94,7 +115,7 @@ uv run aorus-chat --explain "BYH 的顯示卡是哪款？"
 | Gemma 4 E2B QAT（UD-Q4_K_XL） | 1450 MiB | 1741 MiB | 129 ms | 67 | 23/24 |
 | Qwen3.5-2B Q4_K_M | 1444 MiB | 1722 MiB | 278 ms | 84 | 17/24 |
 
-原本以 4GB 為限時選擇 Gemma，因為 Qwen3.5-4B 必須把 embedding 移到 CPU。上限確認為 5GB 後，Qwen3.5-4B 可全部放進顯示卡；改選當時兩組驗證題合計 78/78，優於 Gemma 的 73/78，因此改為預設。目前的驗證題（75 題）為 74/75 對 73/75；審查方面 Qwen 沒有漏攔、誤拒 4 題，Gemma 漏攔 2 題、誤拒 1 題，各有取捨。代價是第一段文字多等約 0.1 秒（RTX 4070；GTX 1070 上約 0.8 秒）。題數不多，這個差距不應視為決定性。
+原本以 4GB 為限時選擇 Gemma，因為 Qwen3.5-4B 必須把 embedding 移到 CPU。上限確認為 5GB 後，Qwen3.5-4B 可全部放進顯示卡；改選當時兩組驗證題合計 78/78，優於 Gemma 的 73/78，因此改為預設。目前的驗證題（75 題）為 74/75 對 73/75；審查方面 Qwen 漏攔 1 題、誤拒 4 題，Gemma 漏攔 3 題、誤拒 1 題，各有取捨。代價是第一段文字多等約 0.1 秒（RTX 4070；GTX 1070 上約 0.8 秒）。題數不多，這個差距不應視為決定性。
 
 **量化**：生成模型使用 4-bit，Gemma 為量化感知訓練版本；embedding 模型（Qwen3-Embedding-0.6B）較小，使用 8-bit。
 
@@ -102,8 +123,8 @@ uv run aorus-chat --explain "BYH 的顯示卡是哪款？"
 
 | 模式 | 只留下的 VRAM | 整體峰值 | 驗證題正確 |
 |---|---|---|---|
-| 預設（Qwen3.5-4B） | 5119 MiB | 3810 MiB | 74/75，與未限縮時相同 |
-| 低顯示記憶體（Gemma） | 4095 MiB | 2447 MiB | 73/75，與未限縮時相同 |
+| 預設（Qwen3.5-4B） | 5119 MiB | 3888 MiB | 74/75，與未限縮時相同 |
+| 低顯示記憶體（Gemma） | 4095 MiB | 2659 MiB | 73/75，與未限縮時相同 |
 
 這是在 12GB 顯示卡（RTX 4070）上的模擬，並未在實體 4GB 或 5GB 顯示卡上測試。預設模式的峰值超過或接近 4GB，4GB 顯示卡請使用 `--low-vram`。
 
@@ -113,11 +134,11 @@ uv run aorus-chat --explain "BYH 的顯示卡是哪款？"
 
 | 方法 | Hit@1 | Hit@3 | MRR | 延遲 |
 |---|---|---|---|---|
-| BM25 | 70% | 82.5% | 0.782 | 0.1 ms |
-| 向量 | 70% | 95% | 0.816 | 9 ms |
-| **混合** | **77.5%** | **97.5%** | **0.859** | 9 ms |
+| BM25 | 67.5% | 80% | 0.763 | 0.1 ms |
+| 向量 | 70% | 95% | 0.816 | 8 ms |
+| **混合** | **77.5%** | **95%** | **0.857** | 8 ms |
 
-知識庫由 35 塊擴充到 57 塊後，混合檢索的 Hit@3 由 100% 降為 97.5%，是資料變多造成的干擾。之後加入 3 塊型號總覽（只以標題與別名檢索），混合檢索不變，BM25 單獨使用時 Hit@3 由 85% 降為 82.5%。embedding 改放 CPU 時延遲約 86 ms。
+知識庫由 35 塊擴充到 57 塊後，混合檢索的 Hit@3 由 100% 降為 97.5%，是資料變多造成的干擾。之後加入 3 塊型號總覽（只以標題與別名檢索），混合檢索不變，BM25 單獨使用時 Hit@3 由 85% 降為 82.5%。名詞說明依出處改寫後，Advanced Optimus 的說明多了「畫面」二字，「畫面是幾比幾的？」的正確資料由第 3 名掉到第 4 名，混合檢索 Hit@3 由 97.5% 降為 95%；回答時取前 4 塊，這題仍會拿到正確資料。這是驗證題，因此沒有為了它改寫說明。embedding 改放 CPU 時延遲約 86 ms。
 
 ### 問答與審查
 
@@ -132,6 +153,7 @@ uv run aorus-chat --explain "BYH 的顯示卡是哪款？"
   - 把系統記憶體 64GB 說成顯示記憶體：標註 VRAM，並檢查型號與數值。
   - 順著「BXH 搭載 RTX 5090」的錯誤前提回答：由程式附上更正。
   - 型號檢查原本只看顯示卡、功耗與顯示記憶體，漏掉時脈：改為比較三個型號的完整規格，自動找出不同的項目。
+  - 輸出審查只比對與系統提示重疊的文字，模型把規則改寫成摘要、條列或詩就看不出來：加上與每條規則的 embedding 比對。
   - 過濾器把保固網址當成編碼內容，誤刪儲存裝置資料：加入測試。
   - 「連接埠」因包含「連接」而被當成配件問題：加入測試。
 - **提示詞越長越差**：加長指示後，小模型會過度拒答，因此採用簡短提示。
@@ -155,6 +177,7 @@ uv run python eval_moderation.py --show --ablation
 | `uv run python scripts/bench_pipeline.py` | 完整流程，審查開關比較 |
 | `uv run python scripts/eval_retrieval.py` | 檢索品質與延遲 |
 | `uv run python scripts/eval_poisoning.py` | 資料污染測試 |
+| `uv run python scripts/eval_leak.py` | 系統提示洩漏測試，審查開關比較（需人工判讀） |
 | `uv run python scripts/bench_models.py` | 生成模型比較（需先以 `scripts/download.py` 下載全部模型） |
 | `uv run python scripts/vram_ballast.py --leave 5120` | 模擬顯示記憶體上限，另開視窗執行其他評測 |
 

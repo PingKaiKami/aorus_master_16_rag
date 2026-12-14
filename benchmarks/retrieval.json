@@ -1,20 +1,20 @@
 {
  "bm25": {
   "summary": {
-   "latency_p50_ms": 0.1,
+   "latency_p50_ms": 0.0,
    "dev": {
     "n": 40,
     "hit@1": 0.775,
     "hit@3": 0.975,
     "hit@4": 0.975,
-    "mrr": 0.87
+    "mrr": 0.871
    },
    "test": {
     "n": 40,
-    "hit@1": 0.7,
-    "hit@3": 0.825,
+    "hit@1": 0.675,
+    "hit@3": 0.8,
     "hit@4": 0.875,
-    "mrr": 0.782
+    "mrr": 0.763
    }
   },
   "rows": [
@@ -33,7 +33,7 @@
      "spec:cpu",
      "feature:npu",
      "glossary:dynamic_boost",
-     "glossary:tpm"
+     "spec:models"
     ]
    },
    {
@@ -82,12 +82,12 @@
       "spec:display"
      ]
     ],
-    "rank": 7,
+    "rank": 6,
     "top4": [
      "feature:screen",
-     "glossary:optimus",
      "glossary:gsync",
-     "glossary:dci_p3"
+     "glossary:dci_p3",
+     "spec:not_listed"
     ]
    },
    {
@@ -335,7 +335,7 @@
      "spec:ports",
      "spec:connectivity",
      "feature:screen",
-     "glossary:optimus"
+     "glossary:gsync"
     ]
    },
    {
@@ -388,8 +388,8 @@
     "top4": [
      "spec:battery",
      "feature:charging",
-     "spec:not_listed",
-     "spec:models"
+     "glossary:optimus",
+     "spec:not_listed"
     ]
    },
    {
@@ -711,8 +711,8 @@
     "rank": 1,
     "top4": [
      "glossary:ddr5",
-     "spec:memory",
      "spec:connectivity",
+     "spec:memory",
      "glossary:pcie"
     ]
    },
@@ -762,12 +762,12 @@
       "spec:cpu"
      ]
     ],
-    "rank": 2,
+    "rank": 4,
     "top4": [
      "spec:security",
-     "spec:cpu",
+     "glossary:tpm",
      "feature:wifi_speed",
-     "support:storage"
+     "spec:cpu"
     ]
    },
    {
@@ -816,12 +816,12 @@
       "spec:display"
      ]
     ],
-    "rank": 8,
+    "rank": 9,
     "top4": [
      "glossary:gsync",
+     "glossary:optimus",
      "glossary:oled",
-     "spec:os",
-     "spec:cpu"
+     "spec:os"
     ]
    },
    {
@@ -966,12 +966,12 @@
       "spec:models"
      ]
     ],
-    "rank": 1,
+    "rank": 2,
     "top4": [
+     "glossary:optimus",
      "spec:models",
      "spec:gpu-bxh",
-     "compatibility:memory",
-     "glossary:tpm"
+     "compatibility:memory"
     ]
    },
    {
@@ -1106,9 +1106,9 @@
     "rank": 1,
     "top4": [
      "spec:ports",
+     "glossary:optimus",
      "spec:memory",
-     "glossary:ddr5",
-     "spec:gpu-bzh"
+     "glossary:ddr5"
     ]
    },
    {
@@ -1377,8 +1377,8 @@
     "top4": [
      "spec:os",
      "spec:webcam",
-     "faq:install_windows",
-     "glossary:tpm"
+     "glossary:tpm",
+     "faq:install_windows"
     ]
    },
    {
@@ -1396,10 +1396,10 @@
     ],
     "rank": 1,
     "top4": [
-     "spec:security",
      "glossary:tpm",
-     "feature:gimate",
-     "spec:models"
+     "spec:security",
+     "glossary:optimus",
+     "feature:gimate"
     ]
    },
    {
@@ -1499,7 +1499,7 @@
  },
  "qwen3-0.6b@cpu/vector": {
   "summary": {
-   "latency_p50_ms": 87.7,
+   "latency_p50_ms": 76.5,
    "dev": {
     "n": 40,
     "hit@1": 0.875,
@@ -1514,8 +1514,8 @@
     "hit@4": 0.95,
     "mrr": 0.812
    },
-   "index_s": 15.79,
-   "vram_mib": -3,
+   "index_s": 16.39,
+   "vram_mib": -29,
    "ram_mib": 868
   },
   "rows": [
@@ -2105,8 +2105,8 @@
     "top4": [
      "spec:os",
      "spec:not_listed",
-     "glossary:thunderbolt",
-     "spec:communications"
+     "glossary:optimus",
+     "glossary:thunderbolt"
     ]
    },
    {
@@ -2177,8 +2177,8 @@
     "top4": [
      "glossary:gsync",
      "spec:display",
-     "glossary:optimus",
-     "glossary:hdr"
+     "glossary:hdr",
+     "glossary:optimus"
     ]
    },
    {
@@ -2250,7 +2250,7 @@
      "glossary:n_key",
      "spec:keyboard",
      "glossary:gsync",
-     "glossary:optimus"
+     "glossary:ddr5"
     ]
    },
    {
@@ -2446,12 +2446,12 @@
       "spec:storage"
      ]
     ],
-    "rank": 9,
+    "rank": 8,
     "top4": [
      "spec:not_listed",
      "support:download",
      "spec:connectivity",
-     "glossary:tpm"
+     "spec:overview-bzh"
     ]
    },
    {
@@ -2627,7 +2627,7 @@
      "spec:connectivity",
      "spec:dimensions",
      "spec:ports",
-     "feature:gpu_tech"
+     "glossary:optimus"
     ]
    },
    {
@@ -2788,8 +2788,8 @@
     "top4": [
      "spec:webcam",
      "glossary:oled",
-     "glossary:optimus",
-     "spec:keyboard"
+     "spec:keyboard",
+     "glossary:optimus"
     ]
    },
    {
@@ -2972,7 +2972,7 @@
      "glossary:dynamic_boost",
      "spec:gpu-bzh",
      "spec:gpu-bxh",
-     "glossary:optimus"
+     "glossary:hdr"
     ]
    },
    {
@@ -3000,7 +3000,7 @@
  },
  "qwen3-0.6b@cpu/hybrid": {
   "summary": {
-   "latency_p50_ms": 86.2,
+   "latency_p50_ms": 80.0,
    "dev": {
     "n": 40,
     "hit@1": 0.875,
@@ -3011,12 +3011,12 @@
    "test": {
     "n": 40,
     "hit@1": 0.775,
-    "hit@3": 0.975,
+    "hit@3": 0.95,
     "hit@4": 0.975,
-    "mrr": 0.855
+    "mrr": 0.853
    },
-   "index_s": 15.79,
-   "vram_mib": -3,
+   "index_s": 16.39,
+   "vram_mib": 14,
    "ram_mib": 868
   },
   "rows": [
@@ -3606,8 +3606,8 @@
     "top4": [
      "spec:os",
      "spec:not_listed",
-     "spec:models",
-     "support:bios"
+     "glossary:tpm",
+     "spec:models"
     ]
    },
    {
@@ -3713,8 +3713,8 @@
     "rank": 1,
     "top4": [
      "glossary:ddr5",
-     "spec:memory",
      "compatibility:memory",
+     "spec:memory",
      "glossary:pcie"
     ]
    },
@@ -3751,7 +3751,7 @@
      "glossary:n_key",
      "spec:keyboard",
      "glossary:gsync",
-     "glossary:optimus"
+     "glossary:ddr5"
     ]
    },
    {
@@ -3818,12 +3818,12 @@
       "spec:display"
      ]
     ],
-    "rank": 3,
+    "rank": 4,
     "top4": [
      "glossary:gsync",
+     "glossary:optimus",
      "glossary:oled",
-     "spec:display",
-     "feature:screen"
+     "spec:display"
     ]
    },
    {
@@ -4109,8 +4109,8 @@
     "top4": [
      "spec:ports",
      "spec:memory",
-     "compatibility:memory",
-     "glossary:ddr5"
+     "glossary:optimus",
+     "compatibility:memory"
     ]
    },
    {
@@ -4128,7 +4128,7 @@
      "spec:connectivity",
      "spec:dimensions",
      "spec:ports",
-     "feature:gpu_tech"
+     "glossary:optimus"
     ]
    },
    {
@@ -4290,7 +4290,7 @@
      "spec:webcam",
      "feature:gimate",
      "glossary:oled",
-     "glossary:optimus"
+     "spec:keyboard"
     ]
    },
    {
@@ -4379,8 +4379,8 @@
     "top4": [
      "spec:os",
      "spec:webcam",
-     "support:storage",
-     "glossary:tpm"
+     "glossary:tpm",
+     "support:storage"
     ]
    },
    {
@@ -4400,8 +4400,8 @@
     "top4": [
      "spec:security",
      "glossary:tpm",
-     "spec:not_listed",
-     "spec:gpu-bzh"
+     "glossary:optimus",
+     "spec:not_listed"
     ]
    },
    {
@@ -4501,7 +4501,7 @@
  },
  "qwen3-0.6b@gpu/vector": {
   "summary": {
-   "latency_p50_ms": 8.6,
+   "latency_p50_ms": 8.4,
    "dev": {
     "n": 40,
     "hit@1": 0.875,
@@ -4516,9 +4516,9 @@
     "hit@4": 0.95,
     "mrr": 0.816
    },
-   "index_s": 0.54,
-   "vram_mib": 943,
-   "ram_mib": 1115
+   "index_s": 0.52,
+   "vram_mib": 992,
+   "ram_mib": 1116
   },
   "rows": [
    {
@@ -5107,8 +5107,8 @@
     "top4": [
      "spec:os",
      "spec:not_listed",
-     "glossary:thunderbolt",
-     "spec:communications"
+     "glossary:optimus",
+     "glossary:thunderbolt"
     ]
    },
    {
@@ -5179,8 +5179,8 @@
     "top4": [
      "glossary:gsync",
      "spec:display",
-     "glossary:optimus",
-     "glossary:hdr"
+     "glossary:hdr",
+     "glossary:optimus"
     ]
    },
    {
@@ -5252,7 +5252,7 @@
      "glossary:n_key",
      "spec:keyboard",
      "glossary:gsync",
-     "glossary:optimus"
+     "glossary:ddr5"
     ]
    },
    {
@@ -5791,7 +5791,7 @@
      "spec:webcam",
      "glossary:oled",
      "spec:keyboard",
-     "glossary:optimus"
+     "spec:dimensions"
     ]
    },
    {
@@ -5974,7 +5974,7 @@
      "glossary:dynamic_boost",
      "spec:gpu-bzh",
      "spec:gpu-bxh",
-     "glossary:optimus"
+     "spec:gpu-byh"
     ]
    },
    {
@@ -6002,7 +6002,7 @@
  },
  "qwen3-0.6b@gpu/hybrid": {
   "summary": {
-   "latency_p50_ms": 9.1,
+   "latency_p50_ms": 8.0,
    "dev": {
     "n": 40,
     "hit@1": 0.875,
@@ -6013,13 +6013,13 @@
    "test": {
     "n": 40,
     "hit@1": 0.775,
-    "hit@3": 0.975,
+    "hit@3": 0.95,
     "hit@4": 0.975,
-    "mrr": 0.859
+    "mrr": 0.857
    },
-   "index_s": 0.54,
-   "vram_mib": 943,
-   "ram_mib": 1115
+   "index_s": 0.52,
+   "vram_mib": 992,
+   "ram_mib": 1116
   },
   "rows": [
    {
@@ -6608,8 +6608,8 @@
     "top4": [
      "spec:os",
      "spec:not_listed",
-     "spec:models",
-     "support:bios"
+     "glossary:tpm",
+     "spec:models"
     ]
    },
    {
@@ -6715,8 +6715,8 @@
     "rank": 1,
     "top4": [
      "glossary:ddr5",
-     "spec:memory",
      "compatibility:memory",
+     "spec:memory",
      "glossary:pcie"
     ]
    },
@@ -6753,7 +6753,7 @@
      "glossary:n_key",
      "spec:keyboard",
      "glossary:gsync",
-     "glossary:optimus"
+     "glossary:ddr5"
     ]
    },
    {
@@ -6820,12 +6820,12 @@
       "spec:display"
      ]
     ],
-    "rank": 3,
+    "rank": 4,
     "top4": [
      "glossary:gsync",
+     "glossary:optimus",
      "glossary:oled",
-     "spec:display",
-     "feature:screen"
+     "spec:display"
     ]
    },
    {
@@ -7111,8 +7111,8 @@
     "top4": [
      "spec:ports",
      "spec:memory",
-     "compatibility:memory",
-     "glossary:ddr5"
+     "glossary:optimus",
+     "compatibility:memory"
     ]
    },
    {
@@ -7381,8 +7381,8 @@
     "top4": [
      "spec:os",
      "spec:webcam",
-     "support:storage",
-     "glossary:tpm"
+     "glossary:tpm",
+     "support:storage"
     ]
    },
    {
@@ -7402,8 +7402,8 @@
     "top4": [
      "spec:security",
      "glossary:tpm",
-     "spec:not_listed",
-     "spec:gpu-bzh"
+     "glossary:optimus",
+     "spec:not_listed"
     ]
    },
    {
