@@ -122,3 +122,26 @@ def test_dropped_competitor_part_is_announced_before_the_answer(build):
 def test_model_comparison_does_not_read_as_missing_data():
     models = next(c for c in load_chunks() if c.id == "spec:models")
     assert "完全相同" in models.text and "數值見各規格欄位" in models.text
+
+
+def test_generation_speed_is_recorded_from_server_timings(build):
+    assistant, generator, _ = build("電池容量是 99Wh。")
+    generator.last_timings = {"prompt_n": 120, "cache_n": 80, "prompt_ms": 30.0,
+                              "predicted_n": 12, "predicted_ms": 100.0, "predicted_per_second": 120.0}  # fmt: skip
+    result = assistant.ask("電池容量是多少？")
+    assert result.generation == {"prompt_tokens": 120, "cached_tokens": 80, "prompt_ms": 30.0,
+                                 "output_tokens": 12, "decode_ms": 100.0, "tps": 120.0, "truncated": False}  # fmt: skip
+
+
+def test_refusal_has_no_generation_speed(build):
+    assistant, generator, _ = build("不應該出現")
+    generator.last_timings = {"prompt_n": 1, "predicted_n": 1, "prompt_ms": 1, "predicted_ms": 1, "predicted_per_second": 1}
+    assert assistant.ask("ROG Strix 的電池多大？").generation is None
+
+
+def test_truncated_answer_tells_the_user(build):
+    assistant, generator, _ = build("電池容量是 99Wh。")
+    generator.last_finish = "length"
+    generator.last_timings = {"prompt_n": 1, "predicted_n": 1024, "prompt_ms": 1, "predicted_ms": 1, "predicted_per_second": 1}
+    result = assistant.ask("電池容量是多少？")
+    assert result.generation["truncated"] and result.answer.endswith("請改問單一型號或單一項目。）")

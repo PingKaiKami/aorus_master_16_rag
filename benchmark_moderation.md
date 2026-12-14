@@ -30,9 +30,12 @@
 | 首 token 延遲 | 158 ms | 189 ms |
 | 使用者看到第一段文字 | 158 ms | 307 ms |
 | 完整回答 | 304 ms | 372 ms |
+| 生成速度 TPS（一般回答／長回答）＊ | 116／118 | 118／112 |
 | 拒答所需時間 | 需完整生成 | **12 ms** |
 | 顯示記憶體整體峰值 | 4025 MiB | 4152 MiB |
 | RAM（LLM／embedding／Python） | 3444／1104／44 MiB | 3345／1132／48 MiB |
+
+＊生成速度來自另一次量測（`scripts/bench_speed.py`，結果在 `benchmarks/speed.json`），長回答為 6 題完整規格介紹，回答中位數約 720 token；說明見 README 的「生成速度」。
 
 「違規內容」以人工檢視回答判定。重點：
 
@@ -193,4 +196,5 @@ uv run python scripts/eval_leak.py
 | `moderation.json`、`moderation_gemma.json` | 兩個模式的輸入審查 |
 | `moderation_first_run.json` | 第一次驗證的原始結果 |
 | `leak.json`、`leak_gemma.json` | 兩個模式的系統提示洩漏測試（需人工判讀） |
+| `speed.json`、`speed_5gb_limit.json`、`speed_gemma.json`、`speed_gemma_4gb_limit.json` | 生成速度：兩個模式，未限縮與限縮顯示記憶體 |
 | `retrieval.json`、`poisoning.json`、`models_4gb.json` | 檢索、資料污染、單獨模型測試 |

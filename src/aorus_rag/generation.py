@@ -14,7 +14,9 @@ MODEL = "Qwen3.5-4B-Q4_K_M.gguf"
 LOW_VRAM_MODEL = "gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf"
 CONTEXT_TOKENS = 4096
 # 只是上限，一般問題的回答遠短於此；「介紹 BYH」逐項列出完整規格實測需 690–880 token。
-# 參考資料最長約 2,400 token（沒有指定型號的總覽題），加上系統提示與這個上限仍在 context 之內。
+# 參考資料最長約 2,500 token（沒有指定型號的總覽題），加上系統提示與這個上限仍在 context 之內。
+# 「三個型號的規格請完整列出」需要 2,000 token 以上，放不進 4096 的 context，會被截斷，
+# 由 pipeline 告知使用者改問單一型號（scripts/bench_speed.py）。
 # context 長度不變，KV cache 與顯示記憶體也不變
 MAX_ANSWER_TOKENS = 1024
 
@@ -64,6 +66,10 @@ def is_english(text: str) -> bool:
 
 
 class Generator(LlamaServer):
+    # 最近一次串流結束時，server 回報的 token 數與耗時（llama.cpp 的 timings）與結束原因。中途停止時為 None
+    last_timings: dict | None = None
+    last_finish: str | None = None
+
     def __init__(self, model: str = MODEL, port: int = 18090) -> None:
         super().__init__(
             model,
@@ -95,14 +101,20 @@ class Generator(LlamaServer):
                 question = pattern.sub(replacement, question)
             user = f"參考資料：\n{material}\n\n使用者問題：{question}\n（請用臺灣繁體中文回答。）"
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        with self._chat(messages, stream=True, max_tokens=max_tokens) as response:
+        self.last_timings = self.last_finish = None
+        options = {"stream": True, "max_tokens": max_tokens, "stream_options": {"include_usage": True}}
+        with self._chat(messages, **options) as response:
             for raw in response:
                 line = raw.decode("utf-8").strip()
                 if not line.startswith("data: ") or line == "data: [DONE]":
                     continue
-                for choice in json.loads(line[6:]).get("choices", []):
+                chunk = json.loads(line[6:])
+                for choice in chunk.get("choices", []):
                     if piece := choice["delta"].get("content"):
                         yield piece
+                    self.last_finish = choice.get("finish_reason") or self.last_finish
+                if timings := chunk.get("timings"):
+                    self.last_timings = timings
 
     def judge(self, text: str) -> str | None:
         """以文法限制只能輸出一個類別字母，注入內容無法讓它輸出其他文字。"""

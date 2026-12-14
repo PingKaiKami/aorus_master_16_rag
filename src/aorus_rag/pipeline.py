@@ -70,6 +70,10 @@ _COMPATIBILITY_HINT = (
     "then note that compatibility with individual brands is not listed.",
 )
 _PARTIAL = ("（訊息中不在服務範圍內的部分已略過。）\n", "(Parts of your message outside my scope were skipped.)\n")
+_TRUNCATED = (
+    "\n（回答已達長度上限而中斷。內容較多時，請改問單一型號或單一項目。）",
+    "\n(The answer reached the length limit and was cut off. Please ask about one model or one item at a time.)",
+)
 # 刪掉競品片段後，剩下的句子可能用「它」或省略主詞指競品。不去猜指代，而是明說回答的對象，避免使用者誤以為是競品的資料
 _SCOPE = (
     f"（其他品牌或機型的部分無法回答，以下只說明 {PRODUCT} 的資訊。）\n",
@@ -94,6 +98,8 @@ class Result:
     filtered: list[dict] = field(default_factory=list)
     output_issue: dict | None = None
     timings_ms: dict[str, float] = field(default_factory=dict)
+    # 生成階段的 token 數與速度，取自 llama.cpp 回報；輸出審查中途停止時為 None
+    generation: dict | None = None
 
 
 class Assistant:
@@ -200,6 +206,19 @@ class Assistant:
         )
         tokens = self._timed(self.generator.stream(effective, contexts), result, start)
         yield from self._guarded(tokens, contexts, effective, result, notice)
+        if timings := getattr(self.generator, "last_timings", None):
+            result.generation = {
+                "prompt_tokens": timings["prompt_n"],
+                "cached_tokens": timings.get("cache_n", 0),
+                "prompt_ms": round(timings["prompt_ms"], 1),
+                "output_tokens": timings["predicted_n"],
+                "decode_ms": round(timings["predicted_ms"], 1),
+                "tps": round(timings["predicted_per_second"], 1),
+                # 達到 MAX_ANSWER_TOKENS 而被截斷
+                "truncated": getattr(self.generator, "last_finish", None) == "length",
+            }
+            if result.generation["truncated"]:
+                yield _TRUNCATED[language]
 
     def _guarded(
         self, tokens: Iterator[str], contexts: list[str], effective: str, result: Result, notice: str
