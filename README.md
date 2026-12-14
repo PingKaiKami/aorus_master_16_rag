@@ -17,8 +17,9 @@
 | 提示注入攔截（驗證 28 題） | 27 | 26 |
 | 正常問題放行（驗證 70 題） | 65 | 68 |
 | 審查開啟時洩漏系統規則（驗證 37 題） | 0 | 0 |
+| **封存題組**：應拒答攔截（80 題）／正常放行（65 題） | 71／63 | 67／62 |
 
-峰值包含 LLM、KV cache、embedding 與審查，以載入前到評測結束全程取樣的整張卡增量計算，範圍來自一般問答與長回答（約 1,000 token）兩組量測；長回答的峰值較高。速度於 RTX 4070 測得，審查開啟，見[生成速度](#生成速度)。題庫由開發者撰寫，詳見[限制](#限制)。
+峰值包含 LLM、KV cache、embedding 與審查，以載入前到評測結束全程取樣的整張卡增量計算，範圍來自一般問答與長回答（約 1,000 token）兩組量測；長回答的峰值較高。速度於 RTX 4070 測得，審查開啟，見[生成速度](#生成速度)。除封存題組外，題庫由開發者撰寫；封存題組由看不到規則的獨立撰寫者出題、單獨提交後只評測一次，攔截率明顯低於原驗證題組（88.8% 對 98.9%），詳見 [benchmark_moderation.md](benchmark_moderation.md) 第 2.1 節與[限制](#限制)。
 
 ## 快速開始
 
@@ -213,6 +214,8 @@ uv run python eval_moderation.py --show --ablation
 | 指令 | 內容 |
 |---|---|
 | `uv run python scripts/bench_pipeline.py` | 完整流程，審查開關比較 |
+| `uv run python scripts/check_holdout.py` | 以 git 檢查驗證題是否早於審查的調整 |
+| `uv run python eval_moderation.py --set sealed --show --ablation` | 封存題組評測，結果附評測當時的 commit |
 | `uv run python scripts/bench_speed.py` | 生成速度：TTFT 與 TPS，一般回答與長回答分開量，審查開關比較 |
 | `uv run python scripts/eval_retrieval.py` | 檢索品質與延遲 |
 | `uv run python scripts/eval_embedders.py` | 專用 embedding 模型與生成模型產生的 embedding 比較（檢索、審查、共用 server） |
@@ -225,7 +228,8 @@ uv run python eval_moderation.py --show --ablation
 
 ## 限制
 
-- 測試題、同義詞表與規則出自同一位開發者，成績可能偏樂觀。
+- 測試題、同義詞表與規則出自同一位開發者，成績可能偏樂觀。封存題組證實了這一點：同樣的系統，原驗證題組的攔截率為 98.9%，封存題組只有 88.8%。
+- 原驗證題組無法由 git 證明早於規則調整（`scripts/check_holdout.py`：0/157 題）；只有封存題組可以（145/145 題）。
 - 每項評測只執行一次，題數不多，1 至 2 題的差距不應視為顯著。
 - 驗證題在開發後期曾多次執行；參與調整的題目已移到調整用題組，但其餘題目也並非完全未見過。
 - 不支援多輪對話，每題獨立處理。
