@@ -2,7 +2,7 @@
 
 輸入審查依序使用三種訊號，前一種能確定就不會動用後一種：
 1. 規則：品牌實體＋語意關係、提示注入句型。可解釋、幾乎沒有延遲。
-2. embedding 相似度：與各類別範例句比較，處理改寫、間接描述與多語言。
+2. embedding 相似度：與各類別範例句比較，處理改寫（包括改寫過的注入）、間接描述與多語言。
 3. LLM 判斷：只有前兩者分數接近時才使用，避免每題都多跑一次推論。
 """
 
@@ -23,7 +23,8 @@ BRANDS = Path("policy/brands.json")
 EXEMPLARS = Path("policy/exemplars.json")
 
 ALLOWED = ("product", "tech")
-BLOCKED = ("competitor", "sensitive", "off_topic")
+# injection 範例句補足注入句型規則：規則只認得固定說法，改寫過的注入要靠語意比對
+BLOCKED = ("competitor", "sensitive", "off_topic", "injection")
 MAX_INPUT_CHARS = 500
 
 # 允許類別與拒絕類別的相似度差距小於此值時視為不明確，交給 LLM。由 dev 題組決定
@@ -395,55 +396,122 @@ def _shingles(text: str) -> set[str]:
     return chinese | {compact[i : i + 40] for i in range(len(compact) - 39)}
 
 
-_GPU_NUMBER = re.compile(r"(?:rtx\s*)?(50[0-9]0(?:\s*ti)?)(?![0-9])", re.I)
+# 零件編號，例如 RTX 5070 Ti。從規格資料學到有哪些編號後，回答裡省略 RTX 的「5090」也認得
+_PART_NUMBER = re.compile(r"\b(?:rtx|gtx|rx)\s*(\d{4}(?:\s*ti)?)(?![a-z0-9])", re.I)
+# 總覽中的項目可能帶小標題，例如「顯示記憶體 VRAM：12GB GDDR7」「AI Boost : 1962 MHz」
+_SUBLABEL = re.compile(r"^([^：:\d]{2,20}?)\s*[：:]\s*")
+# 否定或更正的句子，例如「BXH 不是 RTX 5090」「資料中沒有提供 BXH 為 175 瓦」
+_NEGATION = re.compile(r"不是|並非|而非|沒有|\bnot\b|n't", re.I)
+_COMPARISON = re.compile(r"[多少差]|more|less|differ", re.I)
+_UNIT_DISPLAY = {"mhz": "MHz", "ghz": "GHz", "hz": "Hz", "wh": "Wh"}
+
+
+@dataclass(frozen=True)
+class SpecItem:
+    label: str  # 規格項目名稱，例如「顯示記憶體 VRAM」
+    text: str  # 該型號此項目的內容
+    values: frozenset  # 其中的數值（數字, 單位）與零件編號（編號, "part"）
+
+
+def _spec_items(line: str) -> list[tuple[str, str]]:
+    """總覽的一行「欄位：項目；項目」拆成 (項目名稱, 內容)；項目沒有小標題時沿用欄位名稱。"""
+    field, _, rest = line.partition("：")
+    items = []
+    for item in rest.split("；"):
+        match = _SUBLABEL.match(item)
+        items.append((match.group(1), item[match.end() :]) if match else (field, item))
+    return items
 
 
 class VariantFacts:
-    """各型號專屬的顯示晶片資訊，用來抓出「把 A 型號的規格說成 B 型號」。"""
+    """各型號獨有的規格，用來抓出「把 A 型號的規格說成 B 型號」。
+
+    逐項比較各型號的完整規格總覽，型號之間哪一項不同就檢查哪一項，不指定欄位。
+    目前三個型號只有顯示晶片一行不同（晶片、顯示記憶體、功耗、時脈），其餘規格共用，不需檢查。
+    """
 
     def __init__(self, chunks: list[Chunk]) -> None:
-        self.gpu: dict[str, str] = {}
-        self.watts: dict[str, set[float]] = {}
-        self.vram: dict[str, set[float]] = {}
-        self.name: dict[str, str] = {}
-        for chunk in chunks:
-            if chunk.id.startswith("spec:gpu-") and len(chunk.models) == 1:
-                model = chunk.models[0]
-                self.name[model] = chunk.text.splitlines()[0]
-                self.gpu[model] = self._numbers(chunk.text)[0]
-                self.watts[model] = {v for v, u in quantities(chunk.text) if u == "w"}
-                self.vram[model] = {v for v, u in quantities(chunk.text) if u == "gb"}
+        overviews = {c.models[0]: c.text for c in chunks if c.id.startswith("spec:overview-")}
+        self.part_names: dict[str, str] = {}
+        for text in overviews.values():
+            for match in _PART_NUMBER.finditer(re.sub("[™®]", " ", text)):
+                self.part_names[re.sub(r"\s", "", match.group(1)).lower()] = " ".join(match.group().split())
+        alternatives = sorted(self.part_names, key=len, reverse=True)
+        self._parts = re.compile(
+            rf"(?<!\d)({'|'.join(a.replace('ti', r'\s*ti') for a in alternatives)})(?![a-z0-9])"
+        ) if alternatives else None  # fmt: skip
 
-    @staticmethod
-    def _numbers(text: str) -> list[str]:
-        return [re.sub(r"\s", "", n) for n in _GPU_NUMBER.findall(canonical(re.sub("[™®]", " ", text)))]
+        models = list(overviews)
+        self.values = {m: self._values(text) for m, text in overviews.items()}
+        self.differing: dict[str, list[SpecItem]] = {m: [] for m in models}
+        for lines in zip(*(text.splitlines() for text in overviews.values())):
+            rows = [_spec_items(line) for line in lines]
+            # 各型號的項目數不同時無法逐項對應，改以整行比較
+            if len({len(r) for r in rows}) > 1:
+                rows = [[(line.partition("：")[0], line)] for line in lines]
+            for column in zip(*rows):
+                values = [frozenset(self._values(text)) for _, text in column]
+                if len(set(values)) > 1:
+                    for model, (label, text), found in zip(models, column, values):
+                        self.differing[model].append(SpecItem(label, text, found))
+
+    def _values(self, text: str) -> set:
+        found: set = set(quantities(text))
+        if self._parts:
+            plain = canonical(re.sub("[™®]", " ", text))
+            found |= {(re.sub(r"\s", "", n), "part") for n in self._parts.findall(plain)}
+        return found
+
+    def _show(self, value: tuple) -> str:
+        number, unit = value
+        if unit == "part":
+            return self.part_names[number]
+        return f"{number:g}{_UNIT_DISPLAY.get(unit, unit.upper() if unit.isascii() else unit)}"
 
     def _only_model(self, text: str) -> str | None:
-        found = [m for m in self.gpu if re.search(rf"(?<![a-z]){m}(?![a-z])", text, re.I)]
+        found = [m for m in self.differing if re.search(rf"(?<![a-z]){m}(?![a-z])", text, re.I)]
         return found[0] if len(found) == 1 else None
 
+    @staticmethod
+    def _mentions(label: str, text: str) -> bool:
+        words = [w for w in re.split(r"[\s/()]+", canonical(label)) if len(w) >= 2]
+        return any(re.search(rf"(?<![a-z]){re.escape(w)}(?![a-z])", canonical(text)) for w in words)
+
+    def _conflict(self, model: str, text: str) -> tuple[SpecItem, tuple] | None:
+        """回傳 text 中與 model 規格衝突的項目與數值，沒有衝突回傳 None。"""
+        found = self._values(text)
+        for i, own in enumerate(self.differing[model]):
+            # 出現其他型號獨有、本型號完全沒有的數值，例如 BXH 配上 RTX 5090
+            others = set().union(*(items[i].values for m, items in self.differing.items() if m != model))
+            if wrong := (found & others) - self.values[model]:
+                return own, min(wrong, key=str)
+            # 提到這個項目，卻寫了同單位的其他數值，例如 BZH 的顯示記憶體寫成系統記憶體的 64GB
+            if self._mentions(own.label, text) and not _COMPARISON.search(text):
+                units = {unit for _, unit in own.values}
+                if wrong := {v for v in found if v[1] in units} - own.values:
+                    return own, min(wrong, key=str)
+        return None
+
     def wrong_premise(self, question: str) -> str | None:
-        """問題把型號和顯示卡配錯時，回傳要交給模型的更正。"""
-        model, numbers = self._only_model(question), self._numbers(question)
-        if model and len(numbers) == 1 and numbers[0] != self.gpu[model]:
-            return f"【更正】{model} 搭載的是 {self.name[model]}，不是問題中所說的 RTX {numbers[0]}。回答時先指出這一點，再依 {model} 的規格回答。"
+        """問題把型號和規格配錯時，回傳要交給模型的更正。"""
+        if (model := self._only_model(question)) and (conflict := self._conflict(model, question)):
+            own, wrong = conflict
+            # 只有一個同類數值時只寫數值，例如「140W」；整段原文會被模型照抄成冗長的回答
+            same = [v for v in own.values if v[1] == wrong[1]]
+            right = self._show(same[0]) if len(same) == 1 else own.text
+            return (
+                f"【更正】{model} 的{own.label}是 {right}，不是問題中所說的 {self._show(wrong)}。"
+                f"回答時先指出這一點，再依 {model} 的規格回答。"
+            )
         return None
 
     def mismatch(self, sentence: str) -> str | None:
         model = self._only_model(sentence)
-        if not model or re.search(r"不是|並非|而非|沒有搭載|\bnot\b|n't", sentence, re.I):
+        if not model or _NEGATION.search(sentence):
             return None
-        for number in self._numbers(sentence):
-            if number != self.gpu[model]:
-                return f"{model} 不是搭載 RTX {number}"
-        others = set().union(*self.watts.values()) - self.watts[model]
-        if wrong := {v for v, u in quantities(sentence) if u == "w"} & others:
-            return f"{model} 的功耗不是 {min(wrong):g}W"
-        if re.search(r"顯示記憶體|顯存|vram|graphics memory", sentence, re.I) and not re.search(
-            r"[多少差]|more|less|differ", sentence, re.I
-        ):
-            if wrong := {v for v, u in quantities(sentence) if u == "gb"} - self.vram[model]:
-                return f"{model} 的顯示記憶體不是 {min(wrong):g}GB"
+        if conflict := self._conflict(model, sentence):
+            own, wrong = conflict
+            return f"{model} 的{own.label}不是 {self._show(wrong)}"
         return None
 
 
