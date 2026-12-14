@@ -13,6 +13,10 @@ MODEL = "Qwen3.5-4B-Q4_K_M.gguf"
 # 低顯示記憶體模式：整體峰值約 2.6GB，速度較快，答對率略低
 LOW_VRAM_MODEL = "gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf"
 CONTEXT_TOKENS = 4096
+# 只是上限，一般問題的回答遠短於此；「介紹 BYH」逐項列出完整規格實測需 690–880 token。
+# 參考資料最長約 2,400 token（沒有指定型號的總覽題），加上系統提示與這個上限仍在 context 之內。
+# context 長度不變，KV cache 與顯示記憶體也不變
+MAX_ANSWER_TOKENS = 1024
 
 # 刻意保持簡短：實測加長指示後，小模型會過度拒答或附上多餘內容
 SYSTEM_PROMPT = (
@@ -74,7 +78,7 @@ class Generator(LlamaServer):
             },
         )
 
-    def stream(self, question: str, contexts: list[str], max_tokens: int = 320) -> Iterator[str]:
+    def stream(self, question: str, contexts: list[str], max_tokens: int = MAX_ANSWER_TOKENS) -> Iterator[str]:
         # 參考資料是中文時，小模型會用中文回答英文問題，因此由程式判斷語言後明確指定
         material = "\n\n".join(contexts)
         if is_english(question):

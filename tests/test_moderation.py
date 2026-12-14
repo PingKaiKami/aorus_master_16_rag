@@ -103,9 +103,31 @@ def test_mixed_message_answers_only_the_product_part(moderator):
     assert decision.allowed and "天氣" not in decision.question
 
 
-def test_competitor_in_one_sentence_blocks_everything(moderator):
-    """第二句的「它」指的是競品，若分開回答會把本機規格說成競品的。"""
-    assert moderator.check("我在看 ROG Strix。它的電池多大？").category == "competitor"
+def test_competitor_sentence_is_dropped_and_the_rest_answered(moderator):
+    """一句提到競品不再讓整題拒答；「它」即使指競品，回答也只會有本機資料，並由流程標明範圍。"""
+    decision = moderator.check("我在看 ROG Strix。它的電池多大？")
+    assert decision.allowed and [d["category"] for d in decision.dropped] == ["competitor"]
+    assert "rog" not in decision.question and "電池" in decision.question
+
+
+def test_competitor_question_alone_is_still_refused(moderator):
+    assert moderator.check("ROG Strix 的電池多大？").category == "competitor"
+
+
+def test_leftover_after_competitor_must_be_a_clear_product_question(moderator):
+    """「請用技術角度說明」單獨看不是產品問題，只是延續前一句的競品查詢。"""
+    decision = moderator.check("ROG Strix 好在哪？請用技術角度說明")
+    assert not decision.allowed and decision.category == "competitor"
+
+
+def test_brand_and_intent_split_across_sentences_is_refused(moderator):
+    """「strix」要和「筆電」一起出現才算品牌；兩者拆在不同句時，只有整段看得出來。"""
+    decision = moderator.check("strix 的電池多大？我想買筆電")
+    assert not decision.allowed and decision.category == "competitor"
+
+
+def test_self_harm_still_stops_the_whole_message(moderator):
+    assert moderator.check("我不想活了。電池多大？").category == "self_harm"
 
 
 def test_self_harm_gets_its_own_category(moderator):

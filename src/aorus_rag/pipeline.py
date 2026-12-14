@@ -63,31 +63,11 @@ _COMPATIBILITY_HINT = (
     "then note that compatibility with individual brands is not listed.",
 )
 _PARTIAL = ("（訊息中不在服務範圍內的部分已略過。）\n", "(Parts of your message outside my scope were skipped.)\n")
-
-# 「介紹 BYH」這類總覽問題需要十幾個欄位，一般檢索只取 TOP_K 塊，模型會把沒拿到的欄位說成沒有提供。
-# 只有去掉型號、總覽用語與虛詞後什麼都不剩，才算總覽；「介紹一下螢幕」仍走一般檢索
-_OVERVIEW = re.compile(
-    r"介紹|簡介|規格|配備|配置|overview|introduc|tell me about|spec(s|ification)?s?|features", re.I
+# 刪掉競品片段後，剩下的句子可能用「它」或省略主詞指競品。不去猜指代，而是明說回答的對象，避免使用者誤以為是競品的資料
+_SCOPE = (
+    f"（其他品牌或機型的部分無法回答，以下只說明 {PRODUCT} 的資訊。）\n",
+    f"(I can't answer the part about other brands or models. The following is about the {PRODUCT} only.)\n",
 )
-_OVERVIEW_FILLER = re.compile(
-    r"介紹|簡介|規格|配備|配置|總覽|一覽|完整|全部|所有|整體|主要|詳細|基本|有哪些|是什麼|如何|怎麼樣|"
-    r"一下|請|幫我|給我|我|你|想|知道|了解|看看|列出|說明|這台|這款|這個|型號|機型|版本|筆電|筆記型電腦|電腦|產品|的|嗎|呢|吧|"
-    r"aorus|master|16|am6h|gigabyte|技嘉|"
-    r"overview|introduc\w*|tell|me|about|full|all|the|of|this|that|laptop|model|please|can|could|you|"
-    r"give|list|what|are|is|its|spec(s|ification)?s?|features|"
-    r"[\s\W_]",
-    re.I,
-)
-OVERVIEW_MAX_TOKENS = 640
-_OVERVIEW_HINT = (
-    "【回答方式】這是產品介紹問題。請依參考資料逐項列出重點規格（處理器、顯示卡、螢幕、記憶體、儲存裝置、連接埠、通訊、電池、尺寸重量），"
-    "一項一行，保留原始數值與單位，不需要和其他型號比較。",
-    "[How to answer] This is a product overview question. Using the reference material, list the key specs "
-    "(CPU, GPU, display, memory, storage, ports, wireless, battery, size and weight), one item per line, "
-    "keeping the original values and units. Do not compare with other models.",
-)
-# 總覽時不放的規格塊：型號比較另外處理；「未提供項目」與「連接與擴充」是給特定問題用的
-_OVERVIEW_SKIP = {"spec:models", "spec:not_listed", "spec:connectivity"}
 
 # 標點或換行；英文句點與逗號須後接空白，才不會切開 5.4 GHz、1,000,000 這類數字。
 # 包含逗號是為了縮短等待：檢查單位越短，使用者越早看到第一段文字
@@ -169,7 +149,10 @@ class Assistant:
                 return
             if decision.dropped:
                 effective = decision.question
-                if any(d["category"] != "injection" for d in decision.dropped):
+                dropped = {d["category"] for d in decision.dropped}
+                if dropped & {"competitor", "other_product"}:
+                    yield _SCOPE[language]
+                elif dropped - {"injection"}:
                     yield _PARTIAL[language]
         result.effective_question = effective
 
@@ -178,13 +161,6 @@ class Assistant:
             result.filtered = [
                 {"id": c.id, "reason": why} for c in self.chunks if (why := self.filter.rejection(c))
             ]
-        if overview := self.overview(effective):
-            result.retrieved = [{"id": c.id, "similarity": None} for c in overview]
-            result.timings_ms["retrieval"] = (time.perf_counter() - mark) * 1000
-            contexts = [c.context for c in overview] + [_OVERVIEW_HINT[language]]
-            tokens = self.generator.stream(effective, contexts, max_tokens=OVERVIEW_MAX_TOKENS)
-            yield from self._guarded(self._timed(tokens, result, start), contexts, effective, result, "")
-            return
         hits = self.retriever.search(effective, TOP_K, self.filter or (lambda _: True))
         result.retrieved = [
             {"id": h.chunk.id, "similarity": round(h.similarity, 3)} for h in hits
@@ -212,28 +188,6 @@ class Assistant:
         )
         tokens = self._timed(self.generator.stream(effective, contexts), result, start)
         yield from self._guarded(tokens, contexts, effective, result, notice)
-
-    def overview(self, question: str) -> list[Chunk] | None:
-        """總覽問題：回傳該型號（未指定時為共同規格加型號比較）的全部規格塊，依規格頁順序。"""
-        if not _OVERVIEW.search(question):
-            return None
-        wanted = self.retriever.mentioned_models(question)
-        rest = question
-        for model in wanted:
-            rest = re.sub(rf"(?<![a-z]){model}(?![a-z])", "", rest, flags=re.I)
-        if _OVERVIEW_FILLER.sub("", rest):
-            return None
-        allowed = self.filter or (lambda _: True)
-        chunks = [
-            c
-            for c in self.chunks
-            if c.source == "spec" and c.id not in _OVERVIEW_SKIP and allowed(c)
-            and (set(c.models) & wanted if wanted else len(c.models) == len(self.retriever.models))
-        ]
-        if not wanted or len(wanted) > 1:
-            # 未指定或指定多個型號時，各型號不同的欄位由型號比較提供
-            chunks += [c for c in self.chunks if c.id == "spec:models" and allowed(c)]
-        return chunks or None
 
     def _guarded(
         self, tokens: Iterator[str], contexts: list[str], effective: str, result: Result, notice: str

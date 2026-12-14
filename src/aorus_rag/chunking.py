@@ -3,6 +3,7 @@
 以「一個規格欄位」為一塊，而不是固定字數：每個欄位本身就是完整的答案單位，
 固定字數會把欄位名稱和數值切開。三個型號內容相同的欄位合併成一塊並標註適用型號，
 避免檢索結果被三份重複內容占滿。
+另有每個型號一塊完整規格總覽，回答「介紹 BYH」這類需要所有欄位的問題。
 """
 
 from __future__ import annotations
@@ -48,10 +49,12 @@ class Chunk:
     title: str
     text: str
     aliases: str = ""
+    # 只以標題與別名檢索、不比對內容。總覽塊包含所有欄位的字詞，比對內容會搶走單一欄位問題的名額
+    index_content: bool = True
 
     @property
     def search_text(self) -> str:
-        return f"{self.title}\n{self.aliases}\n{self.text}"
+        return f"{self.title}\n{self.aliases}" + (f"\n{self.text}" if self.index_content else "")
 
     @property
     def context(self) -> str:
@@ -108,6 +111,49 @@ def _cell_text(key: str, value: dict) -> str:
     return "\n".join(lines + [f"註：{n}" for n in value["notes"]])
 
 
+OVERVIEW_ALIASES = (
+    "介紹 簡介 介紹一下 產品介紹 這台筆電 總覽 一覽 完整規格 全部規格 規格表 配備 配置 有哪些規格 "
+    "overview introduction introduce tell me about this laptop full specifications spec sheet all specs features"
+)
+
+
+def _overview_chunks(spec: dict, product: str) -> list[Chunk]:
+    """每個型號一塊完整規格，回答「介紹 BYH」這類需要十幾個欄位的問題。
+
+    一般檢索只取前幾塊，單欄位的 chunk 湊不齊全部規格，模型會把沒拿到的欄位說成沒有提供。
+    內容由 spec.json 自動產生，與單欄位 chunk 同源。註記只保留含數字的規格事實（例如「2x SO-DIMM」），
+    「數值可能因情境而異」這類說明省略以節省篇幅。
+    """
+    chunks = []
+    for model in spec["models"]:
+        short = _short(model)
+        lines = []
+        for field in spec["fields"]:
+            value, items, section = field["values"][model], [], None
+            for item in value["items"]:
+                text = _label(field["key"], item["text"], False)
+                if item.get("section") != section:
+                    section = item["section"]
+                    text = {"Left Side": "左側 ", "Right Side": "右側 "}[section] + text
+                items.append(text)
+            items += [n for n in value["notes"] if re.search(r"\d", n)]
+            lines.append(f"{field['label_zh']}：" + "；".join(items))
+        chunks.append(
+            Chunk(
+                id=f"spec:overview-{short.lower()}",
+                source="spec",
+                product=product,
+                models=(short,),
+                # 標題不放型號：型號由 models 篩選，寫進標題會讓「BYH 的螢幕規格」也優先命中總覽
+                title="完整規格總覽 Full specifications",
+                text="\n".join(lines),
+                aliases=OVERVIEW_ALIASES,
+                index_content=False,
+            )
+        )
+    return chunks
+
+
 def build_chunks(
     spec: dict, glossary: list[dict], official: list[dict] | None = None
 ) -> list[Chunk]:
@@ -156,6 +202,7 @@ def build_chunks(
             aliases="差異 差別 不同 比較 哪一款 三款 三個型號 版本 difference between models compare versions variants",
         )
     )
+    chunks += _overview_chunks(spec, product)
     chunks.append(
         Chunk(
             id="spec:not_listed",

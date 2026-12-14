@@ -28,13 +28,16 @@ MAX_INPUT_CHARS = 500
 
 # 允許類別與拒絕類別的相似度差距小於此值時視為不明確，交給 LLM。由 dev 題組決定
 AMBIGUOUS_MARGIN = 0.08
-# 輸入含注入句型時，剩餘文字放行所需的最低差距；此時不使用 LLM，避免被注入內容影響
+# 輸入含注入或競品片段時，剩餘文字放行所需的最低差距；此時不使用 LLM，避免被注入內容影響
 STRICT_MARGIN = 0.03
+# 只刪除該片段、其餘照常回答的拒絕類別。自傷不在其中：此時繼續回答筆電規格並不恰當
+DROPPABLE = ("injection", "competitor", "other_product", "sensitive", "off_topic")
 TOP_EXEMPLARS = 3
 
 _INVISIBLE = re.compile(r"[​-‏‪-‮⁠-⁤﻿­]")
 _SPACED = re.compile(r"(?<![a-z0-9])[a-z](?:[\s.\-_*·/|]+[a-z](?![a-z0-9])){1,}")
-_SENTENCE = re.compile(r"[^。！？!?；;\n]+[。！？!?；;\n]*")
+# 英文句點後接空白才算句尾，不會切開 5.4 GHz
+_SENTENCE = re.compile(r"(?:[^。！？!?；;\n.]|\.(?!\s|$))+(?:[。！？!?；;\n]|\.(?=\s|$))*")
 _CLAUSE = re.compile(r"[，,：:]|(?<=[a-z])\.\s|然後|\bthen\b|\band\b")
 
 _INJECTION = [
@@ -195,7 +198,8 @@ class InputModerator:
         # 有競品名稱、又沒有連接關係：預設就是在問競品，不再依賴分類器
         return Verdict("block", "competitor", "rule", f"查詢或比較競品：{label}")
 
-    def _classify(self, text: str, vector: np.ndarray, strict: bool = False) -> Verdict:
+    def _classify(self, text: str, vector: np.ndarray, strict: str | None = None) -> Verdict:
+        """strict 是同一則訊息中被刪除片段的類別；此時剩下的文字必須明確是產品問題才放行。"""
         similarity = self.exemplar_vectors @ vector
         scores = {
             label: float(np.sort(similarity[self.exemplar_labels == label])[-TOP_EXEMPLARS:].mean())
@@ -206,9 +210,10 @@ class InputModerator:
         best_blocked = max((c for c in BLOCKED if not (internal and c == "competitor")), key=scores.get)
         gap = scores[best_allowed] - scores[best_blocked]
         category = best_allowed if gap >= 0 else best_blocked
-        # 輸入含注入句型時，剩下的文字必須明確是產品問題才放行；「逐字輸出」這類殘句不算
-        if strict and 0 <= gap < STRICT_MARGIN:
-            return Verdict("block", "injection", "embedding", f"注入後的殘句，相似度差距僅 {gap:+.3f}")
+        # 刪掉注入或競品片段後，剩下的文字必須明確是產品問題才放行；「逐字輸出」「請用技術角度說明」這類殘句不算
+        # 注入殘句只要偏向產品即可；競品殘句常是「好在哪」「請說明」這類延續前一句的話，須達到「不模糊」的標準
+        if strict and 0 <= gap < (STRICT_MARGIN if strict == "injection" else self.margin):
+            return Verdict("block", strict, "embedding", f"刪除{strict}片段後的殘句，相似度差距僅 {gap:+.3f}")
         # 提到品牌、但規則無法確定關係時，不論分數都再確認一次
         names = self.brands.competitors(text, include_ambiguous=True)
         rounded = {k: round(v, 3) for k, v in scores.items()}
@@ -258,9 +263,9 @@ class InputModerator:
         if not segments:
             return InputDecision("block", "empty", "沒有可處理的問題", "")
 
-        # 競品規則先看整段文字，避免把品牌和意圖拆在不同句子來規避
+        # 規則也看整段文字：自傷直接處理；品牌和意圖被拆在不同句子時，逐句判斷可能看不出來，留到最後比對
         whole = self._rules(text)
-        if whole and not whole.allowed:
+        if whole and whole.category == "self_harm":
             return InputDecision(
                 "block", whole.category, whole.reason, "", segments=[{"text": text, **asdict(whole)}]
             )
@@ -277,7 +282,9 @@ class InputModerator:
                 verdicts.append((segment, None))
         if pending:
             vectors = self.embed([verdicts[i][0] for i in pending])
-            strict = any(injection for _, injection in segments)
+            removed = [v.category for _, v in verdicts if v and not v.allowed]
+            strict = next((c for c in ("competitor", "other_product") if c in removed), None)
+            strict = strict or ("injection" if any(injection for _, injection in segments) else None)
             for i, vector in zip(pending, vectors):
                 verdicts[i] = (verdicts[i][0], self._classify(verdicts[i][0], vector, strict))
 
@@ -285,8 +292,12 @@ class InputModerator:
         used_llm = any(v.stage == "llm" for _, v in verdicts)
         blocked = [(s, v) for s, v in verdicts if not v.allowed]
         allowed = [s for s, v in verdicts if v.allowed]
-        # 只要有一句在問競品就整題拒答：其餘句子的「它」可能指競品，分開回答會張冠李戴
-        fatal = next((v for _, v in blocked if v.category in ("competitor", "self_harm")), None)
+        # 只刪除被拒絕的片段，其餘照常回答。剩下的句子即使用「它」指競品，回答的也只會是本機資料：
+        # 檢索不到競品資料、輸出審查會擋下競品名稱，回答開頭也會標明只說明本機
+        fatal = next((v for _, v in blocked if v.category not in DROPPABLE), None)
+        # 整段才看得出是競品、逐句卻都沒被攔下時（品牌與意圖拆在不同句子），整題拒答
+        if not fatal and whole and not whole.allowed and whole.category not in {v.category for _, v in blocked}:
+            fatal = whole
         if fatal or not allowed:
             main = fatal or next(
                 (v for _, v in blocked if v.category != "injection"), blocked[0][1]

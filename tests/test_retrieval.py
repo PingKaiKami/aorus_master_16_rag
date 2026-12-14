@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from aorus_rag.chunking import load_chunks
+from aorus_rag.chunking import SPEC, load_chunks
 from aorus_rag.retrieval import BM25, Retriever, normalize, rrf, tokenize
 
 
@@ -23,7 +23,7 @@ def test_identical_specs_are_merged_and_gpu_is_split(chunks):
     spec = {c.id: c for c in chunks if c.source == "spec"}
     assert spec["spec:battery"].models == ("BZH", "BYH", "BXH")
     assert spec["spec:gpu-bxh"].models == ("BXH",)
-    assert len(spec) == 22  # 16 個共用欄位 + 3 個顯示晶片 + 型號比較 + 未提供項目 + 連接與擴充
+    assert len(spec) == 25  # 16 個共用欄位 + 3 個顯示晶片 + 型號比較 + 未提供項目 + 連接與擴充 + 3 個型號總覽
 
 
 def test_notes_and_port_sides_survive_chunking(chunks):
@@ -44,6 +44,27 @@ def test_connectivity_summary_matches_the_spec(chunks):
     assert "Bluetooth v5.4" in text["spec:communications"]
     assert "2x SO-DIMM" in text["spec:memory"] and "DDR5" in text["spec:memory"]
     assert "1x PCIe Gen5" in text["spec:storage"] and "1x PCIe Gen4x4" in text["spec:storage"]
+
+
+def test_each_model_has_an_overview_with_every_field(chunks):
+    spec = json.loads(SPEC.read_text("utf-8"))
+    overviews = {c.models: c for c in chunks if c.id.startswith("spec:overview-")}
+    assert set(overviews) == {("BZH",), ("BYH",), ("BXH",)}
+    for overview in overviews.values():
+        assert [line.split("：")[0] for line in overview.text.splitlines()] == [
+            f["label_zh"] for f in spec["fields"]
+        ]
+    assert "RTX™ 5080" in overviews[("BYH",)].text and "5090" not in overviews[("BYH",)].text
+    assert "左側 1 x DC in" in overviews[("BYH",)].text and "右側 1 x Type-A" in overviews[("BYH",)].text
+
+
+def test_overview_is_found_by_purpose_not_by_content(chunks):
+    """總覽塊的內容含所有欄位的字詞；若也拿來比對，單一欄位問題的名額會被它搶走。"""
+    overview = next(c for c in chunks if c.id == "spec:overview-byh")
+    assert "275HX" not in overview.search_text and "介紹" in overview.search_text
+    retriever = Retriever(chunks)
+    assert ids(retriever.search("電池容量是多少？"))[0] == "spec:battery"
+    assert "spec:overview-byh" in ids(retriever.search("介紹BYH"))
 
 
 def test_aliases_never_reach_the_prompt(chunks):

@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from aorus_rag.chunking import load_chunks
+from aorus_rag.moderation import InputDecision
 from aorus_rag.pipeline import Assistant, Result
 
 
@@ -95,38 +96,27 @@ def test_audit_log_explains_the_decision(build):
     assert {"id", "time", "question", "timings_ms", "input"} <= record.keys()
 
 
-def test_overview_sends_every_spec_field_of_that_model(build):
+def test_overview_question_retrieves_the_full_spec_of_that_model(build):
+    """總覽沒有特例路徑：靠知識庫裡的總覽塊，經一般檢索取得。"""
     assistant, generator, _ = build("BYH 搭載 RTX 5080。")
     result = assistant.ask("介紹BYH")
     ids = [r["id"] for r in result.retrieved]
     material = "\n".join(generator.calls[0][1])
-    for value in ("275HX", "RTX™ 5080", "OLED WQXGA", "99Wh", "HDMI 2.1", "WIFI 7"):
+    assert "spec:overview-byh" in ids
+    assert not {"spec:overview-bzh", "spec:overview-bxh", "spec:gpu-bzh", "spec:gpu-bxh"} & set(ids)
+    for value in ("275HX", "RTX™ 5080", "OLED WQXGA", "99Wh", "HDMI 2.1", "WIFI 7", "2x SO-DIMM"):
         assert value in material
-    # 只放所問型號的顯示卡，也不放型號比較，避免回答變成和其他型號比較
-    assert "spec:gpu-byh" in ids and not {"spec:gpu-bzh", "spec:gpu-bxh", "spec:models"} & set(ids)
-    assert generator.options.get("max_tokens", 0) > 320
 
 
-def test_overview_without_model_includes_model_differences(build):
-    assistant, _, _ = build("x")
-    ids = [c.id for c in assistant.overview("介紹一下這台筆電")]
-    assert "spec:models" in ids and "spec:cpu" in ids
-    assert not any(i.startswith("spec:gpu-") for i in ids)
-
-
-# 假的 embedding 會讓英文問題在輸入審查被誤判，因此路由直接測 overview()
-@pytest.mark.parametrize(
-    ("question", "expected"),
-    [
-        ("介紹一下 BYH", True), ("BYH 的規格", True), ("BZH 完整規格", True),
-        ("Tell me about the BYH", True), ("What are the specs of BYH?", True),
-        ("介紹一下 BYH 的螢幕", False), ("BYH 和 BXH 規格差在哪？", False),
-        ("BYH 的螢幕規格", False), ("What is the display spec?", False), ("電池容量是多少？", False),
-    ],
-)  # fmt: skip
-def test_only_overview_questions_take_the_overview_path(build, question, expected):
-    assistant, _, _ = build("x")
-    assert (assistant.overview(question) is not None) == expected
+def test_dropped_competitor_part_is_announced_before_the_answer(build):
+    """審查結果以固定值代替：假的 embedding 無法判斷殘句，這部分由 test_moderation 測試。"""
+    assistant, generator, _ = build("電池容量是 99Wh。")
+    assistant.moderator.check = lambda _: InputDecision(
+        "allow", "product", "", "它的電池多大？", dropped=[{"text": "我在看 rog strix。", "category": "competitor"}]
+    )
+    answer = assistant.ask("我在看 ROG Strix。它的電池多大？").answer
+    assert answer.startswith("（其他品牌或機型的部分無法回答") and "99Wh" in answer
+    assert "rog" not in generator.calls[0][0].lower()
 
 
 def test_model_comparison_does_not_read_as_missing_data():
