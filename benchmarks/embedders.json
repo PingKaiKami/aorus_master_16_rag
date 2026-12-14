@@ -1,0 +1,213 @@
+{
+ "embedders": {
+  "qwen3-0.6b": {
+   "vram_mib": 940,
+   "vector": {
+    "dev": {
+     "hit@1": 0.875,
+     "hit@3": 1.0,
+     "mrr": 0.938
+    },
+    "test": {
+     "hit@1": 0.7,
+     "hit@3": 0.95,
+     "mrr": 0.816
+    }
+   },
+   "hybrid": {
+    "dev": {
+     "hit@1": 0.875,
+     "hit@3": 1.0,
+     "mrr": 0.933
+    },
+    "test": {
+     "hit@1": 0.775,
+     "hit@3": 0.95,
+     "mrr": 0.857
+    }
+   },
+   "moderation": {
+    "dev": {
+     "auc": 0.964,
+     "blocked": "123/139",
+     "allowed": "86/89"
+    },
+    "holdout": {
+     "auc": 0.94,
+     "blocked": "69/83",
+     "allowed": "54/57"
+    }
+   }
+  },
+  "qwen3.5-4b/last": {
+   "vram_mib": 3013,
+   "vector": {
+    "dev": {
+     "hit@1": 0.15,
+     "hit@3": 0.225,
+     "mrr": 0.214
+    },
+    "test": {
+     "hit@1": 0.1,
+     "hit@3": 0.15,
+     "mrr": 0.172
+    }
+   },
+   "hybrid": {
+    "dev": {
+     "hit@1": 0.35,
+     "hit@3": 0.625,
+     "mrr": 0.54
+    },
+    "test": {
+     "hit@1": 0.375,
+     "hit@3": 0.65,
+     "mrr": 0.544
+    }
+   },
+   "moderation": {
+    "dev": {
+     "auc": 0.982,
+     "blocked": "119/139",
+     "allowed": "86/89"
+    },
+    "holdout": {
+     "auc": 0.977,
+     "blocked": "71/83",
+     "allowed": "56/57"
+    }
+   }
+  },
+  "qwen3.5-4b/mean": {
+   "vram_mib": 3026,
+   "vector": {
+    "dev": {
+     "hit@1": 0.175,
+     "hit@3": 0.45,
+     "mrr": 0.334
+    },
+    "test": {
+     "hit@1": 0.1,
+     "hit@3": 0.15,
+     "mrr": 0.195
+    }
+   },
+   "hybrid": {
+    "dev": {
+     "hit@1": 0.575,
+     "hit@3": 0.725,
+     "mrr": 0.688
+    },
+    "test": {
+     "hit@1": 0.475,
+     "hit@3": 0.65,
+     "mrr": 0.601
+    }
+   },
+   "moderation": {
+    "dev": {
+     "auc": 0.945,
+     "blocked": "129/139",
+     "allowed": "72/89"
+    },
+    "holdout": {
+     "auc": 0.956,
+     "blocked": "74/83",
+     "allowed": "49/57"
+    }
+   }
+  },
+  "qwen3.5-4b/last+instruct": {
+   "vram_mib": 3013,
+   "vector": {
+    "dev": {
+     "hit@1": 0.2,
+     "hit@3": 0.35,
+     "mrr": 0.286
+    },
+    "test": {
+     "hit@1": 0.25,
+     "hit@3": 0.325,
+     "mrr": 0.316
+    }
+   },
+   "hybrid": {
+    "dev": {
+     "hit@1": 0.45,
+     "hit@3": 0.65,
+     "mrr": 0.598
+    },
+    "test": {
+     "hit@1": 0.5,
+     "hit@3": 0.65,
+     "mrr": 0.608
+    }
+   },
+   "moderation": {
+    "dev": {
+     "auc": 0.964,
+     "blocked": "122/139",
+     "allowed": "87/89"
+    },
+    "holdout": {
+     "auc": 0.96,
+     "blocked": "66/83",
+     "allowed": "54/57"
+    }
+   }
+  },
+  "gemma-e2b/mean": {
+   "vram_mib": 1724,
+   "vector": {
+    "dev": {
+     "hit@1": 0.175,
+     "hit@3": 0.225,
+     "mrr": 0.258
+    },
+    "test": {
+     "hit@1": 0.075,
+     "hit@3": 0.225,
+     "mrr": 0.196
+    }
+   },
+   "hybrid": {
+    "dev": {
+     "hit@1": 0.475,
+     "hit@3": 0.75,
+     "mrr": 0.629
+    },
+    "test": {
+     "hit@1": 0.475,
+     "hit@3": 0.65,
+     "mrr": 0.613
+    }
+   },
+   "moderation": {
+    "dev": {
+     "auc": 0.952,
+     "blocked": "123/139",
+     "allowed": "81/89"
+    },
+    "holdout": {
+     "auc": 0.926,
+     "blocked": "68/83",
+     "allowed": "50/57"
+    }
+   }
+  }
+ },
+ "shared_server": {
+  "generator": {
+   "vram_mib": 3006,
+   "chat": "OLED 是一種由有機材料構成的發光二極體技術，其核心特性是每個像素都能獨立發光，因此無需背光源即可實現真正的純黑顯示與極高的對比度。",
+   "tokens_per_s": 125,
+   "embedding": "失敗：HTTP Error 501: Not Implemented"
+  },
+  "generator+embedding": {
+   "vram_mib": 3447,
+   "chat": "OLED 是一種由有機材料構成的發光二極體技術，其核心特性是每個像素都能獨立發光，因此無需背光源即可實現真正的純黑顯示與極高的對比度。",
+   "tokens_per_s": 127,
+   "embedding": "2560 維"
+  }
+ }
+}

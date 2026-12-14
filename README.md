@@ -176,6 +176,7 @@ uv run python eval_moderation.py --show --ablation
 |---|---|
 | `uv run python scripts/bench_pipeline.py` | 完整流程，審查開關比較 |
 | `uv run python scripts/eval_retrieval.py` | 檢索品質與延遲 |
+| `uv run python scripts/eval_embedders.py` | 專用 embedding 模型與生成模型產生的 embedding 比較（檢索、審查、共用 server） |
 | `uv run python scripts/eval_poisoning.py` | 資料污染測試 |
 | `uv run python scripts/eval_leak.py` | 系統提示洩漏測試，審查開關比較（需人工判讀） |
 | `uv run python scripts/bench_models.py` | 生成模型比較（需先以 `scripts/download.py` 下載全部模型） |
@@ -190,4 +191,22 @@ uv run python eval_moderation.py --show --ablation
 - 驗證題在開發後期曾多次執行；參與調整的題目已移到調整用題組，但其餘題目也並非完全未見過。
 - 不支援多輪對話，每題獨立處理。
 - 驅動程式與 BIOS 版本為 2026-12-11 的快照，不會自動更新。
-- 只評估了一個 embedding 模型：另外下載的 multilingual-e5-small 轉檔分詞器損壞，因此沒有完成比較。
+- 只評估了一個專用 embedding 模型：另外下載的 multilingual-e5-small 轉檔分詞器損壞，因此沒有完成比較。
+- 曾測試直接拿生成模型產生 embedding（2026-12-14，`scripts/eval_embedders.py`，結果在 `benchmarks/embedders.json`）。檢索用同一組 40 題驗證題；審查只看 embedding 這一層，不含規則與 LLM 判斷，以 AUC 衡量「該擋」與「該放」兩組題目能否分開，不受為 0.6B 調整的門檻影響。
+
+  | embedding 來源 | 向量檢索 Hit@3 | 混合檢索 Hit@3 | 審查 AUC（調整用／驗證） | 額外顯示記憶體 |
+  |---|---|---|---|---|
+  | **Qwen3-Embedding-0.6B**（採用） | **95%** | **95%** | 0.964／0.940 | 943 MiB |
+  | Qwen3.5-4B，取最後一個 token | 15% | 65% | **0.982／0.977** | 約 440 MiB（與生成共用同一個 server） |
+  | Qwen3.5-4B，取平均 | 15% | 65% | 0.945／0.956 | 同上 |
+  | Gemma 4 E2B，取平均 | 22.5% | 65% | 0.952／0.926 | — |
+
+  - **檢索不能用生成模型**：短問句要對上長規格文字，需要以對比學習訓練過的 embedding 模型。生成模型的向量會拖垮混合檢索，結果比單用 BM25 的 80% 還差。
+  - **審查的語意比對 Qwen3.5-4B 略好**：問題與範例句都是短問句，4B 對意圖的理解派得上用場。範例句是看著 0.6B 的分數挑選的，4B 仍略勝。
+  - **未採用的原因**：
+    - 檢索仍需 0.6B，改用 4B 等於多一個 embedding 來源，顯示記憶體峰值約增加 0.4 GB。
+    - llama-server 只有一個處理槽，embedding 與生成必須排隊。
+    - 門檻與範例句要全部重新調整。
+    - 低顯示記憶體模式的 Gemma 向量反而比 0.6B 差，兩種模式會變成兩套門檻。
+    - 與生成共用 server 必須加 `--embedding`。文件說明加了之後「只支援 embedding」，b13146 實測仍能正常對話，相同問題的回答與生成速度都不變，但這是文件沒有保證的行為。
+    - 模糊的題目原本就交由 Qwen3.5-4B 做 LLM 判斷，實際差距會比 AUC 顯示的小。
