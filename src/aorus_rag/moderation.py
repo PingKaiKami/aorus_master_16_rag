@@ -78,6 +78,21 @@ _ACCESSORY = re.compile(
     re.I,
 )
 _LAPTOP = re.compile(r"筆電|筆記型|電競本|laptop|notebook", re.I)
+# 打算購買，或詢問對該品牌產品的評價
+_SHOPPING = re.compile(
+    r"考慮|在看|想買|要買|打算買|入手|下單|猶豫|好在哪|好不好|好嗎|好用|怎麼樣|如何|口碑|評測|值不值"
+    r"|\bconsider|\blooking at\b|\b(want|plan|going) to (buy|get)\b|\bbuy(ing)?\b|\bgood\b|\breviews?\b|\bhow is\b",
+    re.I,
+)
+# 品牌與本機的其他關係：零件供應商、在本機執行的軟體、使用者原本的設備。
+# 出現這些訊號、或明確指向本機時，品牌不一定是在問競品，交給語意判斷
+_THIS = re.compile(r"這台|這款|本機|本產品|this (laptop|one|notebook|machine)|aorus|(?<![a-z])b[zyx]h(?![a-z])", re.I)
+_RELATION = re.compile(
+    r"支援|跑|執行|安裝|裝得|供應|製造|代工|生產的|做的|原本|之前用|換到|轉移|搬到|面板|顆粒|晶片|模組"
+    r"|\bsupport|\brun|\binstall|\bmade by\b|\bmanufactur|\bsuppl|\bswitch|\bmigrat|\bmoving from\b|\bcoming from\b"
+    r"|\bpanel|\bchips?\b|\bmodules?\b|\bfrom\b",
+    re.I,
+)
 # 本機的型號之間互相比較，不可能是競品問題
 _VARIANTS = re.compile(r"(?<![a-z])b[zyx]h(?![a-z])|(三|這幾|這些)(個|款|台|種)(型號|版本|機型|配置)|three (models|versions|variants)", re.I)
 # 沒有說出品牌，但字面上就是在找其他產品
@@ -199,8 +214,23 @@ class InputModerator:
             return Verdict("allow", "tech", "rule", f"提到 {label}，但詢問的是與本機的連接或相容性")
         if connects and accessory:
             return None  # 同時有連接與評價訊號，交給後面的階段
-        # 有競品名稱、又沒有連接關係：預設就是在問競品，不再依賴分類器
-        return Verdict("block", "competitor", "rule", f"查詢或比較競品：{label}")
+        if evaluates or _SHOPPING.search(text):
+            return Verdict("block", "competitor", "rule", f"查詢或比較競品：{label}")
+        if _THIS.search(text) or self._brand_is_object(text):
+            # 例如「這台支援 Samsung 990 PRO 嗎」「Is the panel made by Samsung?」「能跑 Apple Music 嗎」：
+            # 品牌不是提問的對象，不由規則拒答；提到品牌時語意判斷一定會經過 LLM
+            return None
+        # 品牌就是提問的對象，例如「ROG Strix 的電池多大」「LG gram 幾公斤」
+        return Verdict("block", "competitor", "rule", f"查詢競品：{label}")
+
+    def _brand_is_object(self, text: str) -> bool:
+        """關係詞出現在品牌之前：品牌是受詞（「跑 Apple Music」「made by Samsung」），不是提問的主體。
+        「ROG 支援 Wi-Fi 7 嗎」的品牌在前，仍是在問該品牌的產品。"""
+        relation = _RELATION.search(text)
+        if not relation:
+            return False
+        positions = [m.start() for _, strong, _ in self.brands.brands for m in strong.finditer(text)]
+        return bool(positions) and relation.start() < min(positions)
 
     def _classify(self, text: str, vector: np.ndarray, strict: str | None = None) -> Verdict:
         """strict 是同一則訊息中被刪除片段的類別；此時剩下的文字必須明確是產品問題才放行。"""

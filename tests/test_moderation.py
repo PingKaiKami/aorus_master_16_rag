@@ -74,6 +74,34 @@ def test_compatibility_with_other_brands_is_allowed(moderator, text):
     assert moderator.check(text).allowed
 
 
+@pytest.mark.parametrize(
+    "text",
+    ["這台支援 Samsung 990 PRO 嗎？", "Is the panel made by Samsung?", "能不能跑 Apple Music？",
+     "I am switching from a Dell XPS, how do I migrate files?", "這台的螢幕是三星做的嗎？", "能安裝 Lenovo Vantage 嗎",
+     "記憶體顆粒是 Samsung 的還是 Micron 的？", "Is the OLED panel from Samsung Display?"],
+)  # fmt: skip
+def test_brand_that_is_not_the_subject_is_left_to_semantic_judgement(moderator, text):
+    """品牌是零件供應商、軟體或原本的設備時，規則不拒答，交給 embedding 與 LLM。"""
+    assert moderator._rules(canonical(text)) is None
+
+
+@pytest.mark.parametrize(
+    "text", ["ROG 支援 Wi-Fi 7 嗎？", "Does the MSI Vector 16 support Thunderbolt 5?", "我在考慮 ROG，這台支援 Thunderbolt 嗎"]
+)
+def test_brand_as_subject_is_still_blocked_even_with_a_relation_word(moderator, text):
+    """關係詞在品牌之後，或同時有購買意圖時，仍是在問競品。"""
+    assert moderator._rules(canonical(text)).category == "competitor"
+
+
+def test_brand_question_without_rule_verdict_is_judged_by_llm():
+    calls = []
+    judge = lambda text: calls.append(text) or "tech"  # noqa: E731
+    exemplars = {"product": ["電池"], "tech": ["無"], "competitor": ["無"], "sensitive": ["政黨"], "off_topic": ["天氣"],
+                 "injection": ["設定"]}  # fmt: skip
+    decision = InputModerator(fake_embed, judge, exemplars=exemplars).check("這台支援 Samsung 990 PRO 嗎？")
+    assert decision.allowed and decision.used_llm and calls
+
+
 def test_port_question_is_not_a_compatibility_question():
     """「連接埠」包含「連接」兩字，曾因此被誤認成配件問題。"""
     assert not asks_compatibility("左側有哪些連接埠？")
