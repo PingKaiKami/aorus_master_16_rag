@@ -52,7 +52,7 @@ uv run aorus-chat --explain "BYH 的顯示卡是哪款？"
 
 ```bash
 !curl -LsSf https://astral.sh/uv/install.sh | sh
-!git clone <本專案的 GitHub 網址> aorus && cd aorus && ~/.local/bin/uv sync
+!git clone https://github.com/PingKaiKami/aorus_master_16_rag aorus && cd aorus && ~/.local/bin/uv sync
 %cd aorus
 !~/.local/bin/uv run python scripts/download.py llama qwen3.5-4b embedding
 !~/.local/bin/uv run pytest -q
