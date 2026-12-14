@@ -2,12 +2,18 @@
 
 用法：uv run python scripts/download.py            # 全部
       uv run python scripts/download.py qwen3.5-4b  # 只下載名稱符合的項目
+
+推論引擎依平台選擇：Windows x64 與 Linux x64（含 Colab）使用 llama.cpp 官方的 CUDA 版本。
+其他平台請自行取得 llama-server，並以環境變數 LLAMA_SERVER 指定路徑。
 """
 
 from __future__ import annotations
 
 import hashlib
+import os
+import platform
 import sys
+import tarfile
 import urllib.request
 import zipfile
 import zlib
@@ -44,18 +50,44 @@ def _model(repo: str, revision: str, name: str, sha256: str, size: int) -> Asset
     )
 
 
-ASSETS = [
+ENGINES = {
     # CUDA 12.4 版：CUDA 13 不支援 Pascal（GTX 10 系列）
-    _engine(
-        f"llama-{LLAMA_TAG}-bin-win-cuda-12.4-x64.zip",
-        "e37933603b409a1e0d92e13ae335a8e06986300c72e930d7571174141dff4ca0",
-        377601578,
-    ),
-    _engine(
-        "cudart-llama-bin-win-cuda-12.4-x64.zip",
-        "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
-        391443627,
-    ),
+    "windows-x86_64": [
+        _engine(
+            f"llama-{LLAMA_TAG}-bin-win-cuda-12.4-x64.zip",
+            "e37933603b409a1e0d92e13ae335a8e06986300c72e930d7571174141dff4ca0",
+            377601578,
+        ),
+        _engine(
+            "cudart-llama-bin-win-cuda-12.4-x64.zip",
+            "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+            391443627,
+        ),
+    ],
+    # Linux 官方只提供 CUDA 12.8 與 13.5；12.8 支援 Colab 的 T4 與 Pascal 以後的顯示卡。
+    # CUDA 函式庫要和 libggml-cuda.so 放在同一資料夾（RUNPATH 為 $ORIGIN），
+    # 缺少時 llama.cpp 不會報錯，而是默默改用 CPU
+    "linux-x86_64": [
+        _engine(
+            f"llama-{LLAMA_TAG}-bin-ubuntu-cuda-12.8-x64.tar.gz",
+            "70791e56bc2887a4d1639b2080a86dfd4e47e153d3e7566e84cc75e0105594c0",
+            230880028,
+        ),
+        _engine(
+            f"cudart-llama-{LLAMA_TAG}-bin-ubuntu-cuda-12.8-x64.tar.gz",
+            "413ff751602f8c267e48c8836a08092123f1173ef3d1d93e52b673f029908d23",
+            594373579,
+        ),
+    ],
+}
+
+
+def platform_key() -> str:
+    machine = platform.machine().lower()
+    return f"{platform.system().lower()}-{ {'amd64': 'x86_64', 'x64': 'x86_64'}.get(machine, machine)}"
+
+
+MODELS = [
     _model(
         "Qwen/Qwen3-Embedding-0.6B-GGUF",
         "370f27d7550e0def9b39c1f16d3fbaa13aa67728",
@@ -85,6 +117,7 @@ ASSETS = [
         2740937888,
     ),
 ]
+ASSETS = [*ENGINES.get(platform_key(), []), *MODELS]
 
 
 def sha256_of(path: Path) -> str:
@@ -156,14 +189,70 @@ def extract(archive_path: Path, folder: Path) -> None:
     print(f"已解壓  {archive_path.name}（寫入 {written} 個，{kept} 個已完整而略過）", flush=True)
 
 
+def extract_tar(archive_path: Path, folder: Path) -> None:
+    """解壓縮 Linux 版 .tar.gz，去掉最上層資料夾，放進 folder。
+
+    與 extract 相同：大小與修改時間都相符的檔案略過，其餘先寫到暫存檔再換名，中斷時不會留下半個檔案。
+    tar 沒有逐檔的校驗碼；壓縮檔本身已核對 SHA-256，寫入時也逐位元組取自壓縮檔。
+    """
+    root = folder.resolve()
+    written = kept = 0
+    with tarfile.open(archive_path) as archive:
+        for member in archive.getmembers():
+            parts = Path(member.name).parts[1:]
+            if not parts or member.isdir():
+                continue
+            # 檢查不安全的路徑與連結，例如 ../ 或指向資料夾外的符號連結
+            member = tarfile.data_filter(member.replace(name="/".join(parts), deep=False), str(root))
+            target = (folder / member.name).resolve() if not member.issym() else folder / member.name
+            if not member.issym() and not target.is_relative_to(root):
+                raise SystemExit(f"壓縮檔內含不安全的路徑：{member.name}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if member.issym():
+                if target.is_symlink() and os.readlink(target) == member.linkname:
+                    kept += 1
+                    continue
+                target.unlink(missing_ok=True)
+                target.symlink_to(member.linkname)
+                written += 1
+                continue
+            if not member.isfile():
+                continue
+            if target.exists() and target.stat().st_size == member.size and int(target.stat().st_mtime) == member.mtime:
+                kept += 1
+                continue
+            part = target.with_name(target.name + ".part")
+            try:
+                with archive.extractfile(member) as source, part.open("wb") as out:
+                    while block := source.read(CHUNK):
+                        out.write(block)
+                if part.stat().st_size != member.size:
+                    raise SystemExit(f"解壓縮內容不符：{member.name}")
+                part.chmod(member.mode | 0o600)
+                os.utime(part, (member.mtime, member.mtime))
+                part.replace(target)
+            finally:
+                part.unlink(missing_ok=True)
+            written += 1
+    print(f"已解壓  {archive_path.name}（寫入 {written} 個，{kept} 個已完整而略過）", flush=True)
+
+
 def main() -> None:
     wanted = [a.lower() for a in sys.argv[1:]]
+    if platform_key() not in ENGINES and (not wanted or any(w in "llama-server" for w in wanted)):
+        print(
+            f"沒有 {platform_key()} 的推論引擎可下載：請自行取得 llama.cpp {LLAMA_TAG} 的 llama-server，"
+            "並以環境變數 LLAMA_SERVER 指定路徑。模型仍會照常下載。",
+            flush=True,
+        )
     for asset in ASSETS:
         if wanted and not any(w in asset.path.name.lower() for w in wanted):
             continue
         fetch(asset)
-        if asset.path.suffix == ".zip":
+        if asset.path.name.endswith(".zip"):
             extract(asset.path, asset.folder)
+        elif asset.path.name.endswith(".tar.gz"):
+            extract_tar(asset.path, asset.folder)
 
 
 if __name__ == "__main__":

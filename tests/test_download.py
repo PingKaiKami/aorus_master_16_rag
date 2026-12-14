@@ -74,3 +74,71 @@ def test_rejects_paths_outside_the_folder(tmp_path):
     with pytest.raises(SystemExit):
         download.extract(path, tmp_path / "bin")
     assert not (tmp_path / "outside.dll").exists()
+
+
+# --- Linux 版 .tar.gz --------------------------------------------------------
+
+
+def _tar(path, members):
+    """members：(名稱, 內容) 或 (名稱, None, 連結目標)。"""
+    import io
+    import tarfile
+
+    with tarfile.open(path, "w:gz") as t:
+        for name, data, *link in members:
+            info = tarfile.TarInfo(name)
+            info.mtime = 1_700_000_000
+            if link:
+                info.type, info.linkname = tarfile.SYMTYPE, link[0]
+                t.addfile(info)
+            else:
+                info.size, info.mode = len(data), 0o755
+                t.addfile(info, io.BytesIO(data))
+    return path
+
+
+def test_tar_strips_top_folder_and_reruns_without_rewriting(tmp_path, capsys):
+    archive = _tar(tmp_path / "engine.tar.gz", [(f"llama-b1/{n}", d) for n, d in FILES.items()])
+    out = tmp_path / "bin"
+    download.extract_tar(archive, out)
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == FILES
+    mtime = (out / "big.dll").stat().st_mtime_ns
+    download.extract_tar(archive, out)
+    assert (out / "big.dll").stat().st_mtime_ns == mtime
+    assert "寫入 0 個，2 個已完整" in capsys.readouterr().out
+
+
+def test_tar_repairs_truncated_file(tmp_path):
+    archive = _tar(tmp_path / "engine.tar.gz", [(f"top/{n}", d) for n, d in FILES.items()])
+    out = tmp_path / "bin"
+    download.extract_tar(archive, out)
+    (out / "big.dll").write_bytes(FILES["big.dll"][:1000])
+    download.extract_tar(archive, out)
+    assert (out / "big.dll").read_bytes() == FILES["big.dll"]
+
+
+def test_tar_rejects_paths_outside_the_folder(tmp_path):
+    archive = _tar(tmp_path / "evil.tar.gz", [("top/../../outside.so", b"x")])
+    with pytest.raises(Exception):
+        download.extract_tar(archive, tmp_path / "bin")
+    assert not (tmp_path / "outside.so").exists()
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows 建立符號連結需要額外權限")
+def test_tar_keeps_library_symlinks_inside_the_folder(tmp_path):
+    archive = _tar(
+        tmp_path / "engine.tar.gz",
+        [("top/libggml.so.1.2.0", b"lib"), ("top/libggml.so.1", None, "libggml.so.1.2.0")],
+    )
+    out = tmp_path / "bin"
+    download.extract_tar(archive, out)
+    assert (out / "libggml.so.1").read_bytes() == b"lib"
+    evil = _tar(tmp_path / "evil.tar.gz", [("top/escape", None, "../../etc/passwd")])
+    with pytest.raises(Exception):
+        download.extract_tar(evil, tmp_path / "bin2")
+
+
+def test_platform_picks_an_engine_for_windows_and_linux():
+    assert {"windows-x86_64", "linux-x86_64"} <= download.ENGINES.keys()
+    for assets in download.ENGINES.values():
+        assert any(a.path.name.startswith("cudart") for a in assets)

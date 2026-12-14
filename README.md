@@ -21,7 +21,7 @@
 
 ## 快速開始
 
-需要 [uv](https://docs.astral.sh/uv/)、Windows x64 與支援 CUDA 12 的 NVIDIA 顯示卡。預設模式需下載約 4.2 GB。
+需要 [uv](https://docs.astral.sh/uv/) 與 NVIDIA 顯示卡，支援 Windows x64 與 Linux x64（含 Colab）。預設模式需下載約 4.2 GB。
 
 ```powershell
 uv sync
@@ -42,7 +42,23 @@ uv run aorus-chat --low-vram
 uv run aorus-chat --explain "BYH 的顯示卡是哪款？"
 ```
 
-下載腳本固定版本並核對 SHA-256。其他平台請自行取得 llama.cpp，並以環境變數 `LLAMA_SERVER` 指定 `llama-server` 路徑（未在其他平台測試）。
+下載腳本固定版本並核對 SHA-256，依平台選擇 llama.cpp 官方的 CUDA 版本（Windows 為 CUDA 12.4，Linux 為 CUDA 12.8）。啟動前會確認 llama.cpp 看得到 GPU：CUDA 函式庫缺少時，llama.cpp 不會報錯而是默默改用 CPU，速度與顯示記憶體的量測都會失準，因此直接停止並說明原因。其他平台（例如 macOS）請自行取得 llama.cpp b13146，並以環境變數 `LLAMA_SERVER` 指定 `llama-server` 路徑。
+
+### Colab
+
+選擇 GPU 執行階段（例如 T4）後，依序執行：
+
+```bash
+!curl -LsSf https://astral.sh/uv/install.sh | sh
+!git clone <本專案的 GitHub 網址> aorus && cd aorus && ~/.local/bin/uv sync
+%cd aorus
+!~/.local/bin/uv run python scripts/download.py llama qwen3.5-4b embedding
+!~/.local/bin/uv run pytest -q
+!~/.local/bin/uv run aorus-chat --explain "BYH 的顯示卡是哪款？"
+!~/.local/bin/uv run python eval_moderation.py --set holdout --show
+```
+
+Linux 版本在 WSL2 的 Ubuntu 26.04（RTX 4070）上依上述步驟驗證過：測試全部通過，輸入審查驗證題的每一項成績與失敗案例都和 Windows 相同。沒有在 Colab 實際執行過；T4 的速度會比 RTX 4070 慢。
 
 ## 架構
 

@@ -19,8 +19,9 @@ from pathlib import Path
 
 import psutil
 
+from aorus_rag.llama import SERVER
+
 ROOT = Path(__file__).resolve().parents[1]
-SERVER = ROOT / "bin" / "llama-b13146" / "llama-server.exe"
 MODELS = ["Qwen3.5-4B-Q4_K_M", "gemma-4-E2B-it-qat-UD-Q4_K_XL", "Qwen3.5-2B-Q4_K_M"]
 PORT = 18080
 URL = f"http://127.0.0.1:{PORT}"
